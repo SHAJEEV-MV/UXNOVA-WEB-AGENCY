@@ -1,6 +1,6 @@
 /**
  * FAQ answers. Used on the page AND in FAQPage structured data, so they must stay honest and plain text.
- * ⚠ Items marked CONFIRM contain a business judgement (timeline / support). Owner to confirm before launch.
+ * Timeline and maintenance wording approved by the owner.
  */
 export const faqs = [
   {
@@ -8,9 +8,8 @@ export const faqs = [
     a: 'Our website packages start at ₹9,999 for Starter, ₹14,999 for Business and ₹24,999 for Premium. Each package lists exactly what is included. Domain, hosting and paid third-party tools are charged separately, and advanced custom features are quoted separately after we understand your needs.',
   },
   {
-    // CONFIRM: timeline wording
     q: 'How long does website development take?',
-    a: 'It depends on the number of pages and how quickly content and feedback are shared. Smaller websites generally take a few weeks, and larger or custom projects take longer. We agree a realistic timeline with you before starting work.',
+    a: 'Most standard websites take approximately 1–3 weeks, depending on project scope, content readiness and required functionality. Larger custom projects may take longer.',
   },
   {
     q: 'Is domain and hosting included?',
@@ -25,9 +24,8 @@ export const faqs = [
     a: 'Yes. Features beyond the package inclusions, such as booking, payments, member areas or integrations, can be added. We review your requirement and share a separate quotation before any extra work begins.',
   },
   {
-    // CONFIRM: maintenance scope and pricing
     q: 'Do you provide maintenance?',
-    a: 'Yes. We offer ongoing support after launch, including updates and fixes. The scope and cost of maintenance depend on your website, and we confirm them with you in writing.',
+    a: 'Yes. We offer website maintenance and support as separate services. The scope and pricing will be discussed and confirmed before work begins.',
   },
   {
     q: 'Can you develop custom web applications?',

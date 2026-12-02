@@ -76,9 +76,9 @@ export const packages: Package[] = [
 ];
 
 export const pricingNotes = [
+  'Prices shown are starting project prices. The final cost depends on your requirements.',
   'All prices are in Indian Rupees (₹).',
-  'Domain registration is charged separately.',
-  'Hosting is charged separately.',
+  'Domain registration and hosting are charged separately.',
   'Paid third-party subscriptions are charged separately.',
-  'Advanced custom features require a separate quotation.',
+  'Additional functionality beyond the package is charged separately and quoted before work begins.',
 ];

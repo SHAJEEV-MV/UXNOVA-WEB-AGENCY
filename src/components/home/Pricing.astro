@@ -9,9 +9,21 @@ import Text from '../ui/Text.astro';
 import Button from '../ui/Button.astro';
 import { packages, pricingNotes } from '../../config/pricing';
 import { whatsappUrl } from '../../lib/whatsapp';
+
+interface Props {
+  /** Show the section heading (the Pricing page has its own page heading instead). */
+  showHeader?: boolean;
+}
+const { showHeader = true } = Astro.props;
 ---
 
-<Section tone="surface" id="pricing" aria-labelledby="pricing-title">
+<Section
+  tone="surface"
+  id="pricing"
+  aria-labelledby={showHeader ? 'pricing-title' : undefined}
+  aria-label={showHeader ? undefined : 'Website packages'}
+>
+  {showHeader && (
   <SectionHeader
     id="pricing-title"
     eyebrow="Pricing"
@@ -19,8 +31,13 @@ import { whatsappUrl } from '../../lib/whatsapp';
     description="Choose the right website package for your business."
     align="center"
   />
+  )}
 
-  <div class="mx-auto mt-12 grid max-w-xl gap-6 md:mt-14 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-7">
+  <p class:list={['mx-auto max-w-2xl text-center text-[0.9375rem] font-semibold text-ink-muted', showHeader ? 'mt-5' : '']}>
+    These are starting project prices. Domain, hosting and additional functionality are charged separately.
+  </p>
+
+  <div class="mx-auto mt-10 grid max-w-xl gap-6 md:mt-14 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-7">
     {
       packages.map((pkg) => {
         const featured = pkg.id === 'business';
@@ -36,10 +53,8 @@ import { whatsappUrl } from '../../lib/whatsapp';
               <Heading as="h3" size="h3" id={`pkg-${pkg.id}`}>{pkg.name}</Heading>
               {pkg.badge && <Badge tone="solid">{pkg.badge}</Badge>}
             </div>
-            <p class="mt-5 flex items-baseline gap-2">
-              <span class:list={['text-[2.75rem] font-extrabold leading-none tracking-tight', featured ? 'text-primary-700' : 'text-ink']}>{pkg.price}</span>
-              <span class="text-sm font-semibold text-ink-muted">one-time</span>
-            </p>
+            <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.14em] text-ink-subtle">Starting price</p>
+            <p class:list={['mt-1 text-[2.75rem] font-extrabold leading-none tracking-tight', featured ? 'text-primary-700' : 'text-ink']}>{pkg.price}</p>
             <Text size="small" class="mt-4 min-h-[3.75rem]">{pkg.description}</Text>
 
             <div class="mt-6 flex flex-col gap-3">
