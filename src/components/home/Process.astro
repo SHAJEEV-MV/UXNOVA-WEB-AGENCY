@@ -1,0 +1,39 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import { process } from '../../config/content';
+---
+
+<Section tone="surface" id="process" aria-labelledby="process-title">
+  <SectionHeader
+    id="process-title"
+    eyebrow="Our process"
+    title="From Idea to Launch. We Make It Simple."
+    description="A clear four-step process, so you always know what is happening and what comes next."
+    align="center"
+  />
+
+  <ol class="relative mx-auto mt-14 grid max-w-xl gap-10 md:mt-16 lg:max-w-none lg:grid-cols-4 lg:gap-8">
+    <!-- connector line (desktop) -->
+    <div class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-gradient-to-r from-primary-200 via-primary-300 to-primary-200 lg:block" aria-hidden="true"></div>
+    <!-- connector line (mobile) -->
+    <div class="pointer-events-none absolute bottom-8 left-8 top-8 w-px bg-gradient-to-b from-primary-200 via-primary-300 to-primary-200 lg:hidden" aria-hidden="true"></div>
+
+    {
+      process.map((s) => (
+        <li class="relative flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
+          <div class="relative z-10 flex size-16 shrink-0 items-center justify-center rounded-full border border-primary-200 bg-white text-primary-700 shadow-card">
+            <s.icon class="size-7" aria-hidden="true" />
+            <span class="absolute -right-1 -top-1 flex size-7 items-center justify-center rounded-full bg-primary text-[0.6875rem] font-extrabold text-white ring-4 ring-surface">{s.n}</span>
+          </div>
+          <div class="pb-2 lg:mt-6">
+            <Heading as="h3" size="h3">{s.title}</Heading>
+            <Text size="small" class="mt-2 max-w-xs lg:mx-auto">{s.text}</Text>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

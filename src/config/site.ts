@@ -12,7 +12,8 @@ export const site = {
     'UXNOVA is a digital solutions agency in Kerala, India. We design and build professional websites, web applications and business automation that help businesses grow.',
   location: 'Kerala, India',
   // Add real values here when confirmed. Empty = not shown on the site.
-  email: '',
+  // Placeholder confirmed by owner. Mailbox/delivery NOT yet verified: do not wire up email sending until confirmed.
+  email: 'hello@uxnova.in',
   social: [] as { label: string; href: string }[],
 } as const;
 

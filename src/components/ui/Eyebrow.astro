@@ -1,18 +1,22 @@
 ---
-/** Small uppercase label that sits above a heading (e.g. "DIGITAL DESIGN & TECHNOLOGY AGENCY"). */
+/** Small uppercase label that sits above a heading. `pill` gives it a soft capsule (used in the hero). */
 interface Props {
   tone?: 'primary' | 'onDark';
+  pill?: boolean;
   class?: string;
 }
-const { tone = 'primary', class: className } = Astro.props;
+const { tone = 'primary', pill = false, class: className } = Astro.props;
 ---
 
 <p
   class:list={[
     'text-eyebrow uppercase',
     tone === 'primary' ? 'text-primary-700' : 'text-accent',
+    pill &&
+      'inline-flex items-center gap-2.5 rounded-full border border-primary-200/80 bg-white/80 py-2 pl-3.5 pr-4 shadow-xs backdrop-blur',
     className,
   ]}
 >
+  {pill && <span class="size-1.5 rounded-full bg-primary" aria-hidden="true" />}
   <slot />
 </p>

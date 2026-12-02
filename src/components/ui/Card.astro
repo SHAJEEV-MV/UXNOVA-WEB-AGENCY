@@ -23,7 +23,7 @@ const {
 const variants = {
   default: 'bg-white border border-line shadow-card',
   soft: 'bg-surface border border-line',
-  featured: 'bg-white border-2 border-primary shadow-lift',
+  featured: 'bg-white border-2 border-primary shadow-lift ring-4 ring-primary/5',
   dark: 'bg-navy border border-white/10 text-white',
 } as const;
 const paddings = { none: '', md: 'p-6', lg: 'p-6 md:p-8' } as const;
@@ -35,7 +35,7 @@ const paddings = { none: '', md: 'p-6', lg: 'p-6 md:p-8' } as const;
     variants[variant],
     paddings[padding],
     interactive &&
-      'transition-[transform,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-1 hover:border-primary-300 hover:shadow-lift focus-visible:-translate-y-1',
+      'transition-[transform,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lift focus-visible:-translate-y-0.5',
     className,
   ]}
   {...rest}

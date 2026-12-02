@@ -1,0 +1,22 @@
+---
+/** Skeleton bar used inside mockups to suggest text/content. Sizes are in `em` (scales with the mockup). */
+interface Props {
+  w?: number;
+  h?: number;
+  tone?: 'line' | 'primary' | 'soft' | 'dark' | 'white';
+  round?: boolean;
+  class?: string;
+}
+const { w = 8, h = 0.9, tone = 'line', round = true, class: className } = Astro.props;
+const tones = {
+  line: 'bg-line',
+  primary: 'bg-primary',
+  soft: 'bg-primary-100',
+  dark: 'bg-navy/80',
+  white: 'bg-white/70',
+} as const;
+---
+
+<i
+  class:list={['block shrink-0', tones[tone], round ? 'rounded-full' : 'rounded-[0.3em]', className]}
+  style={`width:${w}em;height:${h}em`}></i>

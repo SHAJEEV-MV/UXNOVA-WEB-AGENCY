@@ -1,0 +1,57 @@
+---
+import { Info } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import TextLink from '../ui/TextLink.astro';
+import Button from '../ui/Button.astro';
+import ConceptPreview from '../mockups/ConceptPreview.astro';
+import { portfolio } from '../../config/content';
+---
+
+<Section id="portfolio" aria-labelledby="portfolio-title">
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <SectionHeader
+      id="portfolio-title"
+      eyebrow="Portfolio"
+      title="Selected Work & Digital Experiences."
+      description="Concept projects that show how we think about design, structure and usability."
+    />
+    <Button href="/portfolio/" variant="secondary" class="shrink-0 self-start whitespace-nowrap md:self-auto">View all work</Button>
+  </div>
+
+  <Grid cols={3} as="ul" class="mt-12 md:mt-14">
+    {
+      portfolio.map((p) => (
+        <li class="flex">
+          <Card as="article" padding="none" interactive class="group/card flex w-full flex-col overflow-hidden">
+            <div class="relative overflow-hidden border-b border-line">
+              <div class="transition-transform duration-500 ease-out-soft group-hover/card:scale-[1.03]">
+                <ConceptPreview kind={p.kind} />
+              </div>
+              <Badge tone="neutral" class="absolute left-4 top-4 bg-white/90 backdrop-blur">Concept project</Badge>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-primary-700">{p.category}</p>
+              <Heading as="h3" size="h4" class="mt-2">{p.title}</Heading>
+              <Text size="small" class="mt-2">{p.text}</Text>
+              <div class="mt-auto pt-5">
+                <TextLink href="/portfolio/" arrow>View Project<span class="sr-only">: {p.title}</span></TextLink>
+              </div>
+            </div>
+          </Card>
+        </li>
+      ))
+    }
+  </Grid>
+
+  <p class="mt-8 flex max-w-3xl gap-2.5 text-sm text-ink-muted">
+    <Info class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" />
+    These are UXNOVA concept projects created to demonstrate our design and development approach. They are not
+    client work. Real client projects will be added here as they launch.
+  </p>
+</Section>

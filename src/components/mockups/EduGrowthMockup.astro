@@ -1,0 +1,77 @@
+---
+/** Admissions CRM dashboard for the EduGrowth section. Illustrative only: no real names or figures. */
+import { LayoutDashboard, Users, GraduationCap, ChartColumn, Settings, Search, Bell, Phone, CalendarCheck, Plus } from '@lucide/astro';
+import Sk from './Sk.astro';
+const cols = [
+  { t: 'New enquiry', n: 3, c: 'bg-primary' },
+  { t: 'Contacted', n: 2, c: 'bg-accent' },
+  { t: 'Counselling', n: 2, c: 'bg-[#f5a623]' },
+  { t: 'Admitted', n: 1, c: 'bg-success' },
+];
+const bars = [40, 62, 48, 78, 58, 90, 70, 84];
+---
+
+<div class="mk-stage aspect-[60/42] w-full" aria-hidden="true">
+  <div class="mk-root" style="--u:60">
+    <!-- App window -->
+    <div class="absolute inset-0 overflow-hidden rounded-[1.4em] border border-white/10 bg-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)]">
+      <div class="grid h-full grid-cols-[6.5em_1fr]">
+        <!-- sidebar -->
+        <div class="flex flex-col items-center gap-[1.1em] border-r border-line bg-surface py-[1.6em]">
+          <span class="flex size-[2.8em] items-center justify-center rounded-[0.8em] bg-primary text-white"><GraduationCap class="size-[1.6em]" /></span>
+          {
+            [LayoutDashboard, Users, CalendarCheck, ChartColumn, Settings].map((I, i) => (
+              <span class:list={['flex size-[2.6em] items-center justify-center rounded-[0.7em]', i === 1 ? 'bg-primary-100 text-primary-700' : 'text-ink-subtle']}><I class="size-[1.4em]" /></span>
+            ))
+          }
+        </div>
+
+        <!-- main -->
+        <div class="min-w-0 p-[1.8em]">
+          <div class="flex items-center justify-between gap-[1em]">
+            <div>
+              <p class="text-[1.4em] font-extrabold tracking-[-0.02em]">Admissions</p>
+              <p class="text-[0.8em] text-ink-muted">Enquiries to admissions, in one place</p>
+            </div>
+            <div class="flex items-center gap-[0.8em]">
+              <span class="flex h-[2.4em] w-[12em] items-center gap-[0.5em] rounded-full bg-surface px-[1em] text-ink-subtle ring-1 ring-line"><Search class="size-[1.1em]" /><Sk w={5} h={0.5} /></span>
+              <span class="flex size-[2.4em] items-center justify-center rounded-full bg-surface text-ink-muted ring-1 ring-line"><Bell class="size-[1.2em]" /></span>
+              <span class="flex items-center gap-[0.4em] rounded-full bg-primary px-[1.2em] py-[0.6em] text-[0.8em] font-bold text-white"><Plus class="size-[1.1em]" />New</span>
+            </div>
+          </div>
+
+          <!-- pipeline -->
+          <div class="mt-[1.4em] grid grid-cols-4 gap-[1em]">
+            {
+              cols.map((col) => (
+                <div class="rounded-[0.9em] bg-surface p-[0.9em]">
+                  <div class="mb-[0.9em] flex items-center gap-[0.5em]"><span class:list={['size-[0.8em] rounded-full', col.c]}></span><span class="text-[0.78em] font-extrabold">{col.t}</span></div>
+                  <div class="space-y-[0.7em]">
+                    {Array.from({ length: col.n }, (_, i) => (
+                      <div class="rounded-[0.7em] border border-line bg-white p-[0.8em]">
+                        <Sk w={6.5} h={0.6} tone="dark" />
+                        <Sk w={4.5} h={0.45} class="mt-[0.45em]" />
+                        <div class="mt-[0.7em] flex items-center justify-between">
+                          <span class="size-[1.5em] rounded-full bg-primary-100"></span>
+                          {i === 0 && col.n > 1 ? <Phone class="size-[1.1em] text-primary-700" /> : <Sk w={2.4} h={0.4} />}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- analytics strip -->
+          <div class="mt-[1.2em] flex items-end gap-[1.6em] rounded-[0.9em] border border-line p-[1.1em]">
+            <div class="shrink-0 pb-[0.2em]"><p class="text-[0.85em] font-extrabold">Admissions analytics</p><Sk w={9} h={0.5} class="mt-[0.5em]" /></div>
+            <div class="flex h-[5em] flex-1 items-end gap-[0.7em]">
+              {bars.map((h, i) => <span class:list={['flex-1 rounded-t-[0.3em]', i === 5 ? 'bg-primary' : 'bg-primary-200']} style={`height:${h}%`}></span>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+---
+import { Check } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import Card from '../ui/Card.astro';
+import IconBox from '../ui/IconBox.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import TextLink from '../ui/TextLink.astro';
+import ConceptPreview from '../mockups/ConceptPreview.astro';
+import { services } from '../../config/content';
+import { whatsappUrl } from '../../lib/whatsapp';
+
+const wa = ['serviceWebsite', 'serviceWebApp', 'serviceAutomation', 'serviceUiux'] as const;
+---
+
+<Section id="services" aria-labelledby="services-title">
+  <SectionHeader
+    id="services-title"
+    eyebrow="Our services"
+    title="Digital Solutions Designed Around Your Business."
+    description="From your first website to custom applications, we help you build a stronger digital presence, step by step."
+  />
+  <Grid cols={2} as="ul" gap="lg" class="mt-12 md:mt-14">
+    {
+      services.map((s, i) => (
+        <li class="flex">
+          <Card as="article" padding="none" interactive class="flex w-full flex-col overflow-hidden">
+            <div class="aspect-[16/10] overflow-hidden border-b border-line">
+              <ConceptPreview kind={s.visual} />
+            </div>
+            <div class="flex flex-1 flex-col p-6 md:p-8">
+              <div class="flex items-center gap-4">
+                <IconBox><s.icon class="size-6" /></IconBox>
+                <Heading as="h3" size="h3">{s.title}</Heading>
+              </div>
+              <Text class="mt-4">{s.text}</Text>
+              <ul class="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                {
+                  s.points.map((p) => (
+                    <li class="flex items-start gap-2.5 text-[0.9375rem] font-medium text-ink">
+                      <Check class="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+                <TextLink href={`/services/#${s.id}`} arrow>Learn More<span class="sr-only"> about {s.title}</span></TextLink>
+                <TextLink href={whatsappUrl(wa[i])} class="text-ink-muted">Ask on WhatsApp<span class="sr-only"> about {s.title}</span></TextLink>
+              </div>
+            </div>
+          </Card>
+        </li>
+      ))
+    }
+  </Grid>
+</Section>

@@ -72,7 +72,8 @@ const full = unmatte(left, top, cw, ch);
 const fullImg = () => sharp(full, { raw: { width: cw, height: ch, channels: 4 } });
 console.log('Full logo crop', cw, 'x', ch, 'aspect', (cw / ch).toFixed(3));
 
-for (const w of [640, 1280]) {
+// 597:80 is the exact artwork proportion (1194x160), so these widths give whole-number heights
+for (const w of [597, 1194]) {
   await fullImg().resize({ width: w, kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(`${OUT}/uxnova-logo-${w}.png`);
   await fullImg().resize({ width: w, kernel: 'lanczos3' }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${OUT}/uxnova-logo-${w}.webp`);
 }

@@ -1,0 +1,33 @@
+---
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Grid from '../ui/Grid.astro';
+import Card from '../ui/Card.astro';
+import IconBox from '../ui/IconBox.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import { valueProps } from '../../config/content';
+---
+
+<Section tone="surface" aria-labelledby="value-title">
+  <SectionHeader
+    id="value-title"
+    eyebrow="Why it matters"
+    title="Everything You Need to Grow Digitally."
+    description="One team for design, development and automation, so your business has a single, reliable partner online."
+    align="center"
+  />
+  <Grid cols={4} as="ul" class="mt-12 md:mt-14">
+    {
+      valueProps.map((v) => (
+        <li class="flex">
+          <Card as="article" interactive class="w-full">
+            <IconBox size="lg"><v.icon class="size-7" /></IconBox>
+            <Heading as="h3" size="h4" class="mt-6">{v.title}</Heading>
+            <Text size="small" class="mt-2.5">{v.text}</Text>
+          </Card>
+        </li>
+      ))
+    }
+  </Grid>
+</Section>

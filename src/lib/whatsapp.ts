@@ -11,6 +11,12 @@ export const whatsappMessages = {
   business: 'Hello UXNOVA, I am interested in the Business website package priced at ₹14,999.',
   premium: 'Hello UXNOVA, I am interested in the Premium website package priced at ₹24,999.',
   custom: 'Hello UXNOVA, I would like to discuss a custom website or web application project.',
+  // Service-specific enquiries
+  serviceWebsite: 'Hello UXNOVA, I would like to know more about Website Design & Development.',
+  serviceWebApp: 'Hello UXNOVA, I would like to know more about Web Application Development.',
+  serviceAutomation: 'Hello UXNOVA, I would like to know more about AI & Business Automation.',
+  serviceUiux: 'Hello UXNOVA, I would like to know more about UI/UX Design.',
+  eduGrowth: 'Hello UXNOVA, I would like to know more about UXNOVA EduGrowth for my institution.',
 } as const;
 
 export type WhatsappTopic = keyof typeof whatsappMessages;

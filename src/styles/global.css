@@ -13,7 +13,7 @@
   --color-primary: #793edb;
   --color-accent: #b84aff;
   --color-navy: #080f25;
-  --color-surface: #f8f7fc;
+  --color-surface: #f7f3ff; /* Soft Lavender */
 
   /* Primary tints / shades (derived from #793EDB) */
   --color-primary-50: #f5f0fd;
@@ -27,12 +27,12 @@
   --color-primary-800: #4f2194;
   --color-primary-900: #3b196f;
 
-  /* Text + lines. All checked for contrast on white and #F8F7FC. */
+  /* Text + lines. All checked for contrast on white and Soft Lavender #F7F3FF. */
   --color-ink: #080f25; /* headings, body (navy)           19.0:1 on white */
-  --color-ink-muted: #4a516b; /* secondary text                   7.8:1 on white */
-  --color-ink-subtle: #6b7190; /* hints, captions (large/meta)     4.8:1 on white */
-  --color-line: #e6e3f0; /* borders, dividers */
-  --color-line-strong: #cfcbe0;
+  --color-ink-muted: #515875; /* body text (brand)                7.0:1 on white */
+  --color-ink-subtle: #5e6483; /* hints, captions                  5.9:1 on white */
+  --color-line: #e9e4f5; /* borders, dividers */
+  --color-line-strong: #d4cde8;
 
   /* States */
   --color-success: #0f7a41; /* also the WhatsApp button colour (5.4:1 with white text) */
@@ -42,17 +42,17 @@
   /* ---- Typography ---- */
   --font-sans: 'Manrope Variable', 'Noto Sans Malayalam Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --text-display: clamp(2.5rem, 1.4rem + 4.4vw, 4.25rem);
-  --text-display--line-height: 1.04;
+  --text-display: clamp(2.5rem, 1.55rem + 3.7vw, 3.875rem);
+  --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.035em;
   --text-display--font-weight: 800;
 
-  --text-h1: clamp(2.125rem, 1.4rem + 2.9vw, 3.25rem);
+  --text-h1: clamp(2rem, 1.4rem + 2.5vw, 3rem);
   --text-h1--line-height: 1.08;
   --text-h1--letter-spacing: -0.03em;
   --text-h1--font-weight: 800;
 
-  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
   --text-h2--line-height: 1.15;
   --text-h2--letter-spacing: -0.025em;
   --text-h2--font-weight: 800;
@@ -67,7 +67,7 @@
   --text-h4--letter-spacing: -0.01em;
   --text-h4--font-weight: 700;
 
-  --text-lead: 1.1875rem;
+  --text-lead: 1.125rem;
   --text-lead--line-height: 1.65;
 
   --text-eyebrow: 0.75rem;
@@ -85,14 +85,14 @@
   /* ---- Radius ---- */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 
   /* ---- Shadows (soft, navy- and purple-tinted) ---- */
   --shadow-xs: 0 1px 2px rgb(8 15 37 / 0.05);
-  --shadow-card: 0 1px 2px rgb(8 15 37 / 0.04), 0 10px 28px -12px rgb(8 15 37 / 0.1);
-  --shadow-lift: 0 2px 4px rgb(121 62 219 / 0.06), 0 24px 44px -18px rgb(121 62 219 / 0.32);
-  --shadow-float: 0 4px 8px rgb(8 15 37 / 0.06), 0 32px 64px -24px rgb(8 15 37 / 0.28);
+  --shadow-card: 0 1px 2px rgb(8 15 37 / 0.04), 0 8px 24px -12px rgb(76 44 140 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(121 62 219 / 0.06), 0 20px 40px -16px rgb(121 62 219 / 0.3);
+  --shadow-float: 0 2px 6px rgb(8 15 37 / 0.05), 0 14px 28px -10px rgb(76 44 140 / 0.16), 0 44px 80px -30px rgb(76 44 140 / 0.38);
   --shadow-focus: 0 0 0 4px rgb(121 62 219 / 0.18);
 
   /* ---- Motion ---- */
@@ -163,3 +163,32 @@
     }
   }
 }
+
+/* ==========================================================================
+   Mockups: UI illustrations built from HTML/CSS (no image files).
+   Everything inside uses `em`, and 1em = 1/--u of the stage width,
+   so a mockup scales perfectly from a 340px phone card to a 1200px hero.
+   ========================================================================== */
+.mk-stage {
+  container-type: inline-size;
+  position: relative;
+}
+.mk-root {
+  position: absolute;
+  inset: 0;
+  font-size: calc(100cqw / var(--u, 56));
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+@keyframes mk-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7em); }
+}
+.mk-float { animation: mk-float 7s ease-in-out infinite; }
+.mk-float-delay { animation: mk-float 8s ease-in-out -3s infinite; }
+
+/* Native <details> accordion: smooth chevron, no JavaScript */
+details[data-faq] > summary { list-style: none; }
+details[data-faq] > summary::-webkit-details-marker { display: none; }
+details[data-faq][open] .faq-chevron { transform: rotate(180deg); }

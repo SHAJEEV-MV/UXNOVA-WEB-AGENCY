@@ -1,0 +1,27 @@
+---
+import { ArrowRight, MessageCircle } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import Button from '../ui/Button.astro';
+import { whatsappUrl } from '../../lib/whatsapp';
+---
+
+<Section tone="navy" class="isolate overflow-hidden" aria-labelledby="cta-title">
+  <!-- subtle purple atmosphere -->
+  <div class="pointer-events-none absolute left-1/2 top-0 -z-10 h-[28rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(121_62_219/0.5),transparent)]"></div>
+  <div class="pointer-events-none absolute -bottom-40 right-0 -z-10 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(184_74_255/0.22),transparent)]"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_80%_at_50%_0%,black,transparent_75%)]"></div>
+
+  <div class="mx-auto max-w-3xl text-center">
+    <Heading as="h2" size="h1" tone="light" id="cta-title">Let's Build Something That Moves Your Business Forward.</Heading>
+    <Text size="lead" tone="onDark" class="mx-auto mt-6 max-w-xl">
+      Tell us about your business. We will help you find the right digital solution.
+    </Text>
+    <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <Button href="/contact/" variant="light" size="lg">Start Your Project <ArrowRight class="size-5" aria-hidden="true" /></Button>
+      <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+    </div>
+    <p class="mt-6 text-sm text-white/60">Free demo. Based in Kerala, India.</p>
+  </div>
+</Section>

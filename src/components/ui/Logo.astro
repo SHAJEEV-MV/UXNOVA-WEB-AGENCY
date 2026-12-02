@@ -3,8 +3,8 @@
  * The ONE place the logo is rendered. To update the logo, replace the files in
  * public/assets/logo/ (run `npm run assets:logo`); every page picks it up.
  *
- * variant="header"  → 32px tall on mobile, 40px from tablet up
- * variant="footer"  → 36px tall on mobile, 44px from tablet up
+ * variant="header"  → 26px tall on mobile, 32px from tablet up
+ * variant="footer"  → 29px tall
  * Aspect ratio is fixed by width/height attributes, so it never stretches or shifts layout.
  */
 interface Props {
@@ -15,13 +15,13 @@ interface Props {
 const { variant = 'header', href = '/', class: className } = Astro.props;
 
 const sizes = {
-  header: 'h-8 md:h-10',
-  footer: 'h-9 md:h-11',
+  header: 'h-[1.625rem] md:h-8', // 26px mobile / 32px desktop (was 32 / 40)
+  footer: 'h-[1.8125rem]', // 29px tall (was 36)
 } as const;
 
-// Source files are 640 and 1280 px wide at 1194:160 proportions
-const W = 640;
-const H = 86;
+// Source files are 597 and 1194 px wide: exact 597:80 proportions
+const W = 597;
+const H = 80;
 ---
 
 {
@@ -29,17 +29,17 @@ const H = 86;
     <picture class={className}>
       <source
         type="image/webp"
-        srcset="/assets/logo/uxnova-logo-640.webp 640w, /assets/logo/uxnova-logo-1280.webp 1280w"
-        sizes="(min-width: 768px) 300px, 240px"
+        srcset="/assets/logo/uxnova-logo-597.webp 597w, /assets/logo/uxnova-logo-1194.webp 1194w"
+        sizes="(min-width: 768px) 240px, 195px"
       />
       <img
-        src="/assets/logo/uxnova-logo-640.png"
-        srcset="/assets/logo/uxnova-logo-640.png 640w, /assets/logo/uxnova-logo-1280.png 1280w"
-        sizes="(min-width: 768px) 300px, 240px"
+        src="/assets/logo/uxnova-logo-597.png"
+        srcset="/assets/logo/uxnova-logo-597.png 597w, /assets/logo/uxnova-logo-1194.png 1194w"
+        sizes="(min-width: 768px) 240px, 195px"
         width={W}
         height={H}
         alt="UXNOVA"
-        class:list={['block w-auto select-none', sizes[variant]]}
+        class:list={['block w-auto max-w-none select-none', sizes[variant]]}
         decoding="async"
       />
     </picture>
@@ -52,17 +52,17 @@ const H = 86;
       <picture>
         <source
           type="image/webp"
-          srcset="/assets/logo/uxnova-logo-640.webp 640w, /assets/logo/uxnova-logo-1280.webp 1280w"
-          sizes="(min-width: 768px) 300px, 240px"
+          srcset="/assets/logo/uxnova-logo-597.webp 597w, /assets/logo/uxnova-logo-1194.webp 1194w"
+          sizes="(min-width: 768px) 240px, 195px"
         />
         <img
-          src="/assets/logo/uxnova-logo-640.png"
-          srcset="/assets/logo/uxnova-logo-640.png 640w, /assets/logo/uxnova-logo-1280.png 1280w"
-          sizes="(min-width: 768px) 300px, 240px"
+          src="/assets/logo/uxnova-logo-597.png"
+          srcset="/assets/logo/uxnova-logo-597.png 597w, /assets/logo/uxnova-logo-1194.png 1194w"
+          sizes="(min-width: 768px) 240px, 195px"
           width={W}
           height={H}
           alt="UXNOVA"
-          class:list={['block w-auto select-none', sizes[variant]]}
+          class:list={['block w-auto max-w-none select-none', sizes[variant]]}
           decoding="async"
         />
       </picture>

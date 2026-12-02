@@ -1,17 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/ui/Section.astro';
-import Heading from '../components/ui/Heading.astro';
-import Text from '../components/ui/Text.astro';
-import Button from '../components/ui/Button.astro';
+import Hero from '../components/home/Hero.astro';
+import ValueProps from '../components/home/ValueProps.astro';
+import Services from '../components/home/Services.astro';
+import EduGrowth from '../components/home/EduGrowth.astro';
+import Process from '../components/home/Process.astro';
+import Portfolio from '../components/home/Portfolio.astro';
+import Pricing from '../components/home/Pricing.astro';
+import WhyUxnova from '../components/home/WhyUxnova.astro';
+import Faq from '../components/home/Faq.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { faqs } from '../config/faq';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
-<BaseLayout title="UXNOVA | Design. Develop. Automate." noindex>
-  <Section>
-    <div class="max-w-2xl">
-      <Heading as="h1" size="h1">Homepage coming next.</Heading>
-      <Text size="lead" class="mt-4">The design system is ready for review. The homepage is built after your approval.</Text>
-      <Button href="/design-system/" class="mt-8">View the design system</Button>
-    </div>
-  </Section>
+<BaseLayout
+  title="Website Design & Development in Kerala | UXNOVA"
+  description="UXNOVA is a digital agency in Kerala, India. Website design and development, web applications, UI/UX design and automation. Packages from ₹9,999."
+  jsonLd={[faqSchema]}
+>
+  <Hero />
+  <ValueProps />
+  <Services />
+  <EduGrowth />
+  <Process />
+  <Portfolio />
+  <Pricing />
+  <WhyUxnova />
+  <Faq />
+  <FinalCta />
 </BaseLayout>

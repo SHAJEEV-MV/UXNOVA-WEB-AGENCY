@@ -29,16 +29,18 @@ const {
 
 const base =
   'group/btn inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-md font-bold ' +
-  'transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out-soft ' +
+  'transition-[background-color,color,border-color,box-shadow,transform,filter] duration-200 ease-out-soft ' +
   'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary ' +
-  'active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-55 disabled:pointer-events-none disabled:opacity-55';
+  'hover:-translate-y-px active:translate-y-0 aria-disabled:pointer-events-none aria-disabled:opacity-55 disabled:pointer-events-none disabled:opacity-55';
 
 const variants = {
   primary:
-    'bg-primary text-white shadow-[0_1px_2px_rgb(8_15_37/0.12),0_8px_20px_-8px_rgb(121_62_219/0.65)] ' +
-    'hover:bg-primary-700 hover:shadow-[0_1px_2px_rgb(8_15_37/0.12),0_14px_28px_-10px_rgb(121_62_219/0.75)]',
+    'bg-[linear-gradient(135deg,#8449e0_0%,#6a2fcb_100%)] text-white ' +
+    'shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(8_15_37/0.14),0_10px_22px_-10px_rgb(106_47_203/0.75)] ' +
+    'hover:brightness-110 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(8_15_37/0.14),0_16px_28px_-10px_rgb(106_47_203/0.85)]',
   secondary:
-    'border border-line-strong bg-white text-ink hover:border-primary hover:text-primary-700 hover:bg-primary-50',
+    'border border-line-strong bg-white text-ink shadow-xs ' +
+    'hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 hover:shadow-card',
   ghost: 'text-primary-700 hover:bg-primary-50',
   whatsapp: 'bg-success text-white hover:bg-[#0b6636] shadow-[0_8px_20px_-10px_rgb(15_122_65/0.7)]',
   light: 'bg-white text-navy hover:bg-primary-50',

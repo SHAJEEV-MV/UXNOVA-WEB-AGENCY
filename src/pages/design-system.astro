@@ -47,23 +47,23 @@ const brand = [
   { name: 'Accent Purple', token: 'accent', hex: '#B84AFF', use: 'Highlights on navy, graphics' },
   { name: 'Midnight Navy', token: 'navy / ink', hex: '#080F25', use: 'Headings, body text, dark sections' },
   { name: 'White', token: 'white', hex: '#FFFFFF', use: 'Page and card backgrounds' },
-  { name: 'Light Background', token: 'surface', hex: '#F8F7FC', use: 'Alternate sections, soft cards' },
+  { name: 'Soft Lavender', token: 'surface', hex: '#F7F3FF', use: 'Alternate sections, soft cards' },
 ];
 const scale = [
   ['50', '#F5F0FD'], ['100', '#EBE1FA'], ['200', '#D8C3F5'], ['300', '#BF9BEE'], ['400', '#A06CE5'],
   ['500', '#8A52DF'], ['600', '#793EDB'], ['700', '#6329BC'], ['800', '#4F2194'], ['900', '#3B196F'],
 ];
 const support = [
-  { name: 'Ink muted', token: 'ink-muted', hex: '#4A516B', use: 'Secondary text' },
-  { name: 'Ink subtle', token: 'ink-subtle', hex: '#6B7190', use: 'Hints, captions' },
+  { name: 'Ink muted', token: 'ink-muted', hex: '#515875', use: 'Secondary text' },
+  { name: 'Ink subtle', token: 'ink-subtle', hex: '#5E6483', use: 'Hints, captions' },
   { name: 'Line', token: 'line', hex: '#E6E3F0', use: 'Borders, dividers' },
   { name: 'Success / WhatsApp', token: 'success', hex: '#0F7A41', use: 'WhatsApp button, success' },
   { name: 'Danger', token: 'danger', hex: '#B42318', use: 'Errors' },
 ];
 const pairs = [
   ['Navy text on white', '#080F25', '#FFFFFF'],
-  ['Muted text on white', '#4A516B', '#FFFFFF'],
-  ['Subtle text on white', '#6B7190', '#FFFFFF'],
+  ['Muted text on white', '#515875', '#FFFFFF'],
+  ['Subtle text on white', '#5E6483', '#FFFFFF'],
   ['White on Primary (buttons)', '#FFFFFF', '#793EDB'],
   ['Primary 700 on white (links)', '#6329BC', '#FFFFFF'],
   ['Accent on navy', '#B84AFF', '#080F25'],
@@ -132,7 +132,7 @@ const sections = [
         </div>
       </Card>
       <Card variant="soft" padding="lg">
-        <p class="text-eyebrow uppercase text-ink-subtle">Footer · 36px mobile / 44px desktop</p>
+        <p class="text-eyebrow uppercase text-ink-subtle">Footer · 36px</p>
         <div class="mt-8 flex min-h-24 items-center rounded-md bg-surface px-6 ring-1 ring-line">
           <Logo variant="footer" href={null} />
         </div>
@@ -143,7 +143,7 @@ const sections = [
         <div class="max-w-xl">
           <Heading as="h3" size="h4">Usage rules</Heading>
           <ul class="mt-3 space-y-2 text-[0.9375rem] text-ink-muted">
-            <li class="flex gap-2"><Check class="mt-1 size-4 shrink-0 text-success" aria-hidden="true" />Use on white or light (#F8F7FC) backgrounds. The wordmark is dark violet and needs a light surface.</li>
+            <li class="flex gap-2"><Check class="mt-1 size-4 shrink-0 text-success" aria-hidden="true" />Use on white or light (#F7F3FF) backgrounds. The wordmark is dark violet and needs a light surface.</li>
             <li class="flex gap-2"><Check class="mt-1 size-4 shrink-0 text-success" aria-hidden="true" />Keep clear space around it of at least the height of the “U”.</li>
             <li class="flex gap-2"><TriangleAlert class="mt-1 size-4 shrink-0 text-danger" aria-hidden="true" />Do not place on navy, recolour, stretch, rotate or add effects.</li>
           </ul>

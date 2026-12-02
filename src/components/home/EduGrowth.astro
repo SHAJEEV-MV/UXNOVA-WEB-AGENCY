@@ -1,0 +1,58 @@
+---
+import { ArrowRight, Info } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import Badge from '../ui/Badge.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import Button from '../ui/Button.astro';
+import IconBox from '../ui/IconBox.astro';
+import EduGrowthMockup from '../mockups/EduGrowthMockup.astro';
+import { eduGrowthFeatures } from '../../config/content';
+import { whatsappUrl } from '../../lib/whatsapp';
+---
+
+<Section tone="navy" id="edugrowth" class="overflow-hidden" aria-labelledby="edugrowth-title">
+  <div class="pointer-events-none absolute -left-32 top-0 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(121_62_219/0.35),transparent)]"></div>
+  <div class="pointer-events-none absolute -right-40 bottom-0 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(184_74_255/0.18),transparent)]"></div>
+
+  <div class="relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <Eyebrow tone="onDark">UXNOVA EduGrowth</Eyebrow>
+        <Badge tone="dark">Product concept</Badge>
+      </div>
+      <Heading as="h2" tone="light" id="edugrowth-title" class="mt-4">A Smarter Way to Manage Admissions.</Heading>
+      <Text size="lead" tone="onDark" class="mt-5">
+        A digital platform designed for educational institutions to manage student enquiries, admissions and
+        follow-ups in one place.
+      </Text>
+
+      <ul class="mt-9 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+        {
+          eduGrowthFeatures.map((f) => (
+            <li class="flex items-center gap-3.5 text-[0.9375rem] font-semibold text-white">
+              <IconBox tone="onDark" class="!size-10 !rounded-[0.65rem]"><f.icon class="size-5" /></IconBox>
+              {f.label}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href="/solutions/" variant="light" size="lg">Explore EduGrowth <ArrowRight class="size-5" aria-hidden="true" /></Button>
+        <Button href={whatsappUrl('eduGrowth')} variant="outlineLight" size="lg">Ask about EduGrowth</Button>
+      </div>
+
+      <p class="mt-8 flex max-w-lg gap-2.5 text-sm text-white/65">
+        <Info class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+        EduGrowth is a UXNOVA product concept in development. It is not yet available as a live product, and
+        the dashboard shown is an illustration.
+      </p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[40rem] lg:max-w-none">
+      <EduGrowthMockup />
+    </div>
+  </div>
+</Section>

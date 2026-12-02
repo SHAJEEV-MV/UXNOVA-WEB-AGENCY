@@ -1,0 +1,51 @@
+---
+import { ChevronDown, MessageCircle } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+import { faqs } from '../../config/faq';
+import { whatsappUrl } from '../../lib/whatsapp';
+---
+
+<Section tone="surface" id="faq" aria-labelledby="faq-title">
+  <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <Eyebrow class="mb-4">FAQ</Eyebrow>
+      <Heading as="h2" id="faq-title">Questions We Often Hear.</Heading>
+      <Text size="lead" class="mt-5">Honest answers to the most common questions about working with us.</Text>
+      <Card padding="lg" class="mt-8 max-w-sm">
+        <p class="font-extrabold">Still have a question?</p>
+        <Text size="small" class="mt-1.5">Ask us directly on WhatsApp.</Text>
+        <Button href={whatsappUrl('general')} variant="whatsapp" class="mt-5" full>
+          <MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp
+        </Button>
+      </Card>
+    </div>
+
+    <div class="space-y-3">
+      {
+        faqs.map((f, i) => (
+          <details
+            data-faq
+            name="faq"
+            open={i === 0}
+            class="group rounded-lg border border-line bg-white shadow-xs transition-[border-color,box-shadow] duration-200 open:border-primary-300 open:shadow-card hover:border-primary-200"
+          >
+            <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-lg px-5 py-4 text-left text-base font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:px-6 md:text-[1.0625rem]">
+              <h3 class="text-[inherit] font-[inherit]">{f.q}</h3>
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-colors group-open:bg-primary group-open:text-white">
+                <ChevronDown class="faq-chevron size-4 transition-transform duration-300" aria-hidden="true" />
+              </span>
+            </summary>
+            <div class="px-5 pb-5 md:px-6 md:pb-6">
+              <p class="max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted md:text-base">{f.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>

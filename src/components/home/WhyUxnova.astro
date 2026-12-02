@@ -1,0 +1,38 @@
+---
+import Section from '../ui/Section.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import Card from '../ui/Card.astro';
+import IconBox from '../ui/IconBox.astro';
+import Button from '../ui/Button.astro';
+import { whyReasons } from '../../config/content';
+---
+
+<Section aria-labelledby="why-title">
+  <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <Eyebrow class="mb-4">Why UXNOVA</Eyebrow>
+      <Heading as="h2" id="why-title">Why Businesses Choose UXNOVA.</Heading>
+      <Text size="lead" class="mt-5">
+        We keep things simple: thoughtful design, clear pricing, solid technology and support you can reach
+        when you need it.
+      </Text>
+      <Button href="/about/" variant="secondary" class="mt-8">About UXNOVA</Button>
+    </div>
+
+    <ul class="grid gap-5 sm:grid-cols-2">
+      {
+        whyReasons.map((r) => (
+          <li class="flex">
+            <Card variant="soft" as="article" padding="lg" class="w-full transition-colors duration-300 hover:border-primary-300 hover:bg-white">
+              <IconBox tone="solid"><r.icon class="size-6" /></IconBox>
+              <Heading as="h3" size="h4" class="mt-6">{r.title}</Heading>
+              <Text size="small" class="mt-2.5">{r.text}</Text>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

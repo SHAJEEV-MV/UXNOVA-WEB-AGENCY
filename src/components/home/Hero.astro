@@ -1,0 +1,63 @@
+---
+import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Button from '../ui/Button.astro';
+import HeroMockup from '../mockups/HeroMockup.astro';
+import { whatsappUrl } from '../../lib/whatsapp';
+
+const trust = ['Transparent pricing from ₹9,999', 'Malayalam & English websites', 'Based in Kerala, India'];
+---
+
+<section class="relative isolate overflow-hidden bg-gradient-to-b from-surface via-white to-white" aria-labelledby="hero-title">
+  <!-- soft lavender atmosphere + fine grid -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(121_62_219/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(121_62_219/0.05)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_72%_35%,black,transparent_75%)]"></div>
+  <div class="pointer-events-none absolute -right-48 -top-48 -z-10 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(184_74_255/0.16),transparent)]"></div>
+  <div class="pointer-events-none absolute -left-40 bottom-0 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(121_62_219/0.09),transparent)]"></div>
+
+  <Container class="grid items-center gap-14 py-12 md:py-16 lg:grid-cols-[1fr_1.12fr] lg:gap-6 lg:py-20 xl:gap-8 xl:py-24">
+    <div class="max-w-[35rem]">
+      <Eyebrow pill>Digital Design &amp; Technology Agency</Eyebrow>
+
+      <h1 id="hero-title" class="mt-7 text-balance text-display text-ink">
+        Your Business Deserves a <span class="text-primary-700">Better Digital Future.</span>
+      </h1>
+
+      <p class="mt-6 max-w-[32rem] text-lead text-ink-muted">
+        From professional websites to powerful web applications and intelligent automation, UXNOVA helps
+        businesses move forward with technology.
+      </p>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button href="/contact/" size="lg">Get a Free Demo <ArrowRight class="size-5" aria-hidden="true" /></Button>
+        <Button href="#services" variant="secondary" size="lg">Explore Our Services</Button>
+      </div>
+      <p class="mt-5">
+        <a
+          href={whatsappUrl('general')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-bold text-success underline decoration-success/30 underline-offset-4 transition-colors hover:decoration-success"
+        >
+          <MessageCircle class="size-5" aria-hidden="true" />
+          Prefer WhatsApp? Chat with us
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </p>
+
+      <ul class="mt-10 flex flex-col gap-2.5 border-t border-line pt-7 text-[0.9375rem] font-semibold text-ink-muted sm:flex-row sm:flex-wrap sm:gap-x-7">
+        {
+          trust.map((t) => (
+            <li class="flex items-center gap-2"><Check class="size-4 shrink-0 text-primary" aria-hidden="true" />{t}</li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Mockup on a soft lavender plate for depth -->
+    <div class="relative mx-auto w-full max-w-[36rem] lg:-mr-6 lg:max-w-none xl:-mr-12">
+      <div class="absolute inset-x-[-3%] inset-y-[3%] -z-10 rounded-[2rem] border border-primary-100/80 bg-gradient-to-br from-primary-100/70 via-white/50 to-accent/10 shadow-[0_40px_80px_-40px_rgb(76_44_140/0.35)]" aria-hidden="true"></div>
+      <HeroMockup />
+    </div>
+  </Container>
+</section>

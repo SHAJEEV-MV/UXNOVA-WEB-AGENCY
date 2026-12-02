@@ -11,14 +11,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80"
+  class="sticky top-0 z-50 border-b border-line/70 bg-white/90 shadow-[0_1px_0_rgb(8_15_37/0.02),0_10px_28px_-22px_rgb(76_44_140/0.3)] backdrop-blur-xl transition-shadow duration-300 data-[scrolled=true]:shadow-[0_1px_0_rgb(8_15_37/0.03),0_14px_30px_-18px_rgb(76_44_140/0.42)] supports-[backdrop-filter]:bg-white/80"
 >
-  <Container class="flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+  <Container class="flex h-14 items-center justify-between gap-6 md:h-16">
     <Logo variant="header" />
 
     <!-- Desktop navigation -->
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-1">
+      <ul class="flex items-center gap-0.5 xl:gap-1.5">
         {
           nav.map((item) => (
             <li>
@@ -26,8 +26,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 class:list={[
-                  'relative rounded-md px-3.5 py-2 text-[0.9375rem] font-semibold transition-colors duration-200',
-                  'after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out-soft',
+                  'relative rounded-md px-3 py-2 text-[0.9375rem] font-semibold transition-colors duration-200 xl:px-4',
+                  'after:absolute after:inset-x-3 xl:after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out-soft',
                   isActive(item.href)
                     ? 'text-primary-700 after:scale-x-100'
                     : 'text-ink-muted hover:text-ink hover:after:scale-x-100',
@@ -42,7 +42,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </nav>
 
     <div class="flex items-center gap-3">
-      <Button href={headerCta.href} size="sm" class="max-sm:hidden lg:min-h-11 lg:px-6 lg:text-[0.9375rem]">
+      <Button href={headerCta.href} size="sm" class="max-sm:hidden">
         {headerCta.label}
       </Button>
 
@@ -62,7 +62,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   </Container>
 
   <!-- Mobile menu panel -->
-  <div id="mobile-menu" class="hidden border-t border-line bg-white lg:hidden">
+  <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-line bg-white shadow-[0_24px_40px_-24px_rgb(8_15_37/0.25)] lg:hidden">
     <Container class="py-4">
       <nav aria-label="Mobile">
         <ul class="flex flex-col">
@@ -93,6 +93,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 </header>
 
 <script>
+  // Soft shadow grows slightly once the page is scrolled
+  const header = document.getElementById('site-header');
+  if (header) {
+    const onScroll = () => header.setAttribute('data-scrolled', String(window.scrollY > 6));
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   const btn = document.getElementById('menu-toggle');
   const panel = document.getElementById('mobile-menu');
   if (btn && panel) {
