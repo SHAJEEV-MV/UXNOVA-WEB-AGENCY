@@ -1,0 +1,54 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import Container from './Container.astro';
+import Eyebrow from './Eyebrow.astro';
+import type { Crumb } from '../../lib/seo';
+
+/**
+ * Top band of every inner page: breadcrumbs, label, the page's single <h1>, intro text and optional actions.
+ * Slots: default = actions (buttons) · "aside" = optional visual on the right
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  crumbs?: Crumb[];
+  id?: string;
+}
+const { eyebrow, title, description, crumbs = [], id = 'page-title' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class="relative isolate overflow-hidden border-b border-primary-100/60 bg-gradient-to-b from-surface to-white" aria-labelledby={id}>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(121_62_219/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(121_62_219/0.05)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_90%_at_80%_20%,black,transparent_75%)]"></div>
+  <div class="pointer-events-none absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(184_74_255/0.14),transparent)]"></div>
+
+  <Container class:list={['py-10 md:py-14 lg:py-16', hasAside && 'grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12']}>
+    <div class="max-w-2xl">
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" class="mb-6">
+            <ol class="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted">
+              <li><a href="/" class="rounded-sm font-semibold transition-colors hover:text-primary-700">Home</a></li>
+              {crumbs.map((c, i) => (
+                <li class="flex items-center gap-1.5">
+                  <ChevronRight class="size-3.5 text-ink-subtle" aria-hidden="true" />
+                  {i === crumbs.length - 1 ? (
+                    <span aria-current="page" class="font-semibold text-ink">{c.label}</span>
+                  ) : (
+                    <a href={c.href} class="rounded-sm font-semibold transition-colors hover:text-primary-700">{c.label}</a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      {eyebrow && <Eyebrow pill class="mb-5">{eyebrow}</Eyebrow>}
+      <h1 id={id} class="text-balance text-h1 text-ink">{title}</h1>
+      {description && <p class="mt-5 max-w-xl text-lead text-ink-muted text-pretty">{description}</p>}
+      {Astro.slots.has('default') && <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><slot /></div>}
+    </div>
+    {hasAside && <div class="relative"><slot name="aside" /></div>}
+  </Container>
+</section>

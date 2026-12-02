@@ -1,0 +1,143 @@
+---
+import { ArrowRight, MessageCircle, Info, MonitorSmartphone, Compass, Search, LayoutDashboard, Headset, Eye, UserRoundPlus, Phone, GraduationCap, ChartColumn } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Card from '../components/ui/Card.astro';
+import Grid from '../components/ui/Grid.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import IconBox from '../components/ui/IconBox.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import EduGrowthMockup from '../components/mockups/EduGrowthMockup.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { whatsappUrl } from '../lib/whatsapp';
+import { breadcrumbSchema } from '../lib/seo';
+
+const crumbs = [{ label: 'Solutions', href: '/solutions/' }];
+
+const features = [
+  { icon: MonitorSmartphone, title: 'Institute website', text: 'A professional public website with your courses, facilities and clear ways for families to get in touch.' },
+  { icon: Compass, title: 'Course catalogue', text: 'Each course on its own page, with details, eligibility and a direct enquiry button.' },
+  { icon: Search, title: 'Student enquiry forms', text: 'Simple forms that capture who is interested in which course, straight into your system.' },
+  { icon: LayoutDashboard, title: 'Admissions CRM', text: 'Every enquiry on one board, moving from new enquiry to counselling to admission.' },
+  { icon: Headset, title: 'Follow-up management', text: 'Notes and reminders so each family hears back, and nothing slips through.' },
+  { icon: Eye, title: 'Admissions analytics', text: 'See which courses and sources bring enquiries, so you can plan with confidence.' },
+];
+const steps = [
+  { icon: UserRoundPlus, title: 'Enquiry arrives', text: 'A student or parent submits the form on your website or contacts you on WhatsApp.' },
+  { icon: Phone, title: 'Team follows up', text: 'The right counsellor sees the enquiry, calls, and records what was discussed.' },
+  { icon: GraduationCap, title: 'Admission progresses', text: 'Move the enquiry through counselling, application and admission in one place.' },
+  { icon: ChartColumn, title: 'You see the picture', text: 'Simple reports show how many enquiries became admissions and where they came from.' },
+];
+---
+
+<BaseLayout
+  title="UXNOVA EduGrowth: Admissions Management Concept"
+  description="UXNOVA EduGrowth is a product concept for educational institutions: institute website, enquiry forms, admissions CRM and follow-up management in one place."
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Solutions"
+    title="Solutions Built Around Real Business Problems."
+    description="Beyond websites, we are building focused tools for the problems our clients face every day. Our first concept is UXNOVA EduGrowth, for educational institutions."
+    crumbs={crumbs}
+  >
+    <Button href="#edugrowth" size="lg">Explore EduGrowth <ArrowRight class="size-5" aria-hidden="true" /></Button>
+    <Button href="/contact/?service=webapp" variant="secondary" size="lg">Discuss a custom solution</Button>
+  </PageHero>
+
+  <!-- EduGrowth overview -->
+  <Section tone="navy" id="edugrowth" class="overflow-hidden" aria-labelledby="eg-title">
+    <div class="pointer-events-none absolute -left-32 top-0 size-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(121_62_219/0.35),transparent)]"></div>
+    <div class="relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <div>
+        <div class="flex flex-wrap items-center gap-3">
+          <Badge tone="dark">Product concept</Badge>
+          <span class="text-eyebrow uppercase text-accent">UXNOVA EduGrowth</span>
+        </div>
+        <Heading as="h2" tone="light" id="eg-title" class="mt-4">A Smarter Way to Manage Admissions.</Heading>
+        <Text size="lead" tone="onDark" class="mt-5">
+          A digital platform designed for educational institutions to manage student enquiries, admissions and
+          follow-ups in one place.
+        </Text>
+        <p class="mt-7 flex max-w-lg gap-2.5 text-sm text-white/70">
+          <Info class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+          EduGrowth is a UXNOVA product concept in development. It is not yet available as a live product, and
+          the dashboard shown is an illustration.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Button href={whatsappUrl('eduGrowth')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Ask about EduGrowth</Button>
+          <Button href="/contact/?service=webapp" variant="outlineLight" size="lg">Send an enquiry</Button>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[40rem] lg:max-w-none"><EduGrowthMockup /></div>
+    </div>
+  </Section>
+
+  <!-- Features -->
+  <Section aria-labelledby="eg-features">
+    <SectionHeader id="eg-features" eyebrow="Planned capabilities" title="Everything an admissions team needs, in one place." description="These are the capabilities we are designing EduGrowth around." />
+    <Grid cols={3} as="ul" class="mt-12">
+      {features.map((f) => (
+        <li class="flex">
+          <Card as="article" interactive class="w-full">
+            <IconBox><f.icon class="size-6" /></IconBox>
+            <Heading as="h3" size="h4" class="mt-5">{f.title}</Heading>
+            <Text size="small" class="mt-2">{f.text}</Text>
+          </Card>
+        </li>
+      ))}
+    </Grid>
+  </Section>
+
+  <!-- How it works -->
+  <Section tone="surface" aria-labelledby="eg-flow">
+    <SectionHeader id="eg-flow" eyebrow="How it would work" title="From first enquiry to confirmed admission." align="center" />
+    <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="relative">
+          <Card class="h-full">
+            <div class="flex items-center justify-between">
+              <IconBox tone="solid"><s.icon class="size-6" /></IconBox>
+              <span class="text-sm font-extrabold text-primary-700">0{i + 1}</span>
+            </div>
+            <Heading as="h3" size="h4" class="mt-5">{s.title}</Heading>
+            <Text size="small" class="mt-2">{s.text}</Text>
+          </Card>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <!-- Who + what you can do today -->
+  <Section aria-labelledby="eg-who">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <Card padding="lg">
+        <Heading as="h2" size="h3" id="eg-who">Who it is for</Heading>
+        <ul class="mt-4 space-y-2.5 text-ink-muted">
+          <li>Schools, colleges and institutes handling many admission enquiries</li>
+          <li>Coaching and training centres tracking leads and follow-ups</li>
+          <li>Institutions still using notebooks, spreadsheets or scattered messages</li>
+        </ul>
+      </Card>
+      <Card variant="featured" padding="lg">
+        <Heading as="h2" size="h3">What you can do today</Heading>
+        <Text class="mt-3">
+          EduGrowth is still a concept, but we can already build the parts you need: a professional institute
+          website, enquiry forms and a custom admissions management system designed around your process.
+        </Text>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Button href="/contact/?service=webapp">Discuss your institution <ArrowRight class="size-4" aria-hidden="true" /></Button>
+          <Button href="/pricing/" variant="secondary">See website packages</Button>
+        </div>
+      </Card>
+    </div>
+    <p class="mt-8 text-center text-sm text-ink-muted">Want another kind of business tool? <TextLink href="/services/#web-application-development">See our web application services</TextLink>.</p>
+  </Section>
+
+  <FinalCta />
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { ArrowRight, MessageCircle } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import { whatsappUrl } from '../lib/whatsapp';
+---
+
+<BaseLayout title="Page not found" description="The page you are looking for could not be found." noindex>
+  <Section class="bg-gradient-to-b from-surface to-white">
+    <div class="mx-auto max-w-xl text-center">
+      <Eyebrow pill>Error 404</Eyebrow>
+      <h1 class="mt-6 text-balance text-h1">This page could not be found.</h1>
+      <p class="mt-5 text-lead text-ink-muted">The link may be old, or the page may have moved. Try one of these instead.</p>
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <Button href="/" size="lg">Back to home <ArrowRight class="size-5" aria-hidden="true" /></Button>
+        <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

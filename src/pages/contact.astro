@@ -1,0 +1,303 @@
+---
+import { MessageCircle, Mail, MapPin, Clock, CircleCheck, TriangleAlert, ArrowRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Card from '../components/ui/Card.astro';
+import Button from '../components/ui/Button.astro';
+import Field from '../components/ui/Field.astro';
+import IconBox from '../components/ui/IconBox.astro';
+import { site } from '../config/site';
+import { whatsappUrl, whatsappConfigured } from '../lib/whatsapp';
+import { breadcrumbSchema } from '../lib/seo';
+
+const crumbs = [{ label: 'Contact', href: '/contact/' }];
+// Where the form posts. EMPTY = the online form is not switched on yet (see README / contact.php).
+const endpoint = (import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined) ?? '';
+const waBase = whatsappUrl('general').split('?')[0]; // https://wa.me/<number>
+
+const services = [
+  { value: 'website', label: 'Website Design & Development' },
+  { value: 'webapp', label: 'Web Application Development' },
+  { value: 'automation', label: 'AI & Business Automation' },
+  { value: 'uiux', label: 'UI/UX Design' },
+  { value: 'other', label: 'Something else / not sure' },
+];
+const packages = [
+  { value: 'starter', label: 'Starter – ₹9,999' },
+  { value: 'business', label: 'Business – ₹14,999' },
+  { value: 'premium', label: 'Premium – ₹24,999' },
+  { value: 'custom', label: 'Custom project' },
+];
+const budgets = [
+  { value: 'under-10k', label: 'Below ₹10,000' },
+  { value: '10k-25k', label: '₹10,000 – ₹25,000' },
+  { value: '25k-50k', label: '₹25,000 – ₹50,000' },
+  { value: 'above-50k', label: 'Above ₹50,000' },
+  { value: 'not-sure', label: 'Not sure yet' },
+];
+---
+
+<BaseLayout
+  title="Contact UXNOVA: Start Your Website or Web App Project"
+  description="Tell us about your business and project. Send an enquiry or chat with UXNOVA on WhatsApp for website design, web applications and automation in Kerala."
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Let's Talk About Your Project."
+    description="Tell us about your business. We will help you find the right digital solution."
+    crumbs={crumbs}
+  />
+
+  <Section class="!pt-10 md:!pt-14" aria-label="Contact form and details">
+    <div class="grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:gap-10">
+      <!-- ============ FORM ============ -->
+      <Card padding="lg" class="!shadow-float">
+        <div id="form-panel">
+          <Heading as="h2" size="h3">Send an enquiry</Heading>
+          <Text size="small" class="mt-1.5"><span class="text-danger" aria-hidden="true">*</span> Required fields</Text>
+
+          <form
+            id="contact-form"
+            class="mt-7 grid gap-5 sm:grid-cols-2"
+            novalidate
+            method="post"
+            action={endpoint || '#'}
+            data-endpoint={endpoint}
+            data-wa-base={waBase}
+            data-wa-ready={String(whatsappConfigured)}
+          >
+            <Field name="name" label="Full name" required autocomplete="name" placeholder="Your full name" maxlength={100} />
+            <Field name="business" label="Business name" autocomplete="organization" placeholder="Your business or institution" maxlength={120} />
+            <Field name="email" label="Email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength={150} />
+            <Field name="phone" label="Phone number" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" hint="WhatsApp number preferred." maxlength={20} />
+            <Field name="location" label="Location" autocomplete="address-level2" placeholder="Town / city, state" maxlength={100} />
+            <Field name="service" label="Service required" type="select" required placeholder="Choose a service" options={services} />
+            <Field name="package" label="Website package" type="select" placeholder="Choose a package (optional)" options={packages} />
+            <Field name="budget" label="Estimated budget" type="select" placeholder="Choose a range (optional)" options={budgets} />
+            <Field name="message" label="Project description" type="textarea" required class="sm:col-span-2" rows={6} placeholder="Tell us about your business and what you need." maxlength={2000} />
+
+            <!-- Spam trap: real visitors never see or fill this -->
+            <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+              <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div class="sm:col-span-2">
+              <div id="form-error" class="mb-4 hidden items-start gap-3 rounded-md border border-danger/30 bg-danger-50 p-4 text-sm text-danger" role="alert">
+                <TriangleAlert class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <p id="form-error-text"></p>
+              </div>
+              <Button type="submit" size="lg" full id="submit-btn">
+                <span id="submit-label">Send Enquiry</span> <ArrowRight class="size-5" aria-hidden="true" />
+              </Button>
+              <p class="mt-4 text-xs leading-relaxed text-ink-subtle">
+                By sending this form you agree that UXNOVA may contact you about your enquiry. See our{' '}
+                <a href="/privacy-policy/" class="font-semibold text-primary-700 underline underline-offset-2">Privacy Policy</a>.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Success -->
+        <div id="success-panel" class="hidden py-6 text-center" tabindex="-1" role="status">
+          <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-[#e8f6ee] text-success"><CircleCheck class="size-8" aria-hidden="true" /></span>
+          <Heading as="h2" size="h3" class="mt-5">Thank you. Your enquiry has been received.</Heading>
+          <Text class="mx-auto mt-3 max-w-md">We will review it and get in touch using the details you shared.</Text>
+          <Button href="/" variant="secondary" class="mt-7">Back to home</Button>
+        </div>
+
+        <!-- Form not live yet: honest fallback -->
+        <div id="offline-panel" class="hidden py-4" tabindex="-1" role="status">
+          <span class="flex size-14 items-center justify-center rounded-full bg-primary-50 text-primary-700"><MessageCircle class="size-7" aria-hidden="true" /></span>
+          <Heading as="h2" size="h3" class="mt-5">Almost there. Please send this on WhatsApp.</Heading>
+          <Text class="mt-3 max-w-lg">
+            Our online enquiry form is not switched on yet, so your details have <strong class="text-ink">not been sent</strong>.
+            We have prepared your message below. Press the button, then tap Send in WhatsApp.
+          </Text>
+          <pre id="offline-preview" class="mt-5 max-h-64 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface p-4 font-sans text-sm text-ink-muted"></pre>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button id="offline-wa" href="#" variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Open WhatsApp</Button>
+            <Button id="offline-back" type="button" variant="secondary" size="lg">Edit my details</Button>
+          </div>
+        </div>
+      </Card>
+
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="grid content-start gap-5" aria-label="Other ways to reach us">
+        <Card variant="dark" padding="lg">
+          <IconBox tone="onDark"><MessageCircle class="size-6" /></IconBox>
+          <Heading as="h2" size="h4" tone="light" class="mt-5">Prefer WhatsApp?</Heading>
+          <Text size="small" tone="onDark" class="mt-2">Start a chat with a message already written for you. Just press Send in WhatsApp.</Text>
+          <Button href={whatsappUrl('general')} variant="whatsapp" class="mt-5" full><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+        </Card>
+
+        <Card padding="lg">
+          <Heading as="h2" size="h4">Contact details</Heading>
+          <ul class="mt-5 space-y-4 text-[0.9375rem]">
+            <li class="flex items-start gap-3"><MapPin class="mt-0.5 size-5 shrink-0 text-primary-700" aria-hidden="true" /><span><span class="block font-bold">Location</span><span class="text-ink-muted">{site.location}</span></span></li>
+            {site.email && <li class="flex items-start gap-3"><Mail class="mt-0.5 size-5 shrink-0 text-primary-700" aria-hidden="true" /><span><span class="block font-bold">Email</span><a href={`mailto:${site.email}`} class="text-ink-muted underline-offset-4 hover:text-primary-700 hover:underline">{site.email}</a></span></li>}
+            <li class="flex items-start gap-3"><MessageCircle class="mt-0.5 size-5 shrink-0 text-primary-700" aria-hidden="true" /><span><span class="block font-bold">WhatsApp</span><a href={whatsappUrl('general')} target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-primary-700 hover:underline">Message us<span class="sr-only"> (opens in a new tab)</span></a></span></li>
+          </ul>
+        </Card>
+
+        <Card variant="soft" padding="lg">
+          <Heading as="h2" size="h4">What happens next</Heading>
+          <ol class="mt-4 space-y-4">
+            {['We read your enquiry and understand your needs.', 'We contact you to discuss the project.', 'You receive a clear proposal and quotation before anything starts.'].map((t, i) => (
+              <li class="flex gap-3.5 text-[0.9375rem] text-ink-muted"><span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-white">{i + 1}</span><span class="pt-0.5">{t}</span></li>
+            ))}
+          </ol>
+        </Card>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const submitBtn = $<HTMLButtonElement>('submit-btn');
+    const submitLabel = $('submit-label');
+    const errBox = $('form-error');
+    const errText = $('form-error-text');
+    const formPanel = $('form-panel');
+    const successPanel = $('success-panel');
+    const offlinePanel = $('offline-panel');
+    const loadedAt = Date.now();
+    let busy = false;
+
+    const labels: Record<string, string> = { website: 'Website Design & Development', webapp: 'Web Application Development', automation: 'AI & Business Automation', uiux: 'UI/UX Design', other: 'Something else / not sure' };
+
+    // ---- Preselect from links like /contact/?package=business&service=website ----
+    const params = new URLSearchParams(location.search);
+    for (const key of ['package', 'service']) {
+      const val = params.get(key);
+      const sel = form.elements.namedItem(key) as HTMLSelectElement | null;
+      if (val && sel && [...sel.options].some((o) => o.value === val)) sel.value = val;
+    }
+    // A package choice implies the service
+    const pkgSel = form.elements.namedItem('package') as HTMLSelectElement;
+    const svcSel = form.elements.namedItem('service') as HTMLSelectElement;
+    if (pkgSel.value && pkgSel.value !== 'custom' && !svcSel.value) svcSel.value = 'website';
+
+    // ---- Validation ----
+    const phoneOk = (v: string) => {
+      const s = v.replace(/[\s\-().]/g, '');
+      if (/^\+\d{8,15}$/.test(s)) return true; // international
+      return /^(?:\+?91|0)?[6-9]\d{9}$/.test(s); // Indian mobile
+    };
+    const rules: Record<string, (v: string) => string> = {
+      name: (v) => (v.trim().length < 2 ? 'Please enter your full name.' : ''),
+      email: (v) => (!v.trim() ? 'Please enter your email address.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Please enter a valid email address, like name@example.com.' : ''),
+      phone: (v) => (!v.trim() ? 'Please enter your phone number.' : !phoneOk(v) ? 'Please enter a valid phone number, for example 98765 43210.' : ''),
+      service: (v) => (!v ? 'Please choose the service you need.' : ''),
+      message: (v) => (v.trim().length < 10 ? 'Please tell us a little about your project (at least 10 characters).' : ''),
+    };
+    const setError = (name: string, msg: string) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement | null;
+      const out = document.getElementById(`field-${name}-error`);
+      if (!el || !out) return;
+      out.textContent = msg;
+      out.classList.toggle('hidden', !msg);
+      if (msg) { out.setAttribute('role', 'alert'); el.setAttribute('aria-invalid', 'true'); el.classList.add('!border-danger'); }
+      else { out.removeAttribute('role'); el.removeAttribute('aria-invalid'); el.classList.remove('!border-danger'); }
+    };
+    const check = (name: string) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement;
+      const msg = rules[name](el.value);
+      setError(name, msg);
+      return msg;
+    };
+    Object.keys(rules).forEach((name) => {
+      const el = form.elements.namedItem(name) as HTMLElement;
+      el.addEventListener('blur', () => check(name));
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(name); });
+      el.addEventListener('change', () => { if (el.getAttribute('aria-invalid')) check(name); });
+    });
+
+    const showError = (msg: string) => { errText.textContent = msg; errBox.classList.remove('hidden'); errBox.classList.add('flex'); };
+    const clearError = () => { errBox.classList.add('hidden'); errBox.classList.remove('flex'); };
+    const setBusy = (b: boolean) => {
+      busy = b;
+      submitBtn.disabled = b;
+      submitBtn.setAttribute('aria-busy', String(b));
+      submitLabel.textContent = b ? 'Sending…' : 'Send Enquiry';
+    };
+
+    const data = () => {
+      const f = new FormData(form);
+      const g = (k: string) => String(f.get(k) ?? '').trim();
+      return { name: g('name'), business: g('business'), email: g('email'), phone: g('phone'), location: g('location'), service: g('service'), package: g('package'), budget: g('budget'), message: g('message'), website: g('website'), elapsed: Date.now() - loadedAt };
+    };
+    const summary = (d: ReturnType<typeof data>) => {
+      const pkgLabel = pkgSel.selectedOptions[0]?.value ? pkgSel.selectedOptions[0].text : '';
+      const budLabel = (form.elements.namedItem('budget') as HTMLSelectElement).selectedOptions[0]?.value ? (form.elements.namedItem('budget') as HTMLSelectElement).selectedOptions[0].text : '';
+      const lines: (string | false)[] = [
+        'Hello UXNOVA, I would like to discuss a project.',
+        '',
+        `Name: ${d.name}`,
+        d.business ? `Business: ${d.business}` : false,
+        `Phone: ${d.phone}`,
+        `Email: ${d.email}`,
+        d.location ? `Location: ${d.location}` : false,
+        `Service: ${labels[d.service] ?? d.service}`,
+        pkgLabel ? `Package: ${pkgLabel}` : false,
+        budLabel ? `Budget: ${budLabel}` : false,
+        '',
+        `About the project: ${d.message}`,
+      ];
+      return lines.filter((l): l is string => l !== false).join('\n');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return; // duplicate-submission protection
+      clearError();
+      const bad = Object.keys(rules).filter((n) => check(n));
+      if (bad.length) { (form.elements.namedItem(bad[0]) as HTMLElement).focus(); return; }
+
+      const d = data();
+      const endpoint = form.dataset.endpoint;
+
+      // Online form not live yet: be honest, offer WhatsApp with the details filled in
+      if (!endpoint) {
+        const text = summary(d);
+        $('offline-preview').textContent = text;
+        const wa = $('offline-wa') as HTMLAnchorElement;
+        if (form.dataset.waReady === 'true') { wa.href = `${form.dataset.waBase}?text=${encodeURIComponent(text)}`; wa.target = '_blank'; wa.rel = 'noopener noreferrer'; }
+        formPanel.classList.add('hidden'); offlinePanel.classList.remove('hidden'); offlinePanel.focus();
+        return;
+      }
+
+      setBusy(true);
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctrl.signal });
+        clearTimeout(timer);
+        const json = await res.json().catch(() => null);
+        if (res.ok && json && json.ok === true) {
+          formPanel.classList.add('hidden'); successPanel.classList.remove('hidden'); successPanel.focus();
+          form.reset();
+        } else if (res.status === 429) {
+          showError('You have sent several enquiries recently. Please wait a little, or message us on WhatsApp.');
+        } else if (json && json.errors) {
+          Object.entries(json.errors as Record<string, string>).forEach(([k, m]) => setError(k, m));
+          showError('Please check the highlighted fields and try again.');
+        } else {
+          showError('Sorry, we could not send your enquiry. Please try again, or message us on WhatsApp.');
+        }
+      } catch {
+        showError('We could not reach the server. Please check your connection and try again, or message us on WhatsApp.');
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    $('offline-back').addEventListener('click', () => { offlinePanel.classList.add('hidden'); formPanel.classList.remove('hidden'); (form.elements.namedItem('name') as HTMLElement).focus(); });
+  }
+</script>

@@ -1,0 +1,33 @@
+---
+import { Info } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import Section from './Section.astro';
+import Container from './Container.astro';
+import { breadcrumbSchema } from '../../lib/seo';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  path: string;
+  updated: string;
+}
+const { title, heading, description, path, updated } = Astro.props;
+const crumbs = [{ label: heading, href: path }];
+---
+
+<BaseLayout title={title} description={description} jsonLd={[breadcrumbSchema(crumbs)]}>
+  <PageHero title={heading} description={`Last updated: ${updated}`} crumbs={crumbs} />
+  <Section pad="tight" class="!pt-10 md:!pt-14">
+    <Container size="narrow" class="!px-0">
+      <div class="mb-10 flex gap-3 rounded-lg border border-primary-100 bg-primary-50/60 p-4 text-sm text-ink-muted">
+        <Info class="mt-0.5 size-5 shrink-0 text-primary-700" aria-hidden="true" />
+        <p><strong class="text-ink">Draft for review.</strong> This page was prepared for UXNOVA and should be reviewed by the business owner (and a legal adviser if needed) before launch.</p>
+      </div>
+      <div class="text-ink-muted [&_a]:font-semibold [&_a]:text-primary-700 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-h3 [&_h2]:text-ink [&_li]:mt-2 [&_p]:mt-4 [&_p]:leading-[1.75] [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_strong]:text-ink">
+        <slot />
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

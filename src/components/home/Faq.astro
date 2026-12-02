@@ -8,14 +8,30 @@ import Card from '../ui/Card.astro';
 import Button from '../ui/Button.astro';
 import { faqs } from '../../config/faq';
 import { whatsappUrl } from '../../lib/whatsapp';
+
+interface Props {
+  /** Show only these questions (0-based positions in config/faq.ts). Default: all. */
+  only?: number[];
+  title?: string;
+  description?: string;
+  /** Unique group name, so two FAQ lists on one page don't close each other. */
+  group?: string;
+}
+const {
+  only,
+  title = 'Questions We Often Hear.',
+  description = 'Honest answers to the most common questions about working with us.',
+  group = 'faq',
+} = Astro.props;
+const items = only ? only.map((i) => faqs[i]).filter(Boolean) : faqs;
 ---
 
 <Section tone="surface" id="faq" aria-labelledby="faq-title">
   <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
     <div class="lg:sticky lg:top-28 lg:self-start">
       <Eyebrow class="mb-4">FAQ</Eyebrow>
-      <Heading as="h2" id="faq-title">Questions We Often Hear.</Heading>
-      <Text size="lead" class="mt-5">Honest answers to the most common questions about working with us.</Text>
+      <Heading as="h2" id="faq-title">{title}</Heading>
+      <Text size="lead" class="mt-5">{description}</Text>
       <Card padding="lg" class="mt-8 max-w-sm">
         <p class="font-extrabold">Still have a question?</p>
         <Text size="small" class="mt-1.5">Ask us directly on WhatsApp.</Text>
@@ -27,10 +43,10 @@ import { whatsappUrl } from '../../lib/whatsapp';
 
     <div class="space-y-3">
       {
-        faqs.map((f, i) => (
+        items.map((f, i) => (
           <details
             data-faq
-            name="faq"
+            name={group}
             open={i === 0}
             class="group rounded-lg border border-line bg-white shadow-xs transition-[border-color,box-shadow] duration-200 open:border-primary-300 open:shadow-card hover:border-primary-200"
           >

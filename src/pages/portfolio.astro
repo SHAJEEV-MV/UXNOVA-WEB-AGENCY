@@ -1,0 +1,68 @@
+---
+import { Info, ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Card from '../components/ui/Card.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import ConceptPreview from '../components/mockups/ConceptPreview.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { concepts } from '../config/portfolio-detail';
+import { whatsappUrl } from '../lib/whatsapp';
+import { breadcrumbSchema } from '../lib/seo';
+
+const crumbs = [{ label: 'Portfolio', href: '/portfolio/' }];
+---
+
+<BaseLayout
+  title="Portfolio: Website & Web App Design Concepts"
+  description="Concept projects showing UXNOVA's approach to website design, web app interfaces and business automation. Client projects will be added as they launch."
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Portfolio"
+    title="Selected Work & Digital Experiences."
+    description="Concept projects that show how we think about design, structure and usability. They demonstrate our approach, not client results."
+    crumbs={crumbs}
+  >
+    <Button href="/contact/" size="lg">Start your project <ArrowRight class="size-5" aria-hidden="true" /></Button>
+    <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+  </PageHero>
+
+  <Section aria-label="Concept projects">
+    <div class="flex gap-3 rounded-lg border border-primary-100 bg-primary-50/60 p-4 text-sm text-ink-muted md:items-center md:p-5">
+      <Info class="mt-0.5 size-5 shrink-0 text-primary-700 md:mt-0" aria-hidden="true" />
+      <p><strong class="text-ink">These are concept projects.</strong> We created them to demonstrate our design and development approach. They are not client work, and the interfaces use placeholder content only.</p>
+    </div>
+
+    <ul class="mt-10 grid gap-8 md:grid-cols-2 lg:gap-10">
+      {concepts.map((c) => (
+        <li id={c.id} class="flex scroll-mt-28">
+          <Card as="article" padding="none" interactive class="group/card flex w-full flex-col overflow-hidden">
+            <div class="relative overflow-hidden border-b border-line">
+              <div class="transition-transform duration-500 ease-out-soft group-hover/card:scale-[1.03]"><ConceptPreview kind={c.kind} /></div>
+              <Badge tone="neutral" class="absolute left-4 top-4 bg-white/90 backdrop-blur">Concept project</Badge>
+            </div>
+            <div class="flex flex-1 flex-col p-6 md:p-8">
+              <p class="text-xs font-bold uppercase tracking-wider text-primary-700">{c.category}</p>
+              <Heading as="h2" size="h3" class="mt-2">{c.title}</Heading>
+              <Text class="mt-3">{c.brief}</Text>
+              <p class="mt-6 text-xs font-extrabold uppercase tracking-[0.14em] text-ink-subtle">What this concept shows</p>
+              <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+                {c.shows.map((s) => <li class="flex items-center gap-2.5 text-[0.9375rem] font-medium"><Check class="size-4 shrink-0 text-primary" aria-hidden="true" />{s}</li>)}
+              </ul>
+              <div class="mt-auto pt-7">
+                <Button href="/contact/" variant="secondary" size="sm">Want something like this? <ArrowRight class="size-4" aria-hidden="true" /></Button>
+              </div>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <FinalCta />
+</BaseLayout>

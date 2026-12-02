@@ -1,0 +1,110 @@
+---
+import { ArrowRight, MessageCircle, PenTool, BadgeCheck, Code, LifeBuoy, MapPin } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Card from '../components/ui/Card.astro';
+import Grid from '../components/ui/Grid.astro';
+import IconBox from '../components/ui/IconBox.astro';
+import Button from '../components/ui/Button.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Process from '../components/home/Process.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { site } from '../config/site';
+import { whatsappUrl } from '../lib/whatsapp';
+import { breadcrumbSchema } from '../lib/seo';
+
+const crumbs = [{ label: 'About', href: '/about/' }];
+const principles = [
+  { icon: PenTool, title: 'Design first', text: 'We are designers at heart. Every page is planned around how people read, decide and get in touch.' },
+  { icon: BadgeCheck, title: 'Clear and honest', text: 'Transparent pricing, plain language and straight answers, including when something is not the right fit.' },
+  { icon: Code, title: 'Built properly', text: 'Fast, secure, mobile-friendly websites and applications on current technology, made to last.' },
+  { icon: LifeBuoy, title: 'Support after launch', text: 'We stay available after your site goes live, with maintenance and support agreed in writing.' },
+];
+const audiences = ['Small and medium businesses', 'Educational institutions', 'Coaching and training centres', 'Startups', 'Professional service providers', 'Growing businesses'];
+---
+
+<BaseLayout
+  title="About UXNOVA: Digital Solutions Agency in Kerala"
+  description="UXNOVA is a digital solutions agency in Kerala, India. We design and build websites, web applications and automation that help businesses grow online."
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="About UXNOVA"
+    title="We Build Digital Experiences That Grow Businesses."
+    description="UXNOVA is a digital solutions agency based in Kerala, India. We help businesses establish a professional online presence, improve customer experiences and streamline operations."
+    crumbs={crumbs}
+  >
+    <Button href="/contact/" size="lg">Talk to us <ArrowRight class="size-5" aria-hidden="true" /></Button>
+    <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+  </PageHero>
+
+  <Section aria-labelledby="story-title">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div>
+        <Eyebrow class="mb-4">Who we are</Eyebrow>
+        <Heading as="h2" id="story-title">Design. Develop. Automate.</Heading>
+      </div>
+      <div class="space-y-5 text-ink-muted">
+        <Text size="lead">
+          Our three words describe how we work. We <strong class="text-ink">design</strong> clear, modern experiences,
+          <strong class="text-ink">develop</strong> them with reliable technology, and <strong class="text-ink">automate</strong>
+          the repetitive work so your team can focus on customers.
+        </Text>
+        <Text>
+          We help businesses establish a professional online presence, improve customer experiences and
+          streamline business operations. Our website packages come with clear prices and clear inclusions, so you
+          always know what you are getting.
+        </Text>
+        <Text>
+          We build websites, web applications and automation, and we are developing products of our own,
+          beginning with <TextLink href="/solutions/">UXNOVA EduGrowth</TextLink>, a concept for educational
+          institutions.
+        </Text>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface" aria-labelledby="principles-title">
+    <SectionHeader id="principles-title" eyebrow="How we work" title="Principles we keep." align="center" />
+    <Grid cols={4} as="ul" class="mt-12">
+      {principles.map((p) => (
+        <li class="flex">
+          <Card as="article" interactive class="w-full">
+            <IconBox tone="solid"><p.icon class="size-6" /></IconBox>
+            <Heading as="h3" size="h4" class="mt-5">{p.title}</Heading>
+            <Text size="small" class="mt-2">{p.text}</Text>
+          </Card>
+        </li>
+      ))}
+    </Grid>
+  </Section>
+
+  <Section aria-labelledby="who-title">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <Eyebrow class="mb-4">Who we work with</Eyebrow>
+        <Heading as="h2" id="who-title">Businesses ready to grow online.</Heading>
+        <Text size="lead" class="mt-4">Our work is shaped for the people who need it most.</Text>
+        <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+          {audiences.map((a) => <li class="flex items-center gap-3 rounded-md border border-line bg-white px-4 py-3 text-[0.9375rem] font-semibold shadow-xs"><span class="size-2 shrink-0 rounded-full bg-primary"></span>{a}</li>)}
+        </ul>
+      </div>
+      <Card variant="soft" padding="lg" class="self-start">
+        <div class="flex items-center gap-3"><IconBox><MapPin class="size-6" /></IconBox><Heading as="h3" size="h3">Based in {site.location}</Heading></div>
+        <Text class="mt-4">
+          We currently focus on businesses in Kerala, including Malappuram and Perinthalmanna. Our aim is to grow
+          to serve clients across India and beyond, one good project at a time.
+        </Text>
+        <p class="mt-5 text-sm text-ink-muted">Website: <a href={site.url} class="font-semibold text-primary-700 underline underline-offset-4">{site.domain}</a></p>
+      </Card>
+    </div>
+  </Section>
+
+  <Process />
+  <FinalCta />
+</BaseLayout>

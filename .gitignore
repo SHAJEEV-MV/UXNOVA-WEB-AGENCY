@@ -5,3 +5,6 @@ dist/
 .env
 .env.local
 *.log
+
+# Server-only secrets / config
+public/api/contact-config.php

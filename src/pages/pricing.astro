@@ -1,0 +1,113 @@
+---
+import { Check, Minus, ArrowRight, MessageCircle } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Card from '../components/ui/Card.astro';
+import Button from '../components/ui/Button.astro';
+import Pricing from '../components/home/Pricing.astro';
+import Faq from '../components/home/Faq.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import { packages } from '../config/pricing';
+import { whatsappUrl } from '../lib/whatsapp';
+import { breadcrumbSchema } from '../lib/seo';
+
+const crumbs = [{ label: 'Pricing', href: '/pricing/' }];
+
+/** Comparison rows. Values are taken directly from the package definitions (config/pricing.ts). */
+const rows: { label: string; v: [string | true | null, string | true | null, string | true | null] }[] = [
+  { label: 'Website pages', v: ['Up to 3', 'Up to 5', 'Up to 8'] },
+  { label: 'Design', v: ['Custom responsive design', 'Custom UI design', 'Premium custom UI/UX'] },
+  { label: 'Mobile and tablet', v: ['Optimised', 'Optimised', 'Advanced responsive layouts'] },
+  { label: 'Enquiry form', v: ['Contact enquiry form', 'Enquiry form', 'Advanced enquiry forms'] },
+  { label: 'WhatsApp integration', v: [true, true, true] },
+  { label: 'Google Maps integration', v: [null, true, true] },
+  { label: 'Basic SEO setup', v: [true, true, true] },
+  { label: 'Portfolio or project gallery', v: [null, null, true] },
+  { label: 'Blog or news section', v: [null, null, true] },
+  { label: 'Performance optimisation', v: [null, null, true] },
+  { label: 'Design revisions', v: ['2', '3', '4'] },
+];
+---
+
+<BaseLayout
+  title="Website Design Packages & Pricing in Kerala"
+  description="Transparent website packages from ₹9,999. Compare Starter, Business and Premium, see what is included, and what is charged separately. Prices in Indian Rupees."
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Pricing"
+    title="Professional Websites. Transparent Pricing."
+    description="Choose the right website package for your business. Every package lists exactly what is included, so there are no surprises."
+    crumbs={crumbs}
+  >
+    <Button href="#packages" size="lg">Compare packages</Button>
+    <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Ask on WhatsApp</Button>
+  </PageHero>
+
+  <div id="packages" class="scroll-mt-20"><Pricing showHeader={false} /></div>
+
+  <!-- Comparison table -->
+  <Section aria-labelledby="compare-title">
+    <SectionHeader id="compare-title" eyebrow="Compare" title="Packages side by side." description="The main differences at a glance. Each package also includes everything listed on its card above." />
+    <div class="relative mt-10 overflow-x-auto rounded-lg border border-line bg-white shadow-card">
+      <table class="w-full min-w-[40rem] text-left text-sm">
+        <caption class="sr-only">Comparison of the Starter, Business and Premium website packages</caption>
+        <thead>
+          <tr class="border-b border-line bg-surface">
+            <th scope="col" class="px-5 py-4 font-bold text-ink-muted">Feature</th>
+            {packages.map((p) => (
+              <th scope="col" class:list={['px-5 py-4', p.id === 'business' && 'bg-primary-50/70']}>
+                <span class="block text-base font-extrabold text-ink">{p.name}</span>
+                <span class="mt-0.5 block text-[0.8125rem] font-semibold text-ink-muted">from {p.price}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-b border-line last:border-0">
+              <th scope="row" class="px-5 py-3.5 font-semibold text-ink">{r.label}</th>
+              {r.v.map((cell, i) => (
+                <td class:list={['px-5 py-3.5 text-ink-muted', i === 1 && 'bg-primary-50/40']}>
+                  {cell === true ? (<><Check class="size-5 text-primary" aria-hidden="true" /><span class="sr-only">Included</span></>)
+                    : cell === null ? (<><Minus class="size-5 text-line-strong" aria-hidden="true" /><span class="sr-only">Not included</span></>)
+                    : cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <!-- What is charged separately -->
+  <Section tone="surface" aria-labelledby="extra-title">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <Card padding="lg">
+        <Heading as="h2" size="h3" id="extra-title">Charged separately</Heading>
+        <Text class="mt-3">Package prices cover design and development. These are paid in addition:</Text>
+        <ul class="mt-5 space-y-3">
+          {['Domain registration', 'Hosting', 'Paid third-party subscriptions or tools', 'Additional functionality beyond the package, quoted before any work begins'].map((t) => (
+            <li class="flex items-start gap-3 text-[0.9375rem] text-ink"><span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700"><Check class="size-3.5" aria-hidden="true" /></span>{t}</li>
+          ))}
+        </ul>
+      </Card>
+      <Card variant="featured" padding="lg">
+        <Heading as="h2" size="h3">Need something different?</Heading>
+        <Text class="mt-3">Web applications, admission systems, automation or a larger website. Tell us what you need and we will prepare a custom quotation.</Text>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Button href="/contact/?package=custom">Custom Project Enquiry <ArrowRight class="size-4" aria-hidden="true" /></Button>
+          <Button href={whatsappUrl('custom')} variant="whatsapp"><MessageCircle class="size-[1.125rem]" aria-hidden="true" />WhatsApp</Button>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <Faq only={[0, 2, 4, 5]} group="pricing-faq" title="Pricing questions, answered." description="The things people ask most before choosing a package." />
+  <FinalCta />
+</BaseLayout>

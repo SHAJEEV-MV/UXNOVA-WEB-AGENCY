@@ -1,0 +1,51 @@
+/** Concept projects. These are UXNOVA demonstrations, NOT client work: no client names, logos or results. */
+export const concepts = [
+  {
+    id: 'education-institute-website',
+    kind: 'site-edu' as const,
+    category: 'Website · Education',
+    title: 'Education Institute Website',
+    brief: 'A concept website that helps parents and students find courses and start an admission enquiry in a few taps.',
+    shows: ['Clear course pages', 'Admission enquiry form', 'WhatsApp contact', 'Mobile-first layout'],
+  },
+  {
+    id: 'corporate-business-website',
+    kind: 'site-corp' as const,
+    category: 'Website · Business',
+    title: 'Corporate Business Website',
+    brief: 'A confident company website for a service business: what it does, who it helps and how to get in touch.',
+    shows: ['Services overview', 'Strong first screen', 'Credibility sections', 'Contact and map'],
+  },
+  {
+    id: 'ecommerce-website',
+    kind: 'shop' as const,
+    category: 'Website · E-commerce',
+    title: 'E-commerce Website',
+    brief: 'A clean product catalogue designed for easy browsing on a phone. Payment integration is scoped separately per project.',
+    shows: ['Product grid', 'Search and categories', 'Product detail layout', 'Cart or enquiry flow'],
+  },
+  {
+    id: 'saas-dashboard',
+    kind: 'saas' as const,
+    category: 'Web app · SaaS',
+    title: 'SaaS Dashboard',
+    brief: 'A calm, data-focused dashboard that makes day-to-day business tracking easy to scan.',
+    shows: ['Overview cards', 'Charts and trends', 'Sidebar navigation', 'Consistent design system'],
+  },
+  {
+    id: 'admissions-management-interface',
+    kind: 'admissions' as const,
+    category: 'Web app · Education',
+    title: 'Admissions Management Interface',
+    brief: 'A pipeline board that tracks every enquiry from first contact to admission, so follow-ups are never missed.',
+    shows: ['Pipeline board', 'Enquiry cards', 'Follow-up reminders', 'Simple status updates'],
+  },
+  {
+    id: 'business-automation-interface',
+    kind: 'automation' as const,
+    category: 'Automation',
+    title: 'Business Automation Interface',
+    brief: 'A visual view of workflows that route new enquiries, send replies and notify the right person.',
+    shows: ['Trigger and action flows', 'Reply templates', 'Team notifications', 'Easy to understand'],
+  },
+] as const;

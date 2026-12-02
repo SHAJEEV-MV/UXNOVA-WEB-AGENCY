@@ -1,0 +1,7 @@
+# Never let the config be read directly from the browser
+<Files "contact-config.php">
+  Require all denied
+</Files>
+<Files "contact-config.sample.php">
+  Require all denied
+</Files>
