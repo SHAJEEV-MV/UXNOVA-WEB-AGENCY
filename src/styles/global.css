@@ -1,0 +1,15 @@
+@import '@fontsource-variable/manrope';
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #793edb;
+  --color-accent: #b84aff;
+  --color-navy: #080f25;
+  --color-surface: #f8f7fc;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-navy);
+}
