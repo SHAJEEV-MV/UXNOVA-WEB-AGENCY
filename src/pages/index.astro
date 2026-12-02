@@ -1,17 +1,17 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Button from '../components/ui/Button.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>UXNOVA | Design. Develop. Automate.</title>
-  </head>
-  <body>
-    <main class="p-8">
-      <h1 class="text-4xl font-extrabold text-navy">UXNOVA</h1>
-      <p class="mt-2 text-primary">Project scaffold is running.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="UXNOVA | Design. Develop. Automate." noindex>
+  <Section>
+    <div class="max-w-2xl">
+      <Heading as="h1" size="h1">Homepage coming next.</Heading>
+      <Text size="lead" class="mt-4">The design system is ready for review. The homepage is built after your approval.</Text>
+      <Button href="/design-system/" class="mt-8">View the design system</Button>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+/**
+ * Responsive grid. 1 column on mobile; columns grow with the screen.
+ *  cols=2 → 2 from tablet · cols=3 → 2 on tablet, 3 on laptop · cols=4 → 2 on tablet, 4 on laptop
+ *  gap: sm 16px · md 24px · lg 32px
+ */
+interface Props {
+  cols?: 1 | 2 | 3 | 4;
+  gap?: 'sm' | 'md' | 'lg';
+  as?: 'div' | 'ul' | 'ol';
+  class?: string;
+  [key: string]: unknown;
+}
+const { cols = 3, gap = 'md', as: Tag = 'div', class: className, ...rest } = Astro.props;
+const colClass = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-1 md:grid-cols-2',
+  3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+  4: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4',
+} as const;
+const gaps = { sm: 'gap-4', md: 'gap-6', lg: 'gap-8' } as const;
+---
+
+<Tag class:list={['grid', colClass[cols], gaps[gap], Tag !== 'div' && 'list-none p-0', className]} {...rest}>
+  <slot />
+</Tag>

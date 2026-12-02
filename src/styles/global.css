@@ -1,15 +1,165 @@
+/* ==========================================================================
+   UXNOVA design tokens + base styles
+   Edit tokens here only. Components read them through Tailwind classes.
+   ========================================================================== */
+
+/* Fonts are self-hosted (fast, private). Malayalam glyphs load only when a page uses them. */
 @import '@fontsource-variable/manrope';
+@import '@fontsource-variable/noto-sans-malayalam';
 @import 'tailwindcss';
 
 @theme {
+  /* ---- Brand colours (from the brief) ---- */
   --color-primary: #793edb;
   --color-accent: #b84aff;
   --color-navy: #080f25;
   --color-surface: #f8f7fc;
-  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+
+  /* Primary tints / shades (derived from #793EDB) */
+  --color-primary-50: #f5f0fd;
+  --color-primary-100: #ebe1fa;
+  --color-primary-200: #d8c3f5;
+  --color-primary-300: #bf9bee;
+  --color-primary-400: #a06ce5;
+  --color-primary-500: #8a52df;
+  --color-primary-600: #793edb;
+  --color-primary-700: #6329bc;
+  --color-primary-800: #4f2194;
+  --color-primary-900: #3b196f;
+
+  /* Text + lines. All checked for contrast on white and #F8F7FC. */
+  --color-ink: #080f25; /* headings, body (navy)           19.0:1 on white */
+  --color-ink-muted: #4a516b; /* secondary text                   7.8:1 on white */
+  --color-ink-subtle: #6b7190; /* hints, captions (large/meta)     4.8:1 on white */
+  --color-line: #e6e3f0; /* borders, dividers */
+  --color-line-strong: #cfcbe0;
+
+  /* States */
+  --color-success: #0f7a41; /* also the WhatsApp button colour (5.4:1 with white text) */
+  --color-danger: #b42318;
+  --color-danger-50: #fef3f2;
+
+  /* ---- Typography ---- */
+  --font-sans: 'Manrope Variable', 'Noto Sans Malayalam Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display: clamp(2.5rem, 1.4rem + 4.4vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 800;
+
+  --text-h1: clamp(2.125rem, 1.4rem + 2.9vw, 3.25rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 800;
+
+  --text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 800;
+
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 700;
+
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.35;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 700;
+
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.65;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--font-weight: 700;
+
+  /* ---- Breakpoints: mobile 390 (default) · tablet 768 · laptop 1280 · desktop 1440 ---- */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  /* ---- Radius ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* ---- Shadows (soft, navy- and purple-tinted) ---- */
+  --shadow-xs: 0 1px 2px rgb(8 15 37 / 0.05);
+  --shadow-card: 0 1px 2px rgb(8 15 37 / 0.04), 0 10px 28px -12px rgb(8 15 37 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(121 62 219 / 0.06), 0 24px 44px -18px rgb(121 62 219 / 0.32);
+  --shadow-float: 0 4px 8px rgb(8 15 37 / 0.06), 0 32px 64px -24px rgb(8 15 37 / 0.28);
+  --shadow-focus: 0 0 0 4px rgb(121 62 219 / 0.18);
+
+  /* ---- Motion ---- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  font-family: var(--font-sans);
-  color: var(--color-navy);
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5.5rem; /* sticky header offset for anchor links */
+  }
+
+  body {
+    min-width: 20rem;
+    overflow-x: clip; /* guards against accidental horizontal scroll */
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Malayalam needs a little more line height than Latin */
+  :lang(ml) {
+    font-family: 'Noto Sans Malayalam Variable', var(--font-sans);
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: var(--color-primary-200);
+    color: var(--color-navy);
+  }
+
+  /* One consistent, visible keyboard focus style */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

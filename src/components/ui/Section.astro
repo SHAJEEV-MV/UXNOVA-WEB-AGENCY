@@ -1,0 +1,37 @@
+---
+import Container from './Container.astro';
+/** A full-width page band with consistent vertical rhythm. */
+interface Props {
+  tone?: 'white' | 'surface' | 'navy';
+  size?: 'default' | 'narrow' | 'wide';
+  pad?: 'default' | 'tight' | 'none';
+  id?: string;
+  class?: string;
+  'aria-labelledby'?: string;
+}
+const {
+  tone = 'white',
+  size = 'default',
+  pad = 'default',
+  id,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const tones = {
+  white: 'bg-white text-ink',
+  surface: 'bg-surface text-ink',
+  navy: 'bg-navy text-white',
+} as const;
+const pads = {
+  default: 'py-16 md:py-24 xl:py-28',
+  tight: 'py-10 md:py-14',
+  none: '',
+} as const;
+---
+
+<section id={id} class:list={[tones[tone], pads[pad], 'relative', className]} {...rest}>
+  <Container size={size}>
+    <slot />
+  </Container>
+</section>

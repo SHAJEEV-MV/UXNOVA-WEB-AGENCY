@@ -1,0 +1,26 @@
+---
+/** Small status / category label. Tones: primary · neutral · accent · dark · success */
+interface Props {
+  tone?: 'primary' | 'neutral' | 'accent' | 'dark' | 'success' | 'solid';
+  class?: string;
+}
+const { tone = 'primary', class: className } = Astro.props;
+const tones = {
+  primary: 'bg-primary-50 text-primary-800 ring-primary-200',
+  neutral: 'bg-surface text-ink-muted ring-line',
+  accent: 'bg-accent/10 text-primary-800 ring-accent/30',
+  dark: 'bg-white/10 text-white ring-white/20',
+  success: 'bg-[#e8f6ee] text-success ring-[#bfe5cf]',
+  solid: 'bg-primary text-white ring-primary',
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide ring-1 ring-inset',
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>

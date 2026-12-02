@@ -1,0 +1,41 @@
+---
+import { ArrowRight } from '@lucide/astro';
+/** Inline / "Learn more" link. `arrow` adds a sliding arrow. External links open safely in a new tab. */
+interface Props {
+  href: string;
+  arrow?: boolean;
+  tone?: 'primary' | 'onDark' | 'inherit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, arrow = false, tone = 'primary', class: className, ...rest } = Astro.props;
+const external = href.startsWith('http');
+const tones = {
+  primary: 'text-primary-700 hover:text-primary-900 decoration-primary-300 hover:decoration-primary-700',
+  onDark: 'text-white hover:text-accent decoration-white/40 hover:decoration-accent',
+  inherit: 'text-inherit',
+} as const;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group/link inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 decoration-1 transition-colors duration-200',
+    tones[tone],
+    className,
+  ]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  {...rest}
+>
+  <slot />
+  {
+    arrow && (
+      <ArrowRight
+        class="size-4 transition-transform duration-200 ease-out-soft group-hover/link:translate-x-1"
+        aria-hidden="true"
+      />
+    )
+  }
+  {external && <span class="sr-only">(opens in a new tab)</span>}
+</a>

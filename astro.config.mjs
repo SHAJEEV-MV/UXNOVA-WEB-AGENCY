@@ -8,7 +8,7 @@ export default defineConfig({
   site: 'https://uxnova.in',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/design-system/') })],
   vite: {
     plugins: [tailwindcss()],
   },

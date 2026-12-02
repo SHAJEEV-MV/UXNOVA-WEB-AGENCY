@@ -1,0 +1,22 @@
+---
+/** Rounded tile that holds a Lucide icon (pass the icon in the slot, size-6). */
+interface Props {
+  tone?: 'primary' | 'solid' | 'onDark';
+  size?: 'md' | 'lg';
+  class?: string;
+}
+const { tone = 'primary', size = 'md', class: className } = Astro.props;
+const tones = {
+  primary: 'bg-primary-50 text-primary-700 ring-primary-100',
+  solid: 'bg-primary text-white ring-primary',
+  onDark: 'bg-white/10 text-accent ring-white/15',
+} as const;
+const sizes = { md: 'size-12 rounded-md', lg: 'size-14 rounded-lg' } as const;
+---
+
+<span
+  class:list={['inline-flex shrink-0 items-center justify-center ring-1 ring-inset', tones[tone], sizes[size], className]}
+  aria-hidden="true"
+>
+  <slot />
+</span>

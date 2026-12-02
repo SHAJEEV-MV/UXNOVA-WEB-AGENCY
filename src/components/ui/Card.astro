@@ -1,0 +1,44 @@
+---
+/**
+ * Card surface. `interactive` adds a gentle lift on hover (use for clickable cards).
+ * Variants: default (white) · soft (light bg) · featured (purple ring) · dark (navy)
+ */
+interface Props {
+  as?: 'div' | 'article' | 'li' | 'a';
+  variant?: 'default' | 'soft' | 'featured' | 'dark';
+  interactive?: boolean;
+  padding?: 'md' | 'lg' | 'none';
+  class?: string;
+  [key: string]: unknown;
+}
+const {
+  as: Tag = 'div',
+  variant = 'default',
+  interactive = false,
+  padding = 'md',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const variants = {
+  default: 'bg-white border border-line shadow-card',
+  soft: 'bg-surface border border-line',
+  featured: 'bg-white border-2 border-primary shadow-lift',
+  dark: 'bg-navy border border-white/10 text-white',
+} as const;
+const paddings = { none: '', md: 'p-6', lg: 'p-6 md:p-8' } as const;
+---
+
+<Tag
+  class:list={[
+    'relative rounded-lg',
+    variants[variant],
+    paddings[padding],
+    interactive &&
+      'transition-[transform,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-1 hover:border-primary-300 hover:shadow-lift focus-visible:-translate-y-1',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

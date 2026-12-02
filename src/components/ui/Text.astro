@@ -1,0 +1,25 @@
+---
+/** Body copy. `size="lead"` for intro paragraphs, `small` for meta text. */
+interface Props {
+  as?: 'p' | 'span' | 'div';
+  size?: 'lead' | 'body' | 'small';
+  tone?: 'default' | 'muted' | 'onDark';
+  class?: string;
+}
+const { as: Tag = 'p', size = 'body', tone = 'muted', class: className, ...rest } = Astro.props;
+
+const sizes = {
+  lead: 'text-lead',
+  body: 'text-base leading-[1.7]',
+  small: 'text-sm leading-6',
+} as const;
+const tones = {
+  default: 'text-ink',
+  muted: 'text-ink-muted',
+  onDark: 'text-white/75',
+} as const;
+---
+
+<Tag class:list={[sizes[size], tones[tone], 'text-pretty', className]} {...rest}>
+  <slot />
+</Tag>

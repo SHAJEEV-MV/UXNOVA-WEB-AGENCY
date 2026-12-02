@@ -1,0 +1,40 @@
+/**
+ * Central site facts. Change things here once and they update everywhere.
+ * Only confirmed information belongs here: no invented phone, email, address or social URLs.
+ */
+export const site = {
+  name: 'UXNOVA',
+  url: (import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? 'https://uxnova.in',
+  domain: 'uxnova.in',
+  tagline: 'DESIGN. DEVELOP. AUTOMATE.',
+  positioning: 'We Build Digital Experiences That Grow Businesses.',
+  description:
+    'UXNOVA is a digital solutions agency in Kerala, India. We design and build professional websites, web applications and business automation that help businesses grow.',
+  location: 'Kerala, India',
+  // Add real values here when confirmed. Empty = not shown on the site.
+  email: '',
+  social: [] as { label: string; href: string }[],
+} as const;
+
+export const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Solutions', href: '/solutions/' },
+  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'About', href: '/about/' },
+] as const;
+
+export const headerCta = { label: 'Get a Free Demo', href: '/contact/' } as const;
+
+export const footerServices = [
+  { label: 'Website Design & Development', href: '/services/' },
+  { label: 'Web Application Development', href: '/services/' },
+  { label: 'AI & Business Automation', href: '/services/' },
+  { label: 'UI/UX Design', href: '/services/' },
+] as const;
+
+export const footerLegal = [
+  { label: 'Privacy Policy', href: '/privacy-policy/' },
+  { label: 'Terms & Conditions', href: '/terms/' },
+] as const;

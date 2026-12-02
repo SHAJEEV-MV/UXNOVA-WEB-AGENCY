@@ -1,0 +1,623 @@
+---
+import {
+  ArrowRight,
+  MessageCircle,
+  Palette,
+  Code,
+  Workflow,
+  Headset,
+  Check,
+  Info,
+  TriangleAlert,
+  Mail,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Heading from '../components/ui/Heading.astro';
+import Text from '../components/ui/Text.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Button from '../components/ui/Button.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import Badge from '../components/ui/Badge.astro';
+import Card from '../components/ui/Card.astro';
+import IconBox from '../components/ui/IconBox.astro';
+import Grid from '../components/ui/Grid.astro';
+import Field from '../components/ui/Field.astro';
+import Logo from '../components/ui/Logo.astro';
+import { whatsappUrl } from '../lib/whatsapp';
+
+/* ---- WCAG contrast, computed from the real hex values ---- */
+const lin = (c: number) => {
+  const s = c / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
+const lum = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+};
+const ratio = (a: string, b: string) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const grade = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'Large text only' : 'Fails');
+
+const brand = [
+  { name: 'Primary Purple', token: 'primary', hex: '#793EDB', use: 'Buttons, links, key accents' },
+  { name: 'Accent Purple', token: 'accent', hex: '#B84AFF', use: 'Highlights on navy, graphics' },
+  { name: 'Midnight Navy', token: 'navy / ink', hex: '#080F25', use: 'Headings, body text, dark sections' },
+  { name: 'White', token: 'white', hex: '#FFFFFF', use: 'Page and card backgrounds' },
+  { name: 'Light Background', token: 'surface', hex: '#F8F7FC', use: 'Alternate sections, soft cards' },
+];
+const scale = [
+  ['50', '#F5F0FD'], ['100', '#EBE1FA'], ['200', '#D8C3F5'], ['300', '#BF9BEE'], ['400', '#A06CE5'],
+  ['500', '#8A52DF'], ['600', '#793EDB'], ['700', '#6329BC'], ['800', '#4F2194'], ['900', '#3B196F'],
+];
+const support = [
+  { name: 'Ink muted', token: 'ink-muted', hex: '#4A516B', use: 'Secondary text' },
+  { name: 'Ink subtle', token: 'ink-subtle', hex: '#6B7190', use: 'Hints, captions' },
+  { name: 'Line', token: 'line', hex: '#E6E3F0', use: 'Borders, dividers' },
+  { name: 'Success / WhatsApp', token: 'success', hex: '#0F7A41', use: 'WhatsApp button, success' },
+  { name: 'Danger', token: 'danger', hex: '#B42318', use: 'Errors' },
+];
+const pairs = [
+  ['Navy text on white', '#080F25', '#FFFFFF'],
+  ['Muted text on white', '#4A516B', '#FFFFFF'],
+  ['Subtle text on white', '#6B7190', '#FFFFFF'],
+  ['White on Primary (buttons)', '#FFFFFF', '#793EDB'],
+  ['Primary 700 on white (links)', '#6329BC', '#FFFFFF'],
+  ['Accent on navy', '#B84AFF', '#080F25'],
+  ['Accent on white', '#B84AFF', '#FFFFFF'],
+  ['White on WhatsApp green', '#FFFFFF', '#0F7A41'],
+];
+
+const sections = [
+  ['logo', 'Logo'], ['colour', 'Colour'], ['type', 'Typography'], ['space', 'Spacing & grid'],
+  ['surfaces', 'Radius & shadow'], ['buttons', 'Buttons & links'], ['badges', 'Badges'],
+  ['cards', 'Cards'], ['forms', 'Forms'], ['nav', 'Navigation'], ['sections', 'Sections'], ['footer', 'Footer'],
+];
+---
+
+<BaseLayout
+  title="Design System"
+  description="UXNOVA design system: tokens and reusable components."
+  noindex
+>
+  <!-- Page intro -->
+  <Section tone="surface" pad="tight" class="border-b border-line">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <div class="mb-4 flex items-center gap-3">
+          <Eyebrow>Internal · Not public</Eyebrow>
+          <Badge tone="neutral">v1.0</Badge>
+        </div>
+        <Heading as="h1" size="h1">UXNOVA Design System</Heading>
+        <Text size="lead" class="mt-4">
+          Every colour, type style and component used across the site. Build new pages from these parts so the
+          whole site stays consistent.
+        </Text>
+      </div>
+    </div>
+    <nav aria-label="Design system sections" class="mt-8">
+      <ul class="flex flex-wrap gap-2">
+        {
+          sections.map(([id, label]) => (
+            <li>
+              <a
+                href={`#${id}`}
+                class="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink-muted transition-colors hover:border-primary hover:text-primary-700"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </Section>
+
+  <!-- 01 LOGO -->
+  <Section id="logo" aria-labelledby="h-logo">
+    <SectionHeader
+      eyebrow="01 · Brand"
+      title="Logo"
+      description="The approved UXNOVA artwork, cropped and resized only. It is never redrawn, recoloured or stretched."
+      id="h-logo"
+    />
+    <Grid cols={2} class="mt-10">
+      <Card variant="soft" padding="lg">
+        <p class="text-eyebrow uppercase text-ink-subtle">Header · 32px mobile / 40px desktop</p>
+        <div class="mt-8 flex min-h-24 items-center rounded-md bg-white px-6 ring-1 ring-line">
+          <Logo variant="header" href={null} />
+        </div>
+      </Card>
+      <Card variant="soft" padding="lg">
+        <p class="text-eyebrow uppercase text-ink-subtle">Footer · 36px mobile / 44px desktop</p>
+        <div class="mt-8 flex min-h-24 items-center rounded-md bg-surface px-6 ring-1 ring-line">
+          <Logo variant="footer" href={null} />
+        </div>
+      </Card>
+    </Grid>
+    <Card variant="default" class="mt-6" padding="lg">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-xl">
+          <Heading as="h3" size="h4">Usage rules</Heading>
+          <ul class="mt-3 space-y-2 text-[0.9375rem] text-ink-muted">
+            <li class="flex gap-2"><Check class="mt-1 size-4 shrink-0 text-success" aria-hidden="true" />Use on white or light (#F8F7FC) backgrounds. The wordmark is dark violet and needs a light surface.</li>
+            <li class="flex gap-2"><Check class="mt-1 size-4 shrink-0 text-success" aria-hidden="true" />Keep clear space around it of at least the height of the “U”.</li>
+            <li class="flex gap-2"><TriangleAlert class="mt-1 size-4 shrink-0 text-danger" aria-hidden="true" />Do not place on navy, recolour, stretch, rotate or add effects.</li>
+          </ul>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm font-semibold text-ink-muted">Favicons</span>
+          <img src="/favicon-32x32.png" width="32" height="32" alt="32px favicon" class="rounded-sm ring-1 ring-line" />
+          <img src="/apple-touch-icon.png" width="56" height="56" alt="Apple touch icon" class="rounded-md ring-1 ring-line" />
+        </div>
+      </div>
+    </Card>
+  </Section>
+
+  <!-- 02 COLOUR -->
+  <Section id="colour" tone="surface" aria-labelledby="h-colour">
+    <SectionHeader
+      eyebrow="02 · Foundation"
+      title="Colour"
+      description="Five brand colours, a purple scale for states and tints, and a few supporting neutrals."
+      id="h-colour"
+    />
+
+    <Grid cols={4} gap="md" class="mt-10 lg:grid-cols-5">
+      {
+        brand.map((c) => (
+          <Card padding="none" class="overflow-hidden">
+            <div class="h-28 border-b border-line" style={`background:${c.hex}`} />
+            <div class="p-5">
+              <p class="font-extrabold">{c.name}</p>
+              <p class="mt-0.5 font-mono text-sm text-ink-muted">{c.hex}</p>
+              <p class="mt-3 text-sm text-ink-muted">{c.use}</p>
+              <p class="mt-2 font-mono text-xs text-ink-subtle">{c.token}</p>
+            </div>
+          </Card>
+        ))
+      }
+    </Grid>
+
+    <Heading as="h3" size="h4" class="mt-14">Primary scale</Heading>
+    <ul class="mt-4 grid grid-cols-5 overflow-hidden rounded-lg border border-line md:grid-cols-10">
+      {
+        scale.map(([n, hex]) => (
+          <li>
+            <div class="h-16" style={`background:${hex}`} />
+            <div class="bg-white p-2 text-center">
+              <p class="text-xs font-extrabold">{n}</p>
+              <p class="font-mono text-[0.625rem] text-ink-subtle">{hex}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <Heading as="h3" size="h4" class="mt-14">Supporting colours</Heading>
+    <Grid cols={4} gap="sm" class="mt-4 lg:grid-cols-5">
+      {
+        support.map((c) => (
+          <Card padding="none" class="overflow-hidden">
+            <div class="h-14 border-b border-line" style={`background:${c.hex}`} />
+            <div class="p-4">
+              <p class="text-sm font-extrabold">{c.name}</p>
+              <p class="font-mono text-xs text-ink-muted">{c.hex}</p>
+              <p class="mt-1 text-xs text-ink-subtle">{c.use}</p>
+            </div>
+          </Card>
+        ))
+      }
+    </Grid>
+
+    <Heading as="h3" size="h4" class="mt-14">Contrast checks</Heading>
+    <Text size="small" class="mt-2">Calculated from the real values. Normal text needs 4.5:1 (AA), large text 3:1.</Text>
+    <div class="mt-4 overflow-x-auto rounded-lg border border-line bg-white">
+      <table class="w-full min-w-[34rem] text-left text-sm">
+        <caption class="sr-only">Colour contrast ratios</caption>
+        <thead class="bg-surface text-ink-muted">
+          <tr>
+            <th scope="col" class="px-5 py-3 font-bold">Pair</th>
+            <th scope="col" class="px-5 py-3 font-bold">Sample</th>
+            <th scope="col" class="px-5 py-3 font-bold">Ratio</th>
+            <th scope="col" class="px-5 py-3 font-bold">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            pairs.map(([label, fg, bg]) => {
+              const r = ratio(fg, bg);
+              return (
+                <tr class="border-t border-line">
+                  <th scope="row" class="px-5 py-3 font-semibold">{label}</th>
+                  <td class="px-5 py-3">
+                    <span class="inline-block rounded px-3 py-1 font-extrabold ring-1 ring-line" style={`color:${fg};background:${bg}`}>Aa</span>
+                  </td>
+                  <td class="px-5 py-3 font-mono">{r.toFixed(1)}:1</td>
+                  <td class="px-5 py-3">
+                    <Badge tone={r >= 4.5 ? 'success' : r >= 3 ? 'accent' : 'neutral'}>{grade(r)}</Badge>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 flex gap-2 text-sm text-ink-muted">
+      <Info class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" />
+      Accent purple works on navy and for large graphics, but not for small text on white. Use Primary 700 for
+      small purple text.
+    </p>
+  </Section>
+
+  <!-- 03 TYPOGRAPHY -->
+  <Section id="type" aria-labelledby="h-type">
+    <SectionHeader
+      eyebrow="03 · Foundation"
+      title="Typography"
+      description="Manrope for English and Noto Sans Malayalam for Malayalam, both hosted on our own server. Headline sizes scale smoothly with the screen."
+      id="h-type"
+    />
+
+    <div class="mt-10 divide-y divide-line rounded-lg border border-line bg-white">
+      {
+        [
+          ['Display', 'text-display', 'Your Business Deserves a Better Digital Future.', 'clamp 40 → 68px · 800 · −3.5%'],
+          ['Heading 1', 'text-h1', 'Digital Solutions Designed Around Your Business', 'clamp 34 → 52px · 800'],
+          ['Heading 2', 'text-h2', 'Everything You Need to Grow Digitally', 'clamp 28 → 40px · 800'],
+          ['Heading 3', 'text-h3', 'Website Design & Development', '24px · 700'],
+          ['Heading 4', 'text-h4', 'Professional Design', '20px · 700'],
+        ].map(([label, cls, sample, spec]) => (
+          <div class="grid gap-3 p-6 md:grid-cols-[10rem_1fr] md:gap-8">
+            <div>
+              <p class="text-sm font-extrabold">{label}</p>
+              <p class="mt-1 font-mono text-xs text-ink-subtle">{spec}</p>
+            </div>
+            <p class={`${cls} text-balance`}>{sample}</p>
+          </div>
+        ))
+      }
+      <div class="grid gap-3 p-6 md:grid-cols-[10rem_1fr] md:gap-8">
+        <div>
+          <p class="text-sm font-extrabold">Lead</p>
+          <p class="mt-1 font-mono text-xs text-ink-subtle">19px · 400 · 1.65</p>
+        </div>
+        <Text size="lead" class="max-w-2xl">From professional websites to powerful web applications and intelligent automation, UXNOVA helps businesses move forward with technology.</Text>
+      </div>
+      <div class="grid gap-3 p-6 md:grid-cols-[10rem_1fr] md:gap-8">
+        <div>
+          <p class="text-sm font-extrabold">Body</p>
+          <p class="mt-1 font-mono text-xs text-ink-subtle">16px · 400 · 1.7</p>
+        </div>
+        <Text class="max-w-2xl">We design clear, fast websites that explain what a business does and make it easy for customers to get in touch. Every page is built mobile-first and tested on real screen sizes.</Text>
+      </div>
+      <div class="grid gap-3 p-6 md:grid-cols-[10rem_1fr] md:gap-8">
+        <div>
+          <p class="text-sm font-extrabold">Small</p>
+          <p class="mt-1 font-mono text-xs text-ink-subtle">14px · 400 · 1.5</p>
+        </div>
+        <Text size="small">Prices are in Indian Rupees. Domain and hosting are charged separately.</Text>
+      </div>
+      <div class="grid gap-3 p-6 md:grid-cols-[10rem_1fr] md:gap-8">
+        <div>
+          <p class="text-sm font-extrabold">Eyebrow</p>
+          <p class="mt-1 font-mono text-xs text-ink-subtle">12px · 700 · +16%</p>
+        </div>
+        <Eyebrow>Digital Design &amp; Technology Agency</Eyebrow>
+      </div>
+      <div class="grid gap-3 p-6 md:grid-cols-[10rem_1fr] md:gap-8">
+        <div>
+          <p class="text-sm font-extrabold">Malayalam</p>
+          <p class="mt-1 font-mono text-xs text-ink-subtle">Noto Sans Malayalam · 1.85</p>
+        </div>
+        <div lang="ml" class="max-w-2xl">
+          <p class="text-h3">നിങ്ങളുടെ ബിസിനസിന് ഒരു മികച്ച ഡിജിറ്റൽ ഭാവി</p>
+          <p class="mt-3 text-ink-muted">ഇത് ടൈപ്പോഗ്രാഫി പരിശോധനയ്ക്കുള്ള സാമ്പിൾ വാചകം മാത്രമാണ്.</p>
+        </div>
+      </div>
+    </div>
+    <p class="mt-4 flex gap-2 text-sm text-ink-muted">
+      <Info class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" />
+      Malayalam sample text is for checking the font only. Wrap real Malayalam content in <code class="rounded bg-surface px-1.5 py-0.5 font-mono text-xs">lang="ml"</code>
+      so it gets the right font and line spacing.
+    </p>
+  </Section>
+
+  <!-- 04 SPACING + GRID -->
+  <Section id="space" tone="surface" aria-labelledby="h-space">
+    <SectionHeader
+      eyebrow="04 · Foundation"
+      title="Spacing, grid & breakpoints"
+      description="A 4px base unit. Sections breathe generously; content stays inside a 1200px container."
+      id="h-space"
+    />
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <Card padding="lg">
+        <Heading as="h3" size="h4">Spacing scale</Heading>
+        <ul class="mt-5 space-y-2.5">
+          {
+            [[1, 4], [2, 8], [3, 12], [4, 16], [6, 24], [8, 32], [12, 48], [16, 64], [24, 96]].map(([t, px]) => (
+              <li class="flex items-center gap-4">
+                <span class="w-24 font-mono text-xs text-ink-muted">space-{t} · {px}px</span>
+                <span class="h-3 rounded-sm bg-primary" style={`width:${px * 2}px`} />
+              </li>
+            ))
+          }
+        </ul>
+      </Card>
+
+      <Card padding="lg">
+        <Heading as="h3" size="h4">Breakpoints</Heading>
+        <ul class="mt-5 divide-y divide-line text-sm">
+          {
+            [
+              ['Mobile', 'default', '390px design target'],
+              ['Tablet', 'md:', '≥ 768px'],
+              ['Laptop', 'lg: / xl:', '≥ 1024px / 1280px'],
+              ['Desktop', '2xl:', '≥ 1440px'],
+            ].map(([a, b, c]) => (
+              <li class="flex items-center justify-between gap-4 py-3">
+                <span class="font-bold">{a}</span>
+                <span class="font-mono text-xs text-primary-700">{b}</span>
+                <span class="text-ink-muted">{c}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <Heading as="h3" size="h4" class="mt-8">Containers</Heading>
+        <ul class="mt-3 space-y-1 text-sm text-ink-muted">
+          <li><b class="text-ink">narrow</b> 768px, for long reading</li>
+          <li><b class="text-ink">default</b> 1200px, standard sections</li>
+          <li><b class="text-ink">wide</b> 1344px, header, hero, footer</li>
+        </ul>
+      </Card>
+    </div>
+
+    <Heading as="h3" size="h4" class="mt-12">Grid examples</Heading>
+    <Text size="small" class="mt-1">Resize the window: 1 column on mobile, 2 on tablet, full count on laptop.</Text>
+    <Grid cols={4} gap="sm" class="mt-4">
+      {Array.from({ length: 4 }, (_, i) => <div class="flex h-20 items-center justify-center rounded-md bg-primary-100 font-extrabold text-primary-800">cols=4 · {i + 1}</div>)}
+    </Grid>
+    <Grid cols={3} gap="sm" class="mt-4">
+      {Array.from({ length: 3 }, (_, i) => <div class="flex h-20 items-center justify-center rounded-md bg-primary-100 font-extrabold text-primary-800">cols=3 · {i + 1}</div>)}
+    </Grid>
+    <Grid cols={2} gap="sm" class="mt-4">
+      {Array.from({ length: 2 }, (_, i) => <div class="flex h-20 items-center justify-center rounded-md bg-primary-100 font-extrabold text-primary-800">cols=2 · {i + 1}</div>)}
+    </Grid>
+  </Section>
+
+  <!-- 05 RADIUS + SHADOW -->
+  <Section id="surfaces" aria-labelledby="h-surfaces">
+    <SectionHeader eyebrow="05 · Foundation" title="Radius, borders & shadow" id="h-surfaces"
+      description="Soft corners and layered, navy-tinted shadows. Purple glow is reserved for hover and highlighted items." />
+    <div class="mt-10 grid gap-6 bg-surface p-6 sm:grid-cols-2 md:p-10 lg:grid-cols-4 rounded-xl">
+      {
+        [
+          ['shadow-card', 'Card · resting', 'shadow-card'],
+          ['shadow-lift', 'Card · hover / featured', 'shadow-lift'],
+          ['shadow-float', 'Mockups, floating UI', 'shadow-float'],
+          ['shadow-xs', 'Subtle controls', 'shadow-xs'],
+        ].map(([n, d, cls]) => (
+          <div class={`rounded-lg bg-white p-6 ${cls}`}>
+            <p class="font-extrabold">{n}</p>
+            <p class="mt-1 text-sm text-ink-muted">{d}</p>
+          </div>
+        ))
+      }
+    </div>
+    <ul class="mt-8 flex flex-wrap items-end gap-6">
+      {
+        [['sm', 'rounded-sm', '8px'], ['md', 'rounded-md', '12px'], ['lg', 'rounded-lg', '20px'], ['xl', 'rounded-xl', '28px'], ['full', 'rounded-full', 'pill']].map(([n, cls, v]) => (
+          <li class="text-center">
+            <div class={`mx-auto size-20 border-2 border-primary bg-primary-50 ${cls}`} />
+            <p class="mt-2 text-sm font-bold">{n}</p>
+            <p class="font-mono text-xs text-ink-subtle">{v}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- 06 BUTTONS + LINKS -->
+  <Section id="buttons" tone="surface" aria-labelledby="h-buttons">
+    <SectionHeader eyebrow="06 · Components" title="Buttons & links" id="h-buttons"
+      description="Every button is at least 44px tall, shows a clear keyboard focus ring and works as a link or a real button." />
+
+    <Card padding="lg" class="mt-10">
+      <Heading as="h3" size="h4">Variants</Heading>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <Button href="#buttons">Get a Free Demo</Button>
+        <Button href="#buttons" variant="secondary">Explore Our Services</Button>
+        <Button href="#buttons" variant="ghost">Learn more <ArrowRight class="size-4" aria-hidden="true" /></Button>
+        <Button href={whatsappUrl('general')} variant="whatsapp"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+      </div>
+
+      <Heading as="h3" size="h4" class="mt-10">Sizes</Heading>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <Button size="sm">Small</Button>
+        <Button size="md">Medium</Button>
+        <Button size="lg">Large <ArrowRight class="size-5" aria-hidden="true" /></Button>
+      </div>
+
+      <Heading as="h3" size="h4" class="mt-10">States</Heading>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <Button type="submit">Send Enquiry</Button>
+        <Button loading>Sending…</Button>
+        <Button disabled>Disabled</Button>
+        <Button variant="secondary" disabled>Disabled</Button>
+      </div>
+      <p class="mt-3 text-sm text-ink-subtle">Tab through the page to see the focus ring. Hover to see the hover state.</p>
+
+      <Heading as="h3" size="h4" class="mt-10">Full width (mobile forms and pricing cards)</Heading>
+      <div class="mt-5 max-w-sm"><Button full size="lg">Choose Business</Button></div>
+    </Card>
+
+    <Card variant="dark" padding="lg" class="mt-6">
+      <Heading as="h3" size="h4" tone="light">On navy backgrounds</Heading>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <Button variant="light" size="lg">Start Your Project</Button>
+        <Button variant="outlineLight" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+        <TextLink href="#buttons" tone="onDark" arrow>Text link on navy</TextLink>
+      </div>
+    </Card>
+
+    <Card padding="lg" class="mt-6">
+      <Heading as="h3" size="h4">Text links</Heading>
+      <div class="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <TextLink href="#buttons">Inline link</TextLink>
+        <TextLink href="#buttons" arrow>Learn More</TextLink>
+        <TextLink href="https://uxnova.in">External link</TextLink>
+      </div>
+    </Card>
+  </Section>
+
+  <!-- 07 BADGES -->
+  <Section id="badges" aria-labelledby="h-badges">
+    <SectionHeader eyebrow="07 · Components" title="Badges & labels" id="h-badges" />
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <Badge>Primary</Badge>
+      <Badge tone="solid">MOST POPULAR</Badge>
+      <Badge tone="accent">Product concept</Badge>
+      <Badge tone="neutral">Concept project</Badge>
+      <Badge tone="success"><Check class="size-3.5" aria-hidden="true" />Available</Badge>
+      <span class="rounded-md bg-navy p-3"><Badge tone="dark">On navy</Badge></span>
+    </div>
+    <p class="mt-4 text-sm text-ink-muted">Concept work and the EduGrowth product concept always carry a visible label.</p>
+  </Section>
+
+  <!-- 08 CARDS -->
+  <Section id="cards" tone="surface" aria-labelledby="h-cards">
+    <SectionHeader eyebrow="08 · Components" title="Cards" id="h-cards"
+      description="Hover the interactive cards. They lift slightly and gain a soft purple glow." />
+    <Grid cols={4} class="mt-10">
+      {
+        [
+          [Palette, 'Professional Design', 'Clear, modern interfaces that build trust at first glance.'],
+          [Code, 'Modern Development', 'Fast, secure and maintainable websites and applications.'],
+          [Workflow, 'Smart Automation', 'Less manual work with simple, reliable workflows.'],
+          [Headset, 'Ongoing Support', 'Help after launch, so your site keeps working for you.'],
+        ].map(([Icon, title, text]) => (
+          <Card as="article" interactive>
+            <IconBox><Icon class="size-6" /></IconBox>
+            <Heading as="h3" size="h4" class="mt-5">{title}</Heading>
+            <Text size="small" class="mt-2">{text}</Text>
+          </Card>
+        ))
+      }
+    </Grid>
+
+    <Grid cols={3} class="mt-6">
+      <Card as="article" padding="lg">
+        <Badge>Default</Badge>
+        <Heading as="h3" size="h3" class="mt-4">Starter</Heading>
+        <p class="mt-2 text-3xl font-extrabold tracking-tight">₹9,999</p>
+        <Text size="small" class="mt-3">A professional online presence for small businesses.</Text>
+        <ul class="mt-5 space-y-2 text-sm text-ink-muted">
+          {['Up to 3 website pages', 'Custom responsive design', 'WhatsApp integration'].map((f) => <li class="flex gap-2"><Check class="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{f}</li>)}
+        </ul>
+        <Button variant="secondary" full class="mt-6">Choose Starter</Button>
+      </Card>
+      <Card as="article" variant="featured" padding="lg">
+        <Badge tone="solid">MOST POPULAR</Badge>
+        <Heading as="h3" size="h3" class="mt-4">Business</Heading>
+        <p class="mt-2 text-3xl font-extrabold tracking-tight text-primary-700">₹14,999</p>
+        <Text size="small" class="mt-3">Featured variant: purple border and glow for the recommended option.</Text>
+        <ul class="mt-5 space-y-2 text-sm text-ink-muted">
+          {['Up to 5 website pages', 'Custom UI design', 'Google Maps integration'].map((f) => <li class="flex gap-2"><Check class="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{f}</li>)}
+        </ul>
+        <Button full class="mt-6">Choose Business</Button>
+      </Card>
+      <Card as="article" variant="dark" padding="lg">
+        <Badge tone="dark">Dark</Badge>
+        <Heading as="h3" size="h3" tone="light" class="mt-4">UXNOVA EduGrowth</Heading>
+        <Text size="small" tone="onDark" class="mt-3">A navy card for featured solutions and call-outs.</Text>
+        <TextLink href="#cards" tone="onDark" arrow class="mt-6">Explore EduGrowth</TextLink>
+      </Card>
+    </Grid>
+  </Section>
+
+  <!-- 09 FORMS -->
+  <Section id="forms" aria-labelledby="h-forms">
+    <SectionHeader eyebrow="09 · Components" title="Form fields" id="h-forms"
+      description="Labels are always visible, required fields are marked, errors are announced to screen readers." />
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <Card padding="lg">
+        <form class="grid gap-5" novalidate onsubmit="return false">
+          <Field name="ds-name" label="Full name" required autocomplete="name" placeholder="Your name" />
+          <Field name="ds-email" label="Email" type="email" required autocomplete="email" placeholder="you@company.com" hint="We will only use this to reply to you." />
+          <Field name="ds-phone" label="Phone number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" />
+          <Field
+            name="ds-package"
+            label="Website package"
+            type="select"
+            placeholder="Choose a package"
+            options={[
+              { value: 'starter', label: 'Starter – ₹9,999' },
+              { value: 'business', label: 'Business – ₹14,999' },
+              { value: 'premium', label: 'Premium – ₹24,999' },
+              { value: 'custom', label: 'Custom project' },
+            ]}
+          />
+          <Field name="ds-message" label="Project description" type="textarea" required placeholder="Tell us about your business and what you need." />
+          <Button type="submit" size="lg" full>Send Enquiry <ArrowRight class="size-5" aria-hidden="true" /></Button>
+        </form>
+      </Card>
+      <div class="grid content-start gap-5">
+        <Card padding="lg">
+          <Heading as="h3" size="h4">Error state</Heading>
+          <div class="mt-5">
+            <Field name="ds-err" label="Email" type="email" required value="hello@" error="Please enter a valid email address." />
+          </div>
+        </Card>
+        <Card padding="lg">
+          <Heading as="h3" size="h4">Disabled state</Heading>
+          <div class="mt-5">
+            <Field name="ds-dis" label="Business name" disabled value="Locked while sending" />
+          </div>
+        </Card>
+        <Card variant="soft" padding="lg">
+          <p class="flex gap-2 text-sm text-ink-muted">
+            <Mail class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" />
+            These are examples only; this page does not send anything. The real contact form is built in the functionality phase.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 10 NAV -->
+  <Section id="nav" tone="surface" aria-labelledby="h-nav">
+    <SectionHeader eyebrow="10 · Components" title="Navigation" id="h-nav"
+      description="The live header is at the top of this page. It stays fixed while scrolling, highlights the current page and collapses to a menu below 1024px." />
+    <Grid cols={3} class="mt-10">
+      <Card><p class="font-extrabold">Desktop · 1024px+</p><Text size="small" class="mt-2">Logo, six links with an animated underline, and the “Get a Free Demo” button.</Text></Card>
+      <Card><p class="font-extrabold">Tablet / mobile</p><Text size="small" class="mt-2">Logo, CTA (from 480px) and a 44px menu button that opens a full-width panel with large touch targets.</Text></Card>
+      <Card><p class="font-extrabold">Accessibility</p><Text size="small" class="mt-2">“Skip to main content” link, <code class="font-mono text-xs">aria-current</code> on the active page, Escape closes the menu.</Text></Card>
+    </Grid>
+  </Section>
+
+  <!-- 11 SECTIONS -->
+  <Section id="sections" tone="white" pad="none" aria-labelledby="h-sections">
+    <div class="pt-16 md:pt-24">
+      <SectionHeader eyebrow="11 · Layout" title="Section containers" id="h-sections"
+        description="Three section tones keep long pages rhythmic: white, light, and midnight navy for emphasis." />
+    </div>
+    <div class="mt-10 grid gap-0 overflow-hidden rounded-xl border border-line md:grid-cols-3">
+      <div class="bg-white p-8"><Badge tone="neutral">white</Badge><p class="mt-4 font-extrabold">Default section</p><Text size="small" class="mt-1">Most content.</Text></div>
+      <div class="bg-surface p-8"><Badge tone="neutral">surface</Badge><p class="mt-4 font-extrabold">Alternate section</p><Text size="small" class="mt-1">Separates content bands.</Text></div>
+      <div class="bg-navy p-8 text-white"><Badge tone="dark">navy</Badge><p class="mt-4 font-extrabold">Emphasis section</p><Text size="small" tone="onDark" class="mt-1">Featured solution, final CTA.</Text></div>
+    </div>
+    <div class="pb-16 md:pb-24"></div>
+  </Section>
+
+  <!-- 12 FOOTER -->
+  <Section id="footer" tone="surface" pad="tight" aria-labelledby="h-footer">
+    <SectionHeader eyebrow="12 · Layout" title="Footer" id="h-footer"
+      description="The live footer is at the bottom of this page. It uses only confirmed information: no invented phone, email or social links." />
+  </Section>
+</BaseLayout>

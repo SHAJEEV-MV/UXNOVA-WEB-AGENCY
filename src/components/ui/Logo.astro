@@ -1,0 +1,71 @@
+---
+/**
+ * The ONE place the logo is rendered. To update the logo, replace the files in
+ * public/assets/logo/ (run `npm run assets:logo`); every page picks it up.
+ *
+ * variant="header"  → 32px tall on mobile, 40px from tablet up
+ * variant="footer"  → 36px tall on mobile, 44px from tablet up
+ * Aspect ratio is fixed by width/height attributes, so it never stretches or shifts layout.
+ */
+interface Props {
+  variant?: 'header' | 'footer';
+  href?: string | null; // null = plain image (no link)
+  class?: string;
+}
+const { variant = 'header', href = '/', class: className } = Astro.props;
+
+const sizes = {
+  header: 'h-8 md:h-10',
+  footer: 'h-9 md:h-11',
+} as const;
+
+// Source files are 640 and 1280 px wide at 1194:160 proportions
+const W = 640;
+const H = 86;
+---
+
+{
+  href === null ? (
+    <picture class={className}>
+      <source
+        type="image/webp"
+        srcset="/assets/logo/uxnova-logo-640.webp 640w, /assets/logo/uxnova-logo-1280.webp 1280w"
+        sizes="(min-width: 768px) 300px, 240px"
+      />
+      <img
+        src="/assets/logo/uxnova-logo-640.png"
+        srcset="/assets/logo/uxnova-logo-640.png 640w, /assets/logo/uxnova-logo-1280.png 1280w"
+        sizes="(min-width: 768px) 300px, 240px"
+        width={W}
+        height={H}
+        alt="UXNOVA"
+        class:list={['block w-auto select-none', sizes[variant]]}
+        decoding="async"
+      />
+    </picture>
+  ) : (
+    <a
+      href={href}
+      class:list={['inline-flex shrink-0 items-center rounded-sm', className]}
+      aria-label="UXNOVA home"
+    >
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/assets/logo/uxnova-logo-640.webp 640w, /assets/logo/uxnova-logo-1280.webp 1280w"
+          sizes="(min-width: 768px) 300px, 240px"
+        />
+        <img
+          src="/assets/logo/uxnova-logo-640.png"
+          srcset="/assets/logo/uxnova-logo-640.png 640w, /assets/logo/uxnova-logo-1280.png 1280w"
+          sizes="(min-width: 768px) 300px, 240px"
+          width={W}
+          height={H}
+          alt="UXNOVA"
+          class:list={['block w-auto select-none', sizes[variant]]}
+          decoding="async"
+        />
+      </picture>
+    </a>
+  )
+}

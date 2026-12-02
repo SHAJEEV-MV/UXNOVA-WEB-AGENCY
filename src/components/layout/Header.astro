@@ -1,0 +1,121 @@
+---
+import { Menu, X, ArrowRight } from '@lucide/astro';
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import { nav, headerCta } from '../../config/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80"
+>
+  <Container class="flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+    <Logo variant="header" />
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'relative rounded-md px-3.5 py-2 text-[0.9375rem] font-semibold transition-colors duration-200',
+                  'after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out-soft',
+                  isActive(item.href)
+                    ? 'text-primary-700 after:scale-x-100'
+                    : 'text-ink-muted hover:text-ink hover:after:scale-x-100',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <Button href={headerCta.href} size="sm" class="max-sm:hidden lg:min-h-11 lg:px-6 lg:text-[0.9375rem]">
+        {headerCta.label}
+      </Button>
+
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex size-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-primary-50 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Menu class="size-6" data-icon="open" aria-hidden="true" />
+        <X class="hidden size-6" data-icon="close" aria-hidden="true" />
+      </button>
+    </div>
+  </Container>
+
+  <!-- Mobile menu panel -->
+  <div id="mobile-menu" class="hidden border-t border-line bg-white lg:hidden">
+    <Container class="py-4">
+      <nav aria-label="Mobile">
+        <ul class="flex flex-col">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={[
+                    'flex min-h-12 items-center justify-between rounded-md px-3 text-lg font-semibold',
+                    isActive(item.href) ? 'bg-primary-50 text-primary-700' : 'text-ink hover:bg-surface',
+                  ]}
+                >
+                  {item.label}
+                  <ArrowRight class="size-4 opacity-40" aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <Button href={headerCta.href} size="lg" full class="mt-4">
+        {headerCta.label}
+      </Button>
+    </Container>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-toggle');
+  const panel = document.getElementById('mobile-menu');
+  if (btn && panel) {
+    const open = btn.querySelector('[data-icon="open"]');
+    const close = btn.querySelector('[data-icon="close"]');
+    const set = (isOpen: boolean) => {
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      panel.classList.toggle('hidden', !isOpen);
+      open?.classList.toggle('hidden', isOpen);
+      close?.classList.toggle('hidden', !isOpen);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    panel.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        (btn as HTMLButtonElement).focus();
+      }
+    });
+    // Reset if the window grows to desktop width while the menu is open
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && set(false));
+  }
+</script>

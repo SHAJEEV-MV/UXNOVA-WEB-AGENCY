@@ -1,0 +1,18 @@
+---
+/** Small uppercase label that sits above a heading (e.g. "DIGITAL DESIGN & TECHNOLOGY AGENCY"). */
+interface Props {
+  tone?: 'primary' | 'onDark';
+  class?: string;
+}
+const { tone = 'primary', class: className } = Astro.props;
+---
+
+<p
+  class:list={[
+    'text-eyebrow uppercase',
+    tone === 'primary' ? 'text-primary-700' : 'text-accent',
+    className,
+  ]}
+>
+  <slot />
+</p>

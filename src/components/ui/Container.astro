@@ -1,0 +1,18 @@
+---
+/** Centres content and sets consistent side padding. */
+interface Props {
+  size?: 'default' | 'narrow' | 'wide';
+  as?: string;
+  class?: string;
+}
+const { size = 'default', as: Tag = 'div', class: className, ...rest } = Astro.props;
+const widths = {
+  narrow: 'max-w-3xl', // 768  – long-form reading
+  default: 'max-w-[75rem]', // 1200 – standard sections
+  wide: 'max-w-[84rem]', // 1344 – hero / wide layouts
+} as const;
+---
+
+<Tag class:list={['mx-auto w-full px-5 md:px-8', widths[size], className]} {...rest}>
+  <slot />
+</Tag>

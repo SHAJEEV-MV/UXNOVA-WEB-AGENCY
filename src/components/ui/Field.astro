@@ -1,0 +1,146 @@
+---
+/**
+ * Form field: label + control + hint + error, wired up for screen readers.
+ * type: text · email · tel · url · number · textarea · select
+ * Errors are passed in (server-side) or set later by the form script via aria-invalid + [data-error].
+ */
+interface Option {
+  value: string;
+  label: string;
+}
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'textarea' | 'select';
+  required?: boolean;
+  hint?: string;
+  error?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  inputmode?: 'text' | 'numeric' | 'tel' | 'email' | 'url';
+  options?: Option[];
+  rows?: number;
+  value?: string;
+  disabled?: boolean;
+  maxlength?: number;
+  class?: string;
+}
+const {
+  name,
+  label,
+  type = 'text',
+  required = false,
+  hint,
+  error,
+  placeholder,
+  autocomplete,
+  inputmode,
+  options = [],
+  rows = 5,
+  value,
+  disabled = false,
+  maxlength,
+  class: className,
+} = Astro.props;
+
+const id = `field-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, error ? errorId : undefined].filter(Boolean).join(' ') || undefined;
+
+const control =
+  'block w-full rounded-md border bg-white px-4 text-base text-ink placeholder:text-ink-subtle ' +
+  'transition-[border-color,box-shadow] duration-200 ' +
+  'hover:border-primary-300 focus:border-primary focus:shadow-focus focus:outline-none ' +
+  'disabled:cursor-not-allowed disabled:bg-surface disabled:text-ink-subtle ' +
+  (error ? 'border-danger' : 'border-line-strong');
+---
+
+<div class:list={['flex flex-col gap-1.5', className]}>
+  <label for={id} class="text-sm font-bold text-ink">
+    {label}
+    {
+      required ? (
+        <>
+          <span class="ml-0.5 text-danger" aria-hidden="true">*</span>
+          <span class="sr-only">(required)</span>
+        </>
+      ) : (
+        <span class="ml-1.5 text-xs font-medium text-ink-subtle">Optional</span>
+      )
+    }
+  </label>
+
+  {
+    type === 'textarea' ? (
+      <textarea
+        id={id}
+        name={name}
+        rows={rows}
+        required={required}
+        placeholder={placeholder}
+        disabled={disabled}
+        maxlength={maxlength}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedBy}
+        class:list={[control, 'min-h-32 resize-y py-3 leading-relaxed']}
+      >
+        {value}
+      </textarea>
+    ) : type === 'select' ? (
+      <div class="relative">
+        <select
+          id={id}
+          name={name}
+          required={required}
+          disabled={disabled}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={describedBy}
+          class:list={[control, 'min-h-12 cursor-pointer appearance-none py-3 pr-11']}
+        >
+          <option value="" selected={!value}>
+            {placeholder ?? 'Select an option'}
+          </option>
+          {options.map((o) => (
+            <option value={o.value} selected={value === o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        <svg
+          class="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+    ) : (
+      <input
+        id={id}
+        name={name}
+        type={type}
+        value={value}
+        required={required}
+        placeholder={placeholder}
+        autocomplete={autocomplete}
+        inputmode={inputmode}
+        disabled={disabled}
+        maxlength={maxlength}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedBy}
+        class:list={[control, 'min-h-12 py-3']}
+      />
+    )
+  }
+
+  {hint && !error && <p id={hintId} class="text-sm text-ink-subtle">{hint}</p>}
+  <p id={errorId} data-error class:list={['text-sm font-semibold text-danger', !error && 'hidden']} role={error ? 'alert' : undefined}>
+    {error}
+  </p>
+</div>
