@@ -12,8 +12,10 @@ interface Props {
   lang?: 'en' | 'ml';
   /** Extra structured-data objects for this page (e.g. FAQPage, BreadcrumbList). */
   jsonLd?: Record<string, unknown>[];
+  /** Wider, taller header that lines up with the homepage hero. */
+  wideHeader?: boolean;
 }
-const { title, description = site.description, noindex = false, lang = 'en', jsonLd = [] } = Astro.props;
+const { title, description = site.description, noindex = false, lang = 'en', jsonLd = [], wideHeader = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 // Site-wide structured data. Only confirmed facts: no phone, street address, ratings or social profiles.
 const organization = {
@@ -72,7 +74,7 @@ const fullTitle = title.includes('UXNOVA') ? title : `${title} | UXNOVA`;
     >
       Skip to main content
     </a>
-    <Header />
+    <Header wide={wideHeader} />
     <main id="main" class="flex-1">
       <slot />
     </main>

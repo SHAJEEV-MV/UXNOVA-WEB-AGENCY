@@ -1,80 +1,97 @@
 ---
 /**
- * Hero visual: tilted laptop (EduGrowth site + dashboard) and phone on a soft plate, with three floating labels.
+ * Hero showcase: perspective laptop (EduGrowth site + dashboard), large phone, glowing platform, three floating labels.
  * Pure HTML/CSS/SVG, decorative (aria-hidden). All figures are SAMPLE data for illustration only.
+ * Positions are in em on a 76 x 64 unit stage and scale with the container (see .mk-stage in global.css).
  */
-import { BookOpen, Users, GraduationCap, TrendingUp, Menu, Laptop, Layers, Settings } from '@lucide/astro';
+import { BookOpen, Users, GraduationCap, TrendingUp, Menu, Monitor, Layers, Settings } from '@lucide/astro';
 ---
 
-<div class="mk-stage aspect-[60/50] w-full" aria-hidden="true">
-  <div class="mk-root" style="--u:60">
-    <!-- plate -->
-    <div class="absolute left-[3em] top-[36em] h-[11em] w-[56em] rounded-[50%] border border-white/80 bg-gradient-to-b from-white via-primary-50 to-primary-100 shadow-[0_2.5em_4em_-1.5em_rgb(121_62_219/0.45)]"></div>
-    <div class="absolute left-[8em] top-[39em] h-[6em] w-[46em] rounded-[50%] bg-gradient-to-b from-primary-200/60 to-primary-300/30 blur-[0.3em]"></div>
+<div class="mk-stage aspect-[76/64] w-full" aria-hidden="true">
+  <div class="mk-root" style="--u:76">
+    <!-- glow behind showcase -->
+    <div class="absolute left-[8em] top-[4em] h-[52em] w-[66em] rounded-[50%] bg-[radial-gradient(closest-side,rgb(184_74_255/0.22),rgb(121_62_219/0.08)_60%,transparent)]"></div>
+
+    <!-- ============ PLATFORM ============ -->
+    <div class="absolute left-[9em] top-[50em] h-[11em] w-[66em] rounded-[50%] bg-gradient-to-b from-white via-[#efe7ff] to-[#d9c6fb] shadow-[0_0_0_0.35em_rgb(255_255_255/0.75),0_0_5em_0.5em_rgb(184_74_255/0.38),0_3em_5em_-1em_rgb(121_62_219/0.5)]"></div>
+    <div class="absolute left-[12em] top-[52.4em] h-[6.4em] w-[60em] rounded-[50%] bg-gradient-to-b from-[#c9a9f7]/70 to-[#a977ee]/30 blur-[0.25em]"></div>
+    <div class="absolute left-[14em] top-[51.2em] h-[8em] w-[56em] rounded-[50%] border-[0.18em] border-white/80"></div>
+
+    <!-- laptop cast shadow -->
+    <div class="absolute left-[10em] top-[47em] h-[5em] w-[54em] rounded-[50%] bg-[#4b2a96]/35 blur-[1.3em]"></div>
 
     <!-- ============ LAPTOP ============ -->
-    <div class="absolute left-[0.5em] top-[6em] h-[36em] w-[50em] origin-bottom-left -rotate-[4deg]">
-      <div class="absolute inset-x-0 top-0 h-[32em] rounded-[1.4em] bg-navy p-[0.7em] shadow-float">
-        <div class="h-full overflow-hidden rounded-[0.9em] bg-white">
+    <div class="absolute left-[2.5em] top-[8em] h-[42em] w-[60em]" style="perspective:110em">
+      <!-- screen -->
+      <div
+        class="absolute left-[11.5em] top-[0.5em] h-[38.5em] w-[57em] origin-bottom rounded-[1.8em] bg-gradient-to-br from-[#1b1740] to-navy p-[0.85em] shadow-[-0.5em_0.5em_0_0_#c9c5dc,-0.8em_0.9em_1.4em_0_rgb(8_15_37/0.35),0_2em_4em_-1em_rgb(8_15_37/0.55)] ring-1 ring-white/20"
+        style="transform:rotateY(-13deg) rotateX(2deg) rotateZ(-3.5deg)"
+      >
+        <div class="relative h-full overflow-hidden rounded-[1.1em] bg-gradient-to-br from-white to-[#f6f1ff]">
           <!-- site nav -->
-          <div class="flex items-center justify-between px-[2em] pt-[1.4em]">
-            <div class="flex items-center gap-[0.5em] text-[1.05em] font-extrabold">
-              <BookOpen class="size-[1.3em] text-primary" /> EduGrowth
+          <div class="flex items-center justify-between px-[2.4em] pt-[1.4em]">
+            <div class="flex items-center gap-[0.6em] text-[1.2em] font-extrabold text-navy">
+              <BookOpen class="size-[1.4em] text-primary" stroke-width={2.2} /> EduGrowth
             </div>
-            <div class="flex gap-[1.8em] text-[0.8em] font-semibold text-primary-800">
+            <div class="flex gap-[2.2em] text-[0.88em] font-semibold text-primary-800">
               <span class="text-primary">Home</span><span>Courses</span><span>Admissions</span><span>Students</span>
             </div>
           </div>
           <!-- site hero -->
-          <div class="grid grid-cols-[1.1fr_1fr] gap-[1.6em] px-[2em] pt-[1.8em]">
+          <div class="grid grid-cols-[1.12fr_1fr] gap-[2em] px-[2.4em] pt-[1.6em]">
             <div>
-              <p class="text-[1.85em] font-extrabold italic leading-[1.1] tracking-[-0.025em] text-navy">Quality learning for every student.</p>
-              <p class="mt-[0.8em] max-w-[19em] text-[0.8em] leading-snug text-ink-muted">Manage admissions, students, courses and communications in one place.</p>
-              <div class="mt-[1.2em] flex gap-[0.7em] text-[0.8em] font-bold">
-                <span class="rounded-[0.6em] bg-primary px-[1.5em] py-[0.7em] text-white">Get Started</span>
-                <span class="rounded-[0.6em] border border-line-strong px-[1.5em] py-[0.7em] text-navy">Learn More</span>
+              <p class="text-[2.2em] font-extrabold italic leading-[1.08] tracking-[-0.03em] text-navy">Quality learning for every student.</p>
+              <p class="mt-[0.9em] max-w-[20em] text-[0.88em] leading-snug text-ink-muted">Manage admissions, students, courses and communications in one place.</p>
+              <div class="mt-[1.4em] flex gap-[0.8em] text-[0.88em] font-bold">
+                <span class="rounded-[0.6em] bg-gradient-to-b from-primary-500 to-primary-700 px-[1.6em] py-[0.8em] text-white shadow-[0_0.5em_1em_-0.4em_rgb(121_62_219/0.6)]">Get Started</span>
+                <span class="rounded-[0.6em] border border-line-strong bg-white px-[1.6em] py-[0.8em] text-navy">Learn More</span>
               </div>
             </div>
             <!-- illustrated campus (SVG, not a photo) -->
-            <svg viewBox="0 0 200 130" class="h-[9.5em] w-full rounded-[1em]" role="img" aria-label="">
+            <svg viewBox="0 0 220 150" class="h-[11.6em] w-full rounded-[1em] shadow-[0_0.6em_1.4em_-0.6em_rgb(8_15_37/0.4)]" role="img" aria-label="">
               <defs>
-                <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2ee" /><stop offset="1" stop-color="#d9eaff" /></linearGradient>
+                <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9de6" /><stop offset="1" stop-color="#d6e9ff" /></linearGradient>
+                <linearGradient id="hm-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf9f4" /><stop offset="1" stop-color="#e3ddd0" /></linearGradient>
+                <linearGradient id="hm-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb0e4" /><stop offset="1" stop-color="#2f5588" /></linearGradient>
               </defs>
-              <rect width="200" height="130" fill="url(#hm-sky)" />
-              <rect y="104" width="200" height="26" fill="#6fae5b" />
-              <rect x="28" y="52" width="104" height="52" fill="#f4f1ea" />
-              <rect x="60" y="34" width="72" height="22" fill="#ffffff" />
-              <rect x="22" y="48" width="116" height="5" fill="#d8d2c6" />
-              <g fill="#3b5a86" opacity=".85">
-                <rect x="36" y="62" width="14" height="14" /><rect x="58" y="62" width="14" height="14" /><rect x="80" y="62" width="14" height="14" /><rect x="102" y="62" width="14" height="14" />
-                <rect x="36" y="84" width="14" height="14" /><rect x="58" y="84" width="14" height="14" /><rect x="102" y="84" width="14" height="14" />
-                <rect x="68" y="40" width="12" height="10" /><rect x="88" y="40" width="12" height="10" /><rect x="108" y="40" width="12" height="10" />
+              <rect width="220" height="150" fill="url(#hm-sky)" />
+              <ellipse cx="60" cy="26" rx="26" ry="7" fill="#fff" opacity=".7" /><ellipse cx="170" cy="20" rx="22" ry="6" fill="#fff" opacity=".6" />
+              <rect y="120" width="220" height="30" fill="#6aa85a" /><rect y="132" width="220" height="18" fill="#5b9749" />
+              <path d="M0 140 L220 128 V134 L0 150Z" fill="#d9d3c6" />
+              <rect x="22" y="62" width="130" height="62" fill="url(#hm-wall)" />
+              <rect x="52" y="40" width="100" height="26" fill="#fff" />
+              <rect x="16" y="56" width="146" height="7" fill="#f1ede3" /><rect x="46" y="36" width="112" height="6" fill="#f1ede3" />
+              <g fill="url(#hm-glass)">
+                <rect x="30" y="72" width="16" height="20" /><rect x="54" y="72" width="16" height="20" /><rect x="78" y="72" width="16" height="20" /><rect x="102" y="72" width="16" height="20" /><rect x="126" y="72" width="16" height="20" />
+                <rect x="30" y="98" width="16" height="20" /><rect x="54" y="98" width="16" height="20" /><rect x="126" y="98" width="16" height="20" />
+                <rect x="60" y="46" width="14" height="14" /><rect x="82" y="46" width="14" height="14" /><rect x="104" y="46" width="14" height="14" /><rect x="126" y="46" width="14" height="14" />
               </g>
-              <rect x="82" y="82" width="16" height="22" fill="#2c4468" />
-              <g><rect x="160" y="62" width="4" height="44" fill="#7a5a3a" /><path d="M162 64c-22-2-30 10-34 18 12-6 22-8 34-6 12-2 22 0 34 6-4-8-12-20-34-18z" fill="#2f7d4a" /><path d="M162 66c-10-14-26-14-34-10 10 0 22 4 34 10zM162 66c10-14 26-14 34-10-10 0-22 4-34 10z" fill="#3c9a5c" /></g>
+              <rect x="82" y="96" width="38" height="28" fill="#27456f" /><rect x="100" y="96" width="2" height="28" fill="#9fb8d8" />
+              <g><rect x="186" y="66" width="5" height="62" fill="#7a5a3a" /><path d="M188 68c-26-3-38 12-42 22 14-8 26-10 42-8 16-2 28 0 42 8-4-10-16-25-42-22z" fill="#2c7a47" /><path d="M188 70c-12-18-30-18-40-12 12 0 26 4 40 12zM188 70c12-18 30-18 40-12-12 0-26 4-40 12z" fill="#3e9b5e" /></g>
+              <g><rect x="8" y="94" width="4" height="34" fill="#7a5a3a" /><path d="M10 96c-14-2-20 6-22 12 8-5 14-6 22-5 8-1 14 0 22 5-2-6-8-14-22-12z" fill="#2c7a47" /></g>
             </svg>
           </div>
           <!-- stats -->
-          <div class="mt-[1.2em] grid grid-cols-3 gap-[0.9em] px-[2em]">
+          <div class="mt-[1.3em] grid grid-cols-3 gap-[1em] px-[2.4em]">
             {
               [
                 { icon: Users, n: '248', l: 'Enquiries' },
                 { icon: GraduationCap, n: '120', l: 'Admissions' },
                 { icon: TrendingUp, n: '98%', l: 'Satisfaction' },
               ].map((s) => (
-                <div class="flex items-center gap-[0.7em] rounded-[0.8em] border border-line bg-white p-[0.9em] shadow-xs">
-                  <span class="flex size-[2.4em] items-center justify-center rounded-[0.6em] bg-primary-50 text-primary-700"><s.icon class="size-[1.3em]" /></span>
-                  <div><p class="text-[1.15em] font-extrabold leading-none text-navy">{s.n}</p><p class="mt-[0.2em] text-[0.7em] text-ink-muted">{s.l}</p></div>
+                <div class="flex items-center gap-[0.9em] rounded-[0.9em] border border-line bg-white p-[1em] shadow-[0_0.4em_1em_-0.5em_rgb(76_44_140/0.3)]">
+                  <span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-primary-50 text-primary-700"><s.icon class="size-[1.5em]" /></span>
+                  <div><p class="text-[1.4em] font-extrabold leading-none text-navy">{s.n}</p><p class="mt-[0.3em] text-[0.78em] text-ink-muted">{s.l}</p></div>
                 </div>
               ))
             }
           </div>
           <!-- chart -->
-          <div class="mt-[0.9em] px-[2em]">
-            <p class="text-[0.75em] font-bold text-navy">Enquiries This Month</p>
-            <div class="mt-[0.5em] flex h-[3.2em] items-end gap-[0.6em]">
+          <div class="mx-[2.4em] mt-[1em] rounded-[0.9em] border border-line bg-white px-[1.4em] pb-[0.9em] pt-[0.8em]">
+            <p class="text-[0.85em] font-bold text-navy">Enquiries This Month</p>
+            <div class="mt-[0.5em] flex h-[4.4em] items-end gap-[0.7em]">
               {
-                [18, 34, 24, 14, 32, 26, 44, 38, 60, 48, 78, 66, 100].map((h, i, a) => (
+                [16, 30, 22, 12, 30, 24, 42, 36, 58, 46, 76, 62, 100].map((h, i, a) => (
                   <span
                     class:list={['flex-1 rounded-t-[0.3em]', i === a.length - 1 ? 'bg-primary' : i > 7 ? 'bg-primary-300' : 'bg-primary-100']}
                     style={`height:${h}%`}
@@ -83,31 +100,39 @@ import { BookOpen, Users, GraduationCap, TrendingUp, Menu, Laptop, Layers, Setti
               }
             </div>
           </div>
+          <!-- glass highlight -->
+          <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgb(255_255_255/0.55)_0%,transparent_30%)]"></div>
         </div>
       </div>
-      <!-- base -->
-      <div class="absolute inset-x-[-3em] top-[31.6em] h-[1.9em] rounded-b-[1.6em] rounded-t-[0.3em] bg-gradient-to-b from-[#e4e2ee] via-[#c9c6d8] to-[#a9a5bd] shadow-[0_1.4em_2em_-0.8em_rgb(8_15_37/0.45)]">
-        <span class="mx-auto block h-[0.5em] w-[8em] rounded-b-[0.6em] bg-[#8d8aa3]/70"></span>
+      <!-- base (trapezoid, sits on the platform) -->
+      <div
+        class="absolute left-[0em] top-[38.4em] h-[3.4em] w-[68em] bg-gradient-to-b from-[#f1eff8] via-[#cfcbe0] to-[#9c97b5] shadow-[0_1.6em_2.4em_-0.8em_rgb(8_15_37/0.5)]"
+        style="clip-path:polygon(12% 0,100% 0,96% 72%,92% 100%,0 100%,0 72%);transform:rotate(-1.2deg);border-radius:0 0 1.4em 1.4em"
+      >
+        <span class="absolute left-[36%] top-0 block h-[0.8em] w-[10em] rounded-b-[0.8em] bg-[#8d88a8]/70"></span>
       </div>
     </div>
 
     <!-- ============ PHONE ============ -->
-    <div class="mk-float-delay absolute left-[45em] top-[13em] h-[27em] w-[13em] rotate-[4deg] rounded-[2em] bg-navy p-[0.5em] shadow-float">
-      <div class="h-full overflow-hidden rounded-[1.6em] bg-white">
-        <div class="mx-auto mt-[0.5em] h-[0.8em] w-[4.2em] rounded-full bg-navy"></div>
-        <div class="flex items-center justify-between px-[1em] pt-[0.8em] text-[0.75em] font-extrabold">
+    <div
+      class="mk-float-delay absolute left-[57.5em] top-[19em] h-[32em] w-[18.5em] rounded-[2.8em] bg-gradient-to-br from-[#2a2552] to-navy p-[0.65em] shadow-[-0.4em_0.4em_0_0_#bdb8d6,0_2.4em_3.6em_-0.8em_rgb(8_15_37/0.6)] ring-1 ring-white/25"
+      style="transform:rotateY(-10deg) rotateZ(4deg)"
+    >
+      <div class="relative h-full overflow-hidden rounded-[2.2em] bg-white">
+        <div class="absolute left-1/2 top-[0.8em] h-[1.3em] w-[6.4em] -translate-x-1/2 rounded-full bg-navy"></div>
+        <div class="flex items-center justify-between px-[1.6em] pt-[3em] text-[0.95em] font-extrabold text-navy">
           <span class="flex items-center gap-[0.4em]"><BookOpen class="size-[1.2em] text-primary" />EduGrowth</span>
-          <Menu class="size-[1.4em] text-ink" />
+          <Menu class="size-[1.5em]" />
         </div>
-        <div class="px-[1em]">
-          <p class="mt-[1.2em] text-center text-[1.2em] font-extrabold italic leading-[1.12] text-navy">Quality learning for every student.</p>
-          <span class="mt-[1em] block rounded-[0.6em] bg-primary py-[0.65em] text-center text-[0.75em] font-bold text-white">Get Started</span>
-          <span class="mt-[0.6em] block rounded-[0.6em] border border-line-strong py-[0.65em] text-center text-[0.75em] font-bold text-navy">Courses</span>
-          <svg viewBox="0 0 200 130" class="mt-[0.9em] h-[7em] w-full rounded-[0.8em]">
-            <rect width="200" height="130" fill="#cfe3fa" /><rect y="104" width="200" height="26" fill="#6fae5b" />
-            <rect x="28" y="52" width="104" height="52" fill="#f4f1ea" /><rect x="60" y="34" width="72" height="22" fill="#fff" />
-            <g fill="#3b5a86" opacity=".85"><rect x="36" y="62" width="14" height="14" /><rect x="58" y="62" width="14" height="14" /><rect x="80" y="62" width="14" height="14" /><rect x="102" y="62" width="14" height="14" /></g>
-            <rect x="160" y="62" width="4" height="44" fill="#7a5a3a" /><path d="M162 64c-22-2-30 10-34 18 12-6 22-8 34-6 12-2 22 0 34 6-4-8-12-20-34-18z" fill="#2f7d4a" />
+        <div class="px-[1.6em]">
+          <p class="mt-[1.6em] text-center text-[1.65em] font-extrabold italic leading-[1.1] tracking-[-0.02em] text-navy">Quality learning for every student.</p>
+          <span class="mt-[1.3em] block rounded-[0.7em] bg-gradient-to-b from-primary-500 to-primary-700 py-[0.85em] text-center text-[0.95em] font-bold text-white">Get Started</span>
+          <span class="mt-[0.8em] block rounded-[0.7em] border border-line-strong py-[0.85em] text-center text-[0.95em] font-bold text-navy">Courses</span>
+          <svg viewBox="0 0 220 150" class="mt-[1.1em] h-[9.6em] w-full rounded-[0.9em]">
+            <rect width="220" height="150" fill="#bcd9f7" /><rect y="120" width="220" height="30" fill="#6aa85a" />
+            <rect x="22" y="62" width="130" height="62" fill="#f6f3ec" /><rect x="52" y="40" width="100" height="26" fill="#fff" />
+            <g fill="#4a6f9c"><rect x="30" y="72" width="16" height="20" /><rect x="54" y="72" width="16" height="20" /><rect x="78" y="72" width="16" height="20" /><rect x="102" y="72" width="16" height="20" /><rect x="60" y="46" width="14" height="14" /><rect x="82" y="46" width="14" height="14" /><rect x="104" y="46" width="14" height="14" /></g>
+            <rect x="186" y="66" width="5" height="62" fill="#7a5a3a" /><path d="M188 68c-26-3-38 12-42 22 14-8 26-10 42-8 16-2 28 0 42 8-4-10-16-25-42-22z" fill="#2c7a47" />
           </svg>
         </div>
       </div>
@@ -116,13 +141,13 @@ import { BookOpen, Users, GraduationCap, TrendingUp, Menu, Laptop, Layers, Setti
     <!-- ============ FLOATING LABELS ============ -->
     {
       [
-        { cls: 'left-[6em] top-[0.5em] mk-float', icon: Laptop, t: 'Websites', s: 'That Grow Business' },
-        { cls: 'left-[41em] top-[2em] mk-float-delay', icon: Layers, t: 'Web Applications', s: 'for Real Business Needs' },
-        { cls: 'left-[38em] top-[41em] mk-float', icon: Settings, t: 'Automation', s: 'Save Time & Boost Productivity' },
+        { cls: 'left-[21em] top-[1em] mk-float', icon: Monitor, t: 'Websites', s: 'That Grow Business' },
+        { cls: 'left-[55em] top-[3em] mk-float-delay', icon: Layers, t: 'Web Applications', s: 'for Real Business Needs' },
+        { cls: 'left-[46em] top-[50.4em] mk-float', icon: Settings, t: 'Automation', s: 'Save Time & Boost Productivity' },
       ].map((c) => (
-        <div class:list={['absolute flex items-center gap-[0.9em] rounded-[1.1em] border border-white bg-white/95 py-[0.8em] pl-[0.8em] pr-[1.5em] shadow-float', c.cls]}>
-          <span class="flex size-[3em] shrink-0 items-center justify-center rounded-[0.8em] bg-gradient-to-br from-primary-600 to-accent text-white"><c.icon class="size-[1.6em]" /></span>
-          <div class="whitespace-nowrap"><p class="text-[1.15em] font-extrabold leading-tight text-navy">{c.t}</p><p class="text-[0.9em] leading-tight text-ink-muted">{c.s}</p></div>
+        <div class:list={['absolute flex items-center gap-[1.1em] rounded-[1.4em] border border-white bg-white/95 py-[1em] pl-[1em] pr-[2em] shadow-[0_0.2em_0.5em_rgb(8_15_37/0.06),0_1.6em_2.8em_-0.8em_rgb(76_44_140/0.35)]', c.cls]}>
+          <span class="flex size-[3.6em] shrink-0 items-center justify-center rounded-[1em] bg-gradient-to-br from-primary-600 to-accent text-white shadow-[0_0.5em_1em_-0.3em_rgb(121_62_219/0.6)]"><c.icon class="size-[1.9em]" stroke-width={1.8} /></span>
+          <div class="whitespace-nowrap"><p class="text-[1.4em] font-extrabold leading-tight text-navy">{c.t}</p><p class="mt-[0.1em] text-[1.1em] leading-tight text-ink-muted">{c.s}</p></div>
         </div>
       ))
     }

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, MessageCircle, Monitor, Zap, Globe, MapPin, Play } from '@lucide/astro';
+import { ArrowRight, MessageCircle, Monitor, Zap, Globe, MapPin, Play, Sparkles } from '@lucide/astro';
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
@@ -14,63 +14,76 @@ const highlights = [
 ];
 ---
 
-<section class="relative isolate overflow-hidden bg-gradient-to-br from-white via-surface to-primary-50/70" aria-labelledby="hero-title">
-  <!-- decorative shapes -->
-  <svg class="pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<section class="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#faf7ff] to-[#f1e9ff]" aria-labelledby="hero-title">
+  <!-- decorative background: soft swooshes, glow, bottom-right wave -->
+  <svg class="pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1551 1014" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="hero-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#793EDB" stop-opacity=".14" /><stop offset="1" stop-color="#B84AFF" stop-opacity=".05" /></linearGradient>
-      <linearGradient id="hero-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4ae6" stop-opacity=".9" /><stop offset="1" stop-color="#5a24b8" /></linearGradient>
+      <linearGradient id="hero-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b7bf0" stop-opacity=".30" /><stop offset="1" stop-color="#d9c2ff" stop-opacity=".10" /></linearGradient>
+      <linearGradient id="hero-wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3fdc" /><stop offset=".6" stop-color="#8f4cf0" /><stop offset="1" stop-color="#b562ff" /></linearGradient>
+      <linearGradient id="hero-wave2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b84aff" stop-opacity=".0" /><stop offset="1" stop-color="#c58bff" stop-opacity=".55" /></linearGradient>
+      <radialGradient id="hero-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9a6ff" stop-opacity=".55" /><stop offset="1" stop-color="#c9a6ff" stop-opacity="0" /></radialGradient>
     </defs>
-    <path d="M940 0C900 120 760 220 780 420c16 170 200 260 420 380H1440V0Z" fill="url(#hero-g1)" />
-    <path d="M1440 150c-110 20-190 110-170 230 22 130 120 190 170 210Z" fill="#B84AFF" fill-opacity=".1" />
-    <path d="M820 800c160-70 340-90 620-210v210Z" fill="url(#hero-g2)" fill-opacity=".92" />
-    <path d="M900 800c200-50 360-50 540-120v120Z" fill="#B84AFF" fill-opacity=".35" />
+    <ellipse cx="1090" cy="520" rx="620" ry="430" fill="url(#hero-glow)" />
+    <path d="M1010 70C930 170 820 230 790 330c-30 100 40 170 20 270l-60 80c150-30 300-110 360-260 50-130-10-230 110-330 30-30 90-60 160-60V0H1070Z" fill="url(#hero-band)" />
+    <path d="M1551 150C1420 160 1330 250 1350 380c20 130 120 190 201 200Z" fill="#c7a4ff" fill-opacity=".22" />
+    <path d="M1551 230C1330 170 1080 250 980 470c-60 130-30 250 40 340" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" />
+    <path d="M1551 300C1370 260 1170 330 1100 500" fill="none" stroke="#a97bf5" stroke-opacity=".25" stroke-width="1.5" />
+    <path d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150V1014Z" fill="url(#hero-wave)" />
+    <path d="M880 1014C1100 990 1330 950 1551 840V1014Z" fill="url(#hero-wave2)" />
+    <path d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" />
   </svg>
 
-  <Container class="grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[1fr_1fr] lg:gap-2 lg:py-20 xl:py-24">
-    <div class="max-w-[36rem]">
-      <Eyebrow pill>Digital Design &amp; Technology Agency</Eyebrow>
+  <Container size="wide" class="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,35rem)_1fr] lg:gap-0 lg:py-16 xl:px-10 xl:py-20">
+    <div class="relative z-10 max-w-[36rem]">
+      <p class="inline-flex items-center gap-2.5 rounded-full border border-primary-200/80 bg-white/85 py-2.5 pl-3.5 pr-5 text-[0.9375rem] font-bold text-primary-800 shadow-[0_6px_18px_-8px_rgb(76_44_140/0.35)] backdrop-blur">
+        <Sparkles class="size-5 text-primary" aria-hidden="true" />
+        Digital Design &amp; Technology Agency
+      </p>
 
-      <h1 id="hero-title" class="mt-7 text-balance text-display text-ink">
+      <h1 id="hero-title" class="mt-7 text-balance text-display font-extrabold text-navy xl:text-[4.25rem]">
         Your Business Deserves a{' '}
         <span class="bg-gradient-to-r from-primary-700 via-primary to-accent bg-clip-text text-transparent">Better Digital Future.</span>
       </h1>
+      <svg class="-mt-1 ml-[26%] h-3 w-44 text-primary" viewBox="0 0 176 12" fill="none" aria-hidden="true"><path d="M2 9c30-6 90-9 172-5" stroke="url(#sw)" stroke-width="3.5" stroke-linecap="round" /><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#793EDB" stop-opacity="0" /><stop offset=".4" stop-color="#793EDB" /><stop offset="1" stop-color="#B84AFF" /></linearGradient></defs></svg>
 
-      <p class="mt-6 max-w-[32rem] text-lead text-ink-muted">
+      <p class="mt-6 max-w-[31rem] text-lead text-ink-muted">
         From professional websites to powerful web applications and intelligent automation, UXNOVA helps
         businesses move forward with technology.
       </p>
 
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <Button href="/contact/" size="lg">Get a Free Demo <ArrowRight class="size-5" aria-hidden="true" /></Button>
-        <Button href="#process" variant="secondary" size="lg"><Play class="size-4 fill-current" aria-hidden="true" /> Watch How We Work</Button>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <Button href="/contact/" size="lg" class="sm:min-w-[16rem]">Get a Free Demo <ArrowRight class="size-5" aria-hidden="true" /></Button>
+        <Button href="#process" variant="secondary" size="lg" class="sm:min-w-[16rem]">
+          <span class="flex size-7 items-center justify-center rounded-full border-[1.5px] border-primary-700 text-primary-700"><Play class="size-3 fill-current" aria-hidden="true" /></span>
+          Watch How We Work
+        </Button>
       </div>
       <p class="mt-5">
         <a
           href={whatsappUrl('general')}
           target="_blank"
           rel="noopener noreferrer"
-          class="group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-bold text-success underline decoration-success/30 underline-offset-4 transition-colors hover:decoration-success"
+          class="group inline-flex min-h-11 items-center gap-2.5 text-[1rem] font-bold text-success underline decoration-success/30 underline-offset-[6px] transition-colors hover:decoration-success"
         >
-          <MessageCircle class="size-5" aria-hidden="true" />
+          <MessageCircle class="size-6" aria-hidden="true" />
           Prefer WhatsApp? Chat with us
           <span class="sr-only">(opens in a new tab)</span>
         </a>
       </p>
 
-      <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 lg:w-[calc(100%+5rem)]">
+      <ul class="mt-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 lg:w-[calc(100%+4.5rem)]">
         {
           highlights.map((h) => (
-            <li class="flex flex-col gap-2.5 text-[0.875rem] font-medium leading-snug text-ink-muted sm:border-l sm:border-line-strong sm:px-3.5 sm:first:border-l-0 sm:first:pl-0">
-              <h.icon class="size-7 text-primary" strokeWidth={1.5} aria-hidden="true" />
-              {h.label}
+            <li class="flex flex-col gap-2.5 text-[0.9375rem] font-medium leading-snug text-ink-muted sm:border-l sm:border-line-strong sm:px-4 sm:first:border-l-0 sm:first:pl-0">
+              <h.icon class="size-8 text-primary" stroke-width={1.4} aria-hidden="true" />
+              <span>{h.label}</span>
             </li>
           ))
         }
       </ul>
     </div>
 
-    <div class="relative mx-auto w-full max-w-[38rem] lg:-mr-6 lg:max-w-none xl:-mr-8 2xl:-mr-32">
+    <div class="relative mx-auto w-full max-w-[40rem] lg:-ml-16 lg:-mr-6 lg:max-w-none xl:-ml-24 xl:-mr-10 2xl:-mr-28">
       <HeroMockup />
     </div>
   </Container>
