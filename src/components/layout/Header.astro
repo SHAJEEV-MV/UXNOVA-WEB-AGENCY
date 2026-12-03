@@ -30,7 +30,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
                   'after:absolute after:inset-x-3 xl:after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out-soft',
                   isActive(item.href)
                     ? 'text-primary-700 after:scale-x-100'
-                    : 'text-ink-muted hover:text-ink hover:after:scale-x-100',
+                    : 'text-ink hover:text-primary-700 hover:after:scale-x-100',
                 ]}
               >
                 {item.label}
@@ -43,7 +43,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <div class="flex items-center gap-3">
       <Button href={headerCta.href} size="sm" class="max-sm:hidden">
-        {headerCta.label}
+        {headerCta.label} <ArrowRight class="size-4" aria-hidden="true" />
       </Button>
 
       <!-- Mobile menu button -->

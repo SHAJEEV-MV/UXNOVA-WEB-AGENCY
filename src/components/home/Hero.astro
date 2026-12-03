@@ -1,26 +1,39 @@
 ---
-import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import { ArrowRight, MessageCircle, Monitor, Zap, Globe, MapPin, Play } from '@lucide/astro';
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
 import HeroMockup from '../mockups/HeroMockup.astro';
 import { whatsappUrl } from '../../lib/whatsapp';
 
-const trust = ['Transparent pricing from ₹9,999', 'Malayalam & English websites', 'Based in Kerala, India'];
+const highlights = [
+  { icon: Monitor, label: 'Modern & Responsive Design' },
+  { icon: Zap, label: 'Fast & Reliable' },
+  { icon: Globe, label: 'Malayalam & English Websites' },
+  { icon: MapPin, label: 'Based in Kerala, India' },
+];
 ---
 
-<section class="relative isolate overflow-hidden bg-gradient-to-b from-surface via-white to-white" aria-labelledby="hero-title">
-  <!-- soft lavender atmosphere + fine grid -->
-  <div class="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(121_62_219/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(121_62_219/0.05)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_72%_35%,black,transparent_75%)]"></div>
-  <div class="pointer-events-none absolute -right-48 -top-48 -z-10 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(184_74_255/0.16),transparent)]"></div>
-  <div class="pointer-events-none absolute -left-40 bottom-0 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(121_62_219/0.09),transparent)]"></div>
+<section class="relative isolate overflow-hidden bg-gradient-to-br from-white via-surface to-primary-50/70" aria-labelledby="hero-title">
+  <!-- decorative shapes -->
+  <svg class="pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hero-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#793EDB" stop-opacity=".14" /><stop offset="1" stop-color="#B84AFF" stop-opacity=".05" /></linearGradient>
+      <linearGradient id="hero-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4ae6" stop-opacity=".9" /><stop offset="1" stop-color="#5a24b8" /></linearGradient>
+    </defs>
+    <path d="M940 0C900 120 760 220 780 420c16 170 200 260 420 380H1440V0Z" fill="url(#hero-g1)" />
+    <path d="M1440 150c-110 20-190 110-170 230 22 130 120 190 170 210Z" fill="#B84AFF" fill-opacity=".1" />
+    <path d="M820 800c160-70 340-90 620-210v210Z" fill="url(#hero-g2)" fill-opacity=".92" />
+    <path d="M900 800c200-50 360-50 540-120v120Z" fill="#B84AFF" fill-opacity=".35" />
+  </svg>
 
-  <Container class="grid items-center gap-14 py-12 md:py-16 lg:grid-cols-[1fr_1.12fr] lg:gap-6 lg:py-20 xl:gap-8 xl:py-24">
-    <div class="max-w-[35rem]">
+  <Container class="grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[1fr_1fr] lg:gap-2 lg:py-20 xl:py-24">
+    <div class="max-w-[36rem]">
       <Eyebrow pill>Digital Design &amp; Technology Agency</Eyebrow>
 
       <h1 id="hero-title" class="mt-7 text-balance text-display text-ink">
-        Your Business Deserves a <span class="text-primary-700">Better Digital Future.</span>
+        Your Business Deserves a{' '}
+        <span class="bg-gradient-to-r from-primary-700 via-primary to-accent bg-clip-text text-transparent">Better Digital Future.</span>
       </h1>
 
       <p class="mt-6 max-w-[32rem] text-lead text-ink-muted">
@@ -28,9 +41,9 @@ const trust = ['Transparent pricing from ₹9,999', 'Malayalam & English website
         businesses move forward with technology.
       </p>
 
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Button href="/contact/" size="lg">Get a Free Demo <ArrowRight class="size-5" aria-hidden="true" /></Button>
-        <Button href="#services" variant="secondary" size="lg">Explore Our Services</Button>
+        <Button href="#process" variant="secondary" size="lg"><Play class="size-4 fill-current" aria-hidden="true" /> Watch How We Work</Button>
       </div>
       <p class="mt-5">
         <a
@@ -45,18 +58,19 @@ const trust = ['Transparent pricing from ₹9,999', 'Malayalam & English website
         </a>
       </p>
 
-      <ul class="mt-10 flex flex-col gap-2.5 border-t border-line pt-7 text-[0.9375rem] font-semibold text-ink-muted sm:flex-row sm:flex-wrap sm:gap-x-7">
+      <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 lg:w-[calc(100%+5rem)]">
         {
-          trust.map((t) => (
-            <li class="flex items-center gap-2"><Check class="size-4 shrink-0 text-primary" aria-hidden="true" />{t}</li>
+          highlights.map((h) => (
+            <li class="flex flex-col gap-2.5 text-[0.875rem] font-medium leading-snug text-ink-muted sm:border-l sm:border-line-strong sm:px-3.5 sm:first:border-l-0 sm:first:pl-0">
+              <h.icon class="size-7 text-primary" strokeWidth={1.5} aria-hidden="true" />
+              {h.label}
+            </li>
           ))
         }
       </ul>
     </div>
 
-    <!-- Mockup on a soft lavender plate for depth -->
-    <div class="relative mx-auto w-full max-w-[36rem] lg:-mr-6 lg:max-w-none xl:-mr-12">
-      <div class="absolute inset-x-[-3%] inset-y-[3%] -z-10 rounded-[2rem] border border-primary-100/80 bg-gradient-to-br from-primary-100/70 via-white/50 to-accent/10 shadow-[0_40px_80px_-40px_rgb(76_44_140/0.35)]" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-[38rem] lg:-mr-6 lg:max-w-none xl:-mr-8 2xl:-mr-32">
       <HeroMockup />
     </div>
   </Container>
