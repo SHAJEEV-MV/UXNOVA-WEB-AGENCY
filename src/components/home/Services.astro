@@ -1,75 +1,69 @@
 ---
-import { Check, ArrowRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import Section from '../ui/Section.astro';
-import SectionHeader from '../ui/SectionHeader.astro';
-import ConceptPreview from '../mockups/ConceptPreview.astro';
 import { services } from '../../config/content';
-import { whatsappUrl } from '../../lib/whatsapp';
 
-const wa = ['serviceWebsite', 'serviceWebApp', 'serviceAutomation', 'serviceUiux'] as const;
+// Homepage wording (short, on purpose). Order matches `services` in config/content.ts,
+// which still supplies the ids that the /services/ page anchors link to.
+const copy = [
+  { title: 'Website Design & Development', text: 'Professional, responsive websites that help businesses build credibility and connect with customers.' },
+  { title: 'Web Applications', text: 'Custom portals, dashboards and digital tools designed around your business workflow.' },
+  { title: 'AI & Business Automation', text: 'Smart automation for enquiries, follow-ups and repetitive business tasks.' },
+  { title: 'UI/UX Design', text: 'User-friendly website and app experiences with thoughtful research, structure and visual design.' },
+] as const;
+
+const rows = services.map((s, i) => ({ id: s.id, ...copy[i] }));
 ---
 
-<Section id="services" aria-labelledby="services-title">
-  <SectionHeader
-    id="services-title"
-    eyebrow="Our services"
-    title="Digital Solutions Designed Around Your Business."
-    description="From your first website to custom applications, we help you build a stronger digital presence, step by step."
-  />
-  <ol class="mt-12 border-b border-line md:mt-14 xl:mt-16">
-    {
-      services.map((s, i) => (
-        <li class="group/row relative border-t border-line transition-colors duration-300 hover:bg-surface/60 focus-within:bg-surface/60">
-          <article class="grid gap-x-10 gap-y-6 py-10 md:py-12 lg:grid-cols-[6.5rem_minmax(0,1fr)_21rem] lg:gap-x-12 lg:py-14 xl:grid-cols-[8rem_minmax(0,1fr)_25rem]">
-            <p class="flex items-start gap-4 lg:block" aria-hidden="true">
-              <span class="text-[3.25rem] font-extrabold leading-none tracking-[-0.04em] text-primary-400 transition-colors duration-300 group-hover/row:text-primary lg:text-[4.5rem] xl:text-[5.5rem]">
+<Section tone="surface" id="services" aria-labelledby="services-title" class="overflow-hidden">
+  <!-- soft cropped corner circles -->
+  <div class="pointer-events-none absolute -right-40 -top-44 size-[26rem] rounded-full bg-primary-100/60 md:size-[34rem]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-44 -left-40 size-[22rem] rounded-full bg-primary-100/60 md:size-[28rem]" aria-hidden="true"></div>
+
+  <div class="relative">
+    <header class="mx-auto max-w-4xl text-center">
+      <p class="inline-flex items-center gap-4 text-eyebrow font-extrabold uppercase text-primary">
+        <span class="h-px w-10 bg-primary/50 md:w-16" aria-hidden="true"></span>
+        What we do
+        <span class="h-px w-10 bg-primary/50 md:w-16" aria-hidden="true"></span>
+      </p>
+      <h2 id="services-title" class="mt-4 text-balance text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-navy md:text-[2.75rem] xl:text-[3.25rem]">
+        Digital solutions designed around <span class="text-primary">your business.</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-2xl text-lead text-ink-muted">From your first website to custom applications and intelligent automation, we help you build better digital experiences.</p>
+    </header>
+
+    <ol data-wa-avoid class="mt-10 space-y-3 md:mt-14 md:space-y-4 xl:mt-16">
+      {
+        rows.map((s, i) => (
+          <li>
+            <a
+              href={`/services/#${s.id}`}
+              class="group/row grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-start gap-x-4 rounded-2xl border border-primary-100 bg-white px-5 py-6 transition-[background-color,border-color] duration-300 ease-out-soft hover:border-primary/40 hover:bg-primary-50 focus-visible:border-primary focus-visible:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:items-center md:gap-x-8 md:px-8 md:py-7 lg:grid-cols-[8rem_minmax(0,1fr)_auto] lg:gap-x-0 lg:px-10 xl:grid-cols-[9.5rem_minmax(0,1fr)_auto]"
+            >
+              <span
+                class="col-start-1 row-span-2 row-start-1 text-[2.25rem] font-extrabold leading-none tracking-[-0.04em] text-primary md:text-[3.5rem] lg:self-center lg:border-r lg:border-primary-200 lg:py-4 lg:text-[4rem] xl:text-[4.5rem]"
+                aria-hidden="true"
+              >
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span class="mt-2 flex size-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700 transition-colors duration-300 group-hover/row:bg-primary group-hover/row:text-white lg:mt-5">
-                <s.icon class="size-5" stroke-width={1.75} />
-              </span>
-            </p>
 
-            <div class="min-w-0">
-              <h3 class="text-[1.625rem] font-extrabold leading-tight tracking-[-0.02em] text-navy md:text-[2rem]">
+              <h3 class="col-start-2 row-start-1 min-w-0 self-center text-[1.375rem] font-extrabold leading-tight tracking-[-0.02em] text-navy transition-colors duration-300 group-hover/row:text-primary-700 sm:text-[1.625rem] md:self-end lg:pl-10 lg:text-[1.875rem] xl:pl-14">
                 {s.title}
               </h3>
-              <p class="mt-3 max-w-[36rem] text-lead text-ink-muted">{s.text}</p>
-              <p class="mt-5 max-w-[36rem] border-l-2 border-primary-300 pl-4 text-[0.9375rem] font-semibold leading-snug text-navy">
-                {s.benefit}
-              </p>
-              <ul class="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 sm:max-w-[36rem]">
-                {
-                  s.points.map((p) => (
-                    <li class="flex items-start gap-3 text-[0.9375rem] leading-snug text-ink">
-                      <Check class="mt-0.5 size-4 shrink-0 text-primary-700" stroke-width={2.5} aria-hidden="true" />
-                      {p}
-                    </li>
-                  ))
-                }
-              </ul>
-              <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <a
-                  href={`/services/#${s.id}`}
-                  class="group/link inline-flex min-h-11 items-center gap-2 rounded-full border border-primary-200 px-5 text-[0.9375rem] font-bold text-primary-800 transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-white focus-visible:border-primary focus-visible:bg-primary focus-visible:text-white"
-                >
-                  Explore Service<span class="sr-only"> : {s.title}</span>
-                  <ArrowRight class="size-4 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
-                </a>
-                <a href={whatsappUrl(wa[i])} class="text-sm font-semibold text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-primary-700">
-                  Ask on WhatsApp<span class="sr-only"> about {s.title}</span>
-                </a>
-              </div>
-            </div>
+              <span class="col-span-2 col-start-2 row-start-2 mt-2 block max-w-[34rem] text-[1rem] leading-relaxed text-ink-muted md:col-span-1 md:text-[1.0625rem] lg:pl-10 xl:pl-14">{s.text}</span>
 
-            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-surface lg:self-center" aria-hidden="true">
-              <div class="origin-top transition-transform duration-700 ease-out-soft motion-reduce:transition-none group-hover/row:scale-[1.03]">
-                <ConceptPreview kind={s.visual} />
-              </div>
-            </div>
-          </article>
-        </li>
-      ))
-    }
-  </ol>
+              <span class="col-start-3 row-start-1 flex items-center gap-3 self-start md:row-span-2 md:self-center">
+                <span class="hidden text-[0.9375rem] font-bold text-primary-800 md:inline">Explore Service</span>
+                <span class="sr-only md:hidden">Explore Service</span>
+                <span class="flex size-11 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-[background-color,color] duration-300 group-hover/row:bg-primary group-hover/row:text-white group-focus-visible/row:bg-primary group-focus-visible/row:text-white">
+                  <ArrowRight class="size-5 transition-transform duration-300 group-hover/row:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </Section>

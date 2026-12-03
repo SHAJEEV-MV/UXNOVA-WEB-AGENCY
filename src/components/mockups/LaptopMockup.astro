@@ -1,0 +1,101 @@
+---
+/**
+ * Laptop-framed concept screens for the Selected Work cards. Pure HTML/CSS, decorative (aria-hidden).
+ * Fictional sample names only. No figures, results or client names.
+ */
+import {
+  GraduationCap, Briefcase, Cpu, Headset, Bell, LayoutDashboard, Inbox, Repeat, Zap, ChartColumn,
+} from '@lucide/astro';
+
+interface Props { kind: 'edu' | 'corp' | 'auto'; }
+const { kind } = Astro.props;
+const navAuto = [
+  { i: LayoutDashboard, t: 'Dashboard', a: true }, { i: Inbox, t: 'Enquiries' }, { i: Repeat, t: 'Follow-ups' }, { i: Zap, t: 'Automation' }, { i: ChartColumn, t: 'Reports' },
+] as const;
+---
+
+<div class="relative" aria-hidden="true">
+  <div class="overflow-hidden rounded-t-[0.7rem] border-[4px] border-b-0 border-navy bg-white">
+    <div class="mk-stage aspect-[16/10] w-full">
+      <div class="mk-root" style="--u:48">
+        {kind === 'edu' && (
+          <div class="absolute inset-0 bg-white">
+            <div class="flex items-center justify-between px-[2em] py-[1.2em]">
+              <span class="flex items-center gap-[0.5em] text-[0.9em] font-extrabold text-navy"><span class="flex size-[1.7em] items-center justify-center rounded-[0.45em] bg-primary text-white"><GraduationCap class="size-[1em]" /></span>EduGrowth</span>
+              <span class="flex gap-[1.2em] text-[0.6em] font-semibold text-ink-muted"><i class="not-italic">Home</i><i class="not-italic">Courses</i><i class="not-italic">Admissions</i><i class="not-italic">Contact</i></span>
+            </div>
+            <div class="relative px-[2em] pt-[1.6em]">
+              <p class="max-w-[8em] text-[2.1em] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy">Shape Your Future with Quality Education</p>
+              <p class="mt-[0.7em] max-w-[26em] text-[0.62em] leading-snug text-ink-muted">Explore industry-relevant courses and build a successful career.</p>
+              <span class="mt-[1em] inline-block rounded-[0.5em] bg-primary px-[1.4em] py-[0.6em] text-[0.62em] font-bold text-white">Apply now</span>
+              <!-- abstract student illustration -->
+              <div class="absolute -right-[1em] top-[0.2em] h-[15em] w-[17em]">
+                <span class="absolute inset-0 rounded-[48%_52%_40%_60%/55%_45%_55%_45%] bg-gradient-to-br from-primary to-accent"></span>
+                <span class="absolute left-[6.2em] top-[2.2em] size-[4.4em] rounded-full bg-primary-100"></span>
+                <span class="absolute left-[4.2em] top-[6.6em] h-[10.4em] w-[8.4em] rounded-t-[4em] bg-white"></span>
+                <span class="absolute left-[5.4em] top-[1.6em] h-[2.6em] w-[6em] rounded-t-full bg-navy"></span>
+              </div>
+            </div>
+            <div class="absolute inset-x-[2em] bottom-0 grid grid-cols-3 gap-[0.7em]">
+              {['UG Programs', 'PG Programs', 'Short Courses'].map((t) => (
+                <div class="rounded-t-[0.8em] border border-b-0 border-line bg-white p-[0.9em] pb-[0.5em] text-center shadow-card"><span class="mx-auto mb-[0.4em] flex size-[2em] items-center justify-center rounded-[0.5em] bg-primary-50 text-primary"><GraduationCap class="size-[1.2em]" /></span><p class="text-[0.62em] font-extrabold text-navy">{t}</p></div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {kind === 'corp' && (
+          <div class="absolute inset-0 bg-white">
+            <div class="flex items-center justify-between px-[2em] py-[1.2em]">
+              <span class="flex items-center gap-[0.5em] text-[0.9em] font-extrabold text-navy"><span class="size-[1.7em] rounded-[0.45em] bg-navy"></span>Northwind</span>
+              <span class="flex gap-[1.2em] text-[0.6em] font-semibold text-ink-muted"><i class="not-italic">Home</i><i class="not-italic">Services</i><i class="not-italic">About</i><i class="not-italic">Contact</i></span>
+            </div>
+            <div class="relative mx-0 h-[17.5em] overflow-hidden bg-gradient-to-br from-navy via-primary-900 to-primary px-[2em] pt-[2.6em]">
+              <p class="max-w-[7.5em] text-[2.1em] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">Solutions for Growing Businesses</p>
+              <p class="mt-[0.7em] max-w-[24em] text-[0.62em] leading-snug text-white/75">Strategy, technology and digital experiences to move your business forward.</p>
+              <span class="mt-[1em] inline-block rounded-[0.5em] bg-white px-[1.4em] py-[0.6em] text-[0.62em] font-bold text-navy">Get in Touch</span>
+              <!-- abstract skyline -->
+              <div class="absolute bottom-0 right-[1.5em] flex items-end gap-[0.5em]">
+                <span class="h-[9em] w-[3em] bg-gradient-to-t from-white/10 to-white/35"></span>
+                <span class="h-[14em] w-[4em] bg-gradient-to-t from-white/10 to-white/55"></span>
+                <span class="h-[11em] w-[3.4em] bg-gradient-to-t from-white/10 to-white/35"></span>
+                <span class="h-[7em] w-[2.6em] bg-gradient-to-t from-white/10 to-white/25"></span>
+              </div>
+            </div>
+            <div class="absolute inset-x-[2em] bottom-0 grid grid-cols-3 gap-[0.7em]">
+              {[[Briefcase, 'Consulting'], [Cpu, 'Technology'], [Headset, 'Support']].map(([I, t]) => (
+                <div class="rounded-t-[0.8em] border border-b-0 border-line bg-white p-[0.9em] pb-[0.5em] text-center shadow-card"><span class="mx-auto mb-[0.4em] flex size-[2em] items-center justify-center rounded-[0.5em] bg-primary-50 text-primary"><I class="size-[1.2em]" /></span><p class="text-[0.62em] font-extrabold text-navy">{t}</p></div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {kind === 'auto' && (
+          <div class="absolute inset-0 grid grid-cols-[9em_1fr] bg-white">
+            <div class="bg-gradient-to-b from-navy to-primary-900 px-[1em] py-[1.2em] text-white">
+              <p class="flex items-center gap-[0.5em] text-[0.85em] font-extrabold"><span class="flex size-[1.6em] items-center justify-center rounded-[0.45em] bg-primary"><Zap class="size-[1em]" /></span>WorkFlow</p>
+              <div class="mt-[1.6em] space-y-[0.35em]">
+                {navAuto.map((n) => (
+                  <p class:list={['flex items-center gap-[0.6em] rounded-[0.5em] px-[0.7em] py-[0.55em] text-[0.62em] font-semibold', n.a ? 'bg-primary text-white' : 'text-white/70']}><n.i class="size-[1.3em]" />{n.t}</p>
+                ))}
+              </div>
+            </div>
+            <div class="px-[1.4em] py-[1.2em]">
+              <div class="flex items-center justify-between"><p class="text-[1em] font-extrabold text-navy">Dashboard</p><span class="flex items-center gap-[0.6em]"><span class="rounded-full bg-primary-50 px-[0.8em] py-[0.25em] text-[0.5em] font-bold uppercase tracking-wider text-primary-700">Sample data</span><Bell class="size-[1.1em] text-ink-muted" /></span></div>
+              <div class="mt-[1em] grid grid-cols-3 gap-[0.7em]">
+                {[['Enquiries', 'New', 'bg-primary-50 text-primary-700'], ['Follow-ups', 'Scheduled', 'bg-[#fff3dc] text-[#8a5a00]'], ['Automations', 'Active', 'bg-[#e4f5ea] text-[#0f6b39]']].map(([l, s, c]) => (
+                  <div class="rounded-[0.7em] border border-line p-[0.8em]"><p class="text-[0.55em] font-semibold text-ink-muted">{l}</p><span class:list={['mt-[0.6em] inline-block rounded-full px-[0.8em] py-[0.2em] text-[0.55em] font-bold', c]}>{s}</span></div>
+                ))}
+              </div>
+              <div class="mt-[0.9em] rounded-[0.7em] border border-line p-[0.8em]">
+                <p class="text-[0.58em] font-bold text-navy">Workflow activity</p>
+                <svg viewBox="0 0 100 32" class="mt-[0.4em] h-[7.2em] w-full" preserveAspectRatio="none"><defs><linearGradient id="wf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#793edb" stop-opacity=".25" /><stop offset="1" stop-color="#793edb" stop-opacity="0" /></linearGradient></defs><path d="M0 26 C10 22 14 27 24 20 S40 22 50 15 S68 17 78 9 S92 6 100 3 V32 H0Z" fill="url(#wf)" /><path d="M0 26 C10 22 14 27 24 20 S40 22 50 15 S68 17 78 9 S92 6 100 3" fill="none" stroke="#793edb" stroke-width="1.2" vector-effect="non-scaling-stroke" /></svg>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="-mx-[5%] h-2.5 rounded-b-[0.9rem] bg-gradient-to-b from-[#e3e0ec] to-[#a9a5ba]"></div>
+</div>

@@ -2,71 +2,82 @@
 import { Menu, X, ArrowRight } from '@lucide/astro';
 import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
-import Container from '../ui/Container.astro';
-import { headerNav as nav, headerCta } from '../../config/site';
+import { headerNav, headerCta } from '../../config/site';
+import { whatsappUrl } from '../../lib/whatsapp';
 
 interface Props { wide?: boolean }
 const { wide = false } = Astro.props;
+const nav = [{ label: 'Home', href: '/' }, ...headerNav];
+const ctaLabel = 'Start Your Project';
+const waHref = whatsappUrl('general');
 const path = Astro.url.pathname;
 // In-page anchors (/#services …) are never "current page"; Contact is.
 const isActive = (href: string) => (href.includes('#') ? false : href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header
-  id="site-header"
-  class="sticky top-0 z-50 border-b border-line/70 bg-white/90 shadow-[0_1px_0_rgb(8_15_37/0.02),0_10px_28px_-22px_rgb(76_44_140/0.3)] backdrop-blur-xl transition-shadow duration-300 data-[scrolled=true]:shadow-[0_1px_0_rgb(8_15_37/0.03),0_14px_30px_-18px_rgb(76_44_140/0.42)] supports-[backdrop-filter]:bg-white/80"
->
-  <Container size={wide ? 'wide' : 'default'} class:list={['flex h-14 items-center justify-between gap-6 md:h-16', wide && 'lg:h-[4.5rem] xl:h-20']}>
-    <Logo variant="header" />
+<header id="site-header" class="sticky top-0 z-50">
+  <div id="header-pill" class="relative border-b border-primary-100/70 bg-white/90 shadow-[0_12px_32px_-22px_rgb(121_62_219/0.4)] backdrop-blur-xl transition-shadow duration-300 data-[scrolled=true]:shadow-[0_16px_36px_-18px_rgb(121_62_219/0.5)] supports-[backdrop-filter]:bg-white/80">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary-700 via-primary to-accent" aria-hidden="true"></div>
+    <div class="mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-4 px-5 md:h-[4.5rem] md:px-8 xl:h-20 xl:px-12">
+      <Logo variant="header" />
 
-    <!-- Desktop navigation -->
-    <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-0.5 xl:gap-1.5">
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                class:list={[
-                  'relative rounded-md px-3 py-2 text-[0.9375rem] font-semibold transition-colors duration-200 xl:px-4',
-                  'after:absolute after:inset-x-3 xl:after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out-soft',
-                  isActive(item.href)
-                    ? 'text-primary-700 after:scale-x-100'
-                    : 'text-ink hover:text-primary-700 hover:after:scale-x-100',
-                ]}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+      <div class="flex items-center gap-4 xl:gap-8">
+        <!-- Desktop navigation -->
+        <nav aria-label="Main" class="hidden xl:block">
+          <ul class="flex items-center gap-1 xl:gap-3">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    class:list={[
+                      'relative block px-3 py-2 text-[0.9375rem] font-bold transition-colors duration-200 xl:px-4 xl:text-base',
+                      'after:absolute after:inset-x-3 xl:after:inset-x-4 after:-bottom-1 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out-soft',
+                      isActive(item.href) ? 'text-primary after:scale-x-100' : 'text-navy hover:text-primary hover:after:scale-x-100',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
 
-    <div class="flex items-center gap-3">
-      <Button href={headerCta.href} size="sm" class="max-sm:hidden">
-        {headerCta.label} <ArrowRight class="size-4" aria-hidden="true" />
-      </Button>
+        <div class="flex items-center gap-3 xl:gap-5">
+          <span class="hidden h-9 w-px bg-line xl:block" aria-hidden="true"></span>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            aria-label="Chat on WhatsApp"
+            class="hidden size-11 items-center justify-center rounded-full text-[#25D366] transition-all duration-200 hover:bg-[#25D366]/10 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:inline-flex"
+          >
+            <svg viewBox="0 0 24 24" class="size-7" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+          </a>
+          <Button href={headerCta.href} size="md" class="max-sm:hidden whitespace-nowrap !rounded-full px-6 shadow-[0_14px_28px_-12px_rgb(121_62_219/0.75)] xl:px-7">
+            {ctaLabel} <ArrowRight class="size-4" aria-hidden="true" />
+          </Button>
 
-      <!-- Mobile menu button -->
-      <button
-        type="button"
-        id="menu-toggle"
-        class="inline-flex size-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-primary-50 lg:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Open menu"
-      >
-        <Menu class="size-6" data-icon="open" aria-hidden="true" />
-        <X class="hidden size-6" data-icon="close" aria-hidden="true" />
-      </button>
+          <!-- Mobile menu button -->
+          <button
+            type="button"
+            id="menu-toggle"
+            class="inline-flex size-11 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-colors hover:bg-primary-100 xl:hidden"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <Menu class="size-6" data-icon="open" aria-hidden="true" />
+            <X class="hidden size-6" data-icon="close" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
     </div>
-  </Container>
 
-  <!-- Mobile menu panel -->
-  <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-line bg-white shadow-[0_24px_40px_-24px_rgb(8_15_37/0.25)] lg:hidden">
-    <Container class="pb-6 pt-2">
+    <!-- Mobile menu panel -->
+    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-primary-100/70 bg-white px-5 pb-6 pt-3 shadow-[0_24px_50px_-24px_rgb(121_62_219/0.4)] xl:hidden">
       <nav aria-label="Mobile">
         <ul class="flex flex-col divide-y divide-line">
           {
@@ -76,8 +87,8 @@ const isActive = (href: string) => (href.includes('#') ? false : href === '/' ? 
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   class:list={[
-                    'flex min-h-14 items-center justify-between px-2 text-[1.0625rem] font-semibold',
-                    isActive(item.href) ? 'text-primary-700' : 'text-ink hover:text-primary-700',
+                    'flex min-h-14 items-center justify-between px-2 text-[1.0625rem] font-bold',
+                    isActive(item.href) ? 'text-primary' : 'text-navy hover:text-primary',
                   ]}
                 >
                   {item.label}
@@ -88,16 +99,21 @@ const isActive = (href: string) => (href.includes('#') ? false : href === '/' ? 
           }
         </ul>
       </nav>
-      <Button href={headerCta.href} size="lg" full class="mt-5">
-        {headerCta.label}
-      </Button>
-    </Container>
+      <div class="mt-4 grid gap-3">
+        <Button href={headerCta.href} size="lg" full class="!rounded-full">
+          {ctaLabel}
+        </Button>
+        <Button href={waHref} variant="whatsapp" size="lg" full class="!rounded-full">
+          Chat on WhatsApp
+        </Button>
+      </div>
+    </div>
   </div>
 </header>
 
 <script>
   // Soft shadow grows slightly once the page is scrolled
-  const header = document.getElementById('site-header');
+  const header = document.getElementById('header-pill');
   if (header) {
     const onScroll = () => header.setAttribute('data-scrolled', String(window.scrollY > 6));
     onScroll();
@@ -127,6 +143,6 @@ const isActive = (href: string) => (href.includes('#') ? false : href === '/' ? 
       }
     });
     // Reset if the window grows to desktop width while the menu is open
-    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && set(false));
+    window.matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && set(false));
   }
 </script>

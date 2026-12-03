@@ -4,12 +4,46 @@ import { whatsappUrl } from '../../lib/whatsapp';
 ---
 
 <a
+  id="floating-whatsapp"
   href={whatsappUrl('general')}
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Chat with UXNOVA on WhatsApp (opens in a new tab)"
-  class="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 inline-flex h-13 items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#12894a_0%,#0b6636_100%)] text-white shadow-[0_0_0_4px_rgb(255_255_255/0.9),0_12px_28px_-8px_rgb(11_102_54/0.65)] transition-[transform,box-shadow,filter] duration-300 ease-out-soft hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 md:bottom-6 md:right-6 md:h-14"
+  class="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 inline-flex h-13 items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#12894a_0%,#0b6636_100%)] text-white shadow-[0_0_0_4px_rgb(255_255_255/0.9),0_12px_28px_-8px_rgb(11_102_54/0.65)] transition-[transform,box-shadow,filter,opacity] duration-300 ease-out-soft hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 md:bottom-6 md:right-6 md:h-14 data-[away=true]:pointer-events-none data-[away=true]:translate-y-2 data-[away=true]:opacity-0 data-[away=true]:focus-visible:pointer-events-auto data-[away=true]:focus-visible:translate-y-0 data-[away=true]:focus-visible:opacity-100"
 >
   <span class="flex size-13 shrink-0 items-center justify-center md:size-14"><MessageCircle class="size-6 md:size-7" aria-hidden="true" /></span>
   <span class="max-w-0 overflow-hidden whitespace-nowrap text-[0.9375rem] font-bold opacity-0 transition-[max-width,opacity,padding] duration-300 ease-out-soft group-hover:max-w-40 group-hover:pr-5 group-hover:opacity-100 group-focus-visible:max-w-40 group-focus-visible:pr-5 group-focus-visible:opacity-100">Chat with us</span>
 </a>
+
+<script>
+  // Step aside while the button would sit on top of anything marked data-wa-avoid
+  // (service rows, feature cards, headings), so it never covers content.
+  // Phones use a taller vertical margin so the gaps between stacked items don't make it flicker.
+  const fab = document.getElementById('floating-whatsapp');
+  const zones = Array.from(document.querySelectorAll<HTMLElement>('[data-wa-avoid]'));
+  if (fab && zones.length) {
+    const mobile = window.matchMedia('(max-width: 47.99rem)');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const f = fab.getBoundingClientRect();
+      const v = mobile.matches ? 40 : 8;
+      const h = mobile.matches ? 0 : 6;
+      const away = zones.some((z) => {
+        const r = z.getBoundingClientRect();
+        return r.top < f.bottom + v && r.bottom > f.top - v && r.left < f.right + h && r.right > f.left - h;
+      });
+      fab.setAttribute('data-away', String(away));
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    mobile.addEventListener('change', queue);
+    update();
+  }
+</script>

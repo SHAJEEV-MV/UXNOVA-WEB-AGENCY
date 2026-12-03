@@ -1,0 +1,72 @@
+---
+import { ArrowRight, Info } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+
+// Three featured concept projects. Links reuse the existing concept sections on /portfolio/ (no invented URLs).
+const projects = [
+  { n: '01', img: 'education', title: 'Education Website', href: '/portfolio/#education-institute-website',
+    text: 'A modern education platform designed to simplify course discovery and student enquiries.' },
+  { n: '02', img: 'business', title: 'Business Website', href: '/portfolio/#corporate-business-website',
+    text: 'A professional website concept focused on business presentation and customer enquiries.' },
+  { n: '03', img: 'automation', title: 'Business Automation', href: '/portfolio/#business-automation-interface',
+    text: 'A workflow interface concept for managing enquiries and automated follow-ups.' },
+] as const;
+---
+
+<Section tone="white" id="portfolio" aria-labelledby="portfolio-title" class="overflow-hidden">
+
+  <div class="relative">
+    <header class="mx-auto max-w-4xl text-center">
+      <p class="inline-flex items-center gap-4 text-eyebrow font-extrabold uppercase text-primary">
+        <span class="h-px w-10 bg-primary/50 md:w-16" aria-hidden="true"></span>
+        Selected work
+        <span class="h-px w-10 bg-primary/50 md:w-16" aria-hidden="true"></span>
+      </p>
+      <h2 id="portfolio-title" class="mt-4 text-balance text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-navy md:text-[2.75rem] xl:text-[3.25rem]">
+        A few projects. <span class="text-primary">A lot of possibilities.</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-2xl text-lead text-ink-muted">Explore a selection of digital concepts that showcase our approach to design, development and business solutions.</p>
+    </header>
+
+    <ul class="mt-12 grid gap-6 md:mt-16 md:grid-cols-3 md:gap-5 xl:gap-8">
+      {
+        projects.map((p) => (
+          <li class="flex">
+            <article class="group relative flex w-full flex-col overflow-hidden rounded-3xl border border-primary-100 bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-lift focus-within:border-primary focus-within:shadow-lift">
+              <picture class="block bg-gradient-to-b from-primary-100 to-primary-50" aria-hidden="true">
+                <source type="image/avif" srcset={`/assets/work/uxnova-concept-${p.img}-453.avif 453w, /assets/work/uxnova-concept-${p.img}-906.avif 906w`} sizes="(min-width: 768px) 31vw, 92vw" />
+                <source type="image/webp" srcset={`/assets/work/uxnova-concept-${p.img}-453.webp 453w, /assets/work/uxnova-concept-${p.img}-906.webp 906w`} sizes="(min-width: 768px) 31vw, 92vw" />
+                <img
+                  src={`/assets/work/uxnova-concept-${p.img}-906.webp`}
+                  alt=""
+                  width="906"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.02] motion-reduce:transition-none"
+                />
+              </picture>
+
+              <div class="flex flex-1 flex-col px-6 pb-7 pt-6 xl:px-8">
+                <p class="inline-flex w-fit rounded-full bg-primary-50 px-4 py-1.5 text-[0.75rem] font-extrabold uppercase tracking-[0.1em] text-primary-700">Concept project</p>
+                <h3 class="mt-4 text-[1.5rem] font-extrabold leading-tight tracking-[-0.02em] text-navy xl:text-[1.75rem]">{p.title}</h3>
+                <p class="mt-3 text-[1rem] leading-relaxed text-ink-muted">{p.text}</p>
+                <div class="mt-auto pt-6">
+                  <a href={p.href} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-50 px-5 text-[1rem] font-extrabold text-primary transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:bg-primary group-hover:text-white focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary">
+                    View Project<span class="sr-only">: {p.title} (concept project)</span>
+                    <ArrowRight class="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mx-auto mt-10 flex max-w-3xl items-start justify-center gap-2.5 text-center text-sm text-ink-muted md:mt-12">
+      <Info class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" />
+      These are UXNOVA concept projects created to demonstrate our design and development approach. They are not client work, and all content is sample data.
+    </p>
+  </div>
+</Section>

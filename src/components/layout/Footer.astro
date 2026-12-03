@@ -1,5 +1,5 @@
 ---
-import { MapPin, Globe, MessageCircle, Mail } from '@lucide/astro';
+import { MapPin, MessageCircle, Mail } from '@lucide/astro';
 import Logo from '../ui/Logo.astro';
 import Container from '../ui/Container.astro';
 import { site, nav, footerServices, footerLegal } from '../../config/site';
@@ -7,68 +7,60 @@ import { whatsappUrl } from '../../lib/whatsapp';
 
 const year = new Date().getFullYear();
 const linkClass =
-  'inline-flex min-h-8 items-center text-[0.9375rem] text-ink-muted transition-colors duration-200 hover:text-primary-700';
+  'inline-flex min-h-8 items-center text-[1rem] text-ink-muted transition-colors duration-200 hover:text-primary-700';
+const iconTile = 'flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary';
+const tagline = site.tagline.replace(/\.\s*/g, ' · ').replace(/ · $/, '');
 ---
 
-<footer class="border-t border-line bg-surface" aria-labelledby="footer-heading">
+<footer class="bg-gradient-to-b from-surface to-white" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">UXNOVA site footer</h2>
-  <Container size={Astro.url.pathname === '/' ? 'wide' : 'default'} class="py-14 md:py-20">
-    <div class="grid gap-12 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1.2fr_1.2fr] xl:gap-10">
+  <Container size={Astro.url.pathname === '/' ? 'wide' : 'default'} class="py-14 md:py-16">
+    <div data-wa-avoid class="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-y-12 xl:grid-cols-[1.35fr_0.8fr_1.1fr_1.1fr] xl:gap-0">
       <!-- Brand -->
-      <div class="max-w-sm md:col-span-2 xl:col-span-1">
+      <div class="col-span-2 max-w-sm xl:col-span-1 xl:border-r xl:border-line xl:pr-10">
         <Logo variant="footer" />
-        <p class="mt-5 text-xs font-extrabold tracking-[0.18em] text-primary-700">{site.tagline}</p>
-        <p class="mt-4 text-[0.9375rem] leading-relaxed text-ink-muted">
+        <p class="mt-5 text-[0.8125rem] font-extrabold tracking-[0.2em] text-primary">{tagline}</p>
+        <p class="mt-5 text-[1rem] leading-relaxed text-ink-muted">
           UXNOVA is a digital solutions agency in Kerala. We design and build websites, web applications and
-          business automation that help businesses grow.
+          business automation to help businesses grow.
         </p>
       </div>
 
       <!-- Quick links -->
-      <nav aria-label="Quick links">
-        <h3 class="text-sm font-extrabold text-ink">Quick links</h3>
+      <nav aria-label="Quick links" class="xl:pl-14">
+        <h3 class="text-[1.125rem] font-extrabold text-navy">Quick Links</h3>
         <ul class="mt-4 flex flex-col">
-          {
-            nav.map((item) => (
-              <li>
-                <a href={item.href} class={linkClass}>{item.label}</a>
-              </li>
-            ))
-          }
+          {nav.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
           <li><a href="/contact/" class={linkClass}>Contact</a></li>
         </ul>
       </nav>
 
       <!-- Services -->
-      <nav aria-label="Services">
-        <h3 class="text-sm font-extrabold text-ink">Services</h3>
+      <nav aria-label="Services" class="xl:pl-6">
+        <h3 class="text-[1.125rem] font-extrabold text-navy">Services</h3>
         <ul class="mt-4 flex flex-col">
           {footerServices.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
         </ul>
       </nav>
 
       <!-- Contact -->
-      <div>
-        <h3 class="text-sm font-extrabold text-ink">Contact</h3>
-        <ul class="mt-4 flex flex-col gap-3 text-[0.9375rem] text-ink-muted">
-          <li class="flex items-center gap-2.5">
-            <Globe class="size-4 shrink-0 text-primary-700" aria-hidden="true" />
-            <a href={site.url} class="transition-colors hover:text-primary-700">{site.domain}</a>
-          </li>
-          <li class="flex items-center gap-2.5">
-            <MapPin class="size-4 shrink-0 text-primary-700" aria-hidden="true" />
+      <div class="col-span-2 md:col-span-1">
+        <h3 class="text-[1.125rem] font-extrabold text-navy">Contact</h3>
+        <ul class="mt-4 flex flex-col gap-3 text-[1rem] text-ink-muted">
+          <li class="flex items-center gap-3">
+            <span class={iconTile}><MapPin class="size-5" aria-hidden="true" /></span>
             {site.location}
           </li>
-          <li class="flex items-center gap-2.5">
-            <MessageCircle class="size-4 shrink-0 text-primary-700" aria-hidden="true" />
+          <li class="flex items-center gap-3">
+            <span class={iconTile}><MessageCircle class="size-5" aria-hidden="true" /></span>
             <a href={whatsappUrl('general')} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-primary-700">
               Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           {
             site.email && (
-              <li class="flex items-center gap-2.5">
-                <Mail class="size-4 shrink-0 text-primary-700" aria-hidden="true" />
+              <li class="flex items-center gap-3">
+                <span class={iconTile}><Mail class="size-5" aria-hidden="true" /></span>
                 <a href={`mailto:${site.email}`} class="transition-colors hover:text-primary-700">{site.email}</a>
               </li>
             )
@@ -79,9 +71,7 @@ const linkClass =
             <ul class="mt-5 flex flex-wrap gap-3" aria-label="Social media">
               {site.social.map((s) => (
                 <li>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary-700 hover:underline">
-                    {s.label}
-                  </a>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary-700 hover:underline">{s.label}</a>
                 </li>
               ))}
             </ul>
@@ -90,10 +80,12 @@ const linkClass =
       </div>
     </div>
 
-    <div class="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-sm text-ink-subtle md:flex-row md:items-center md:justify-between">
+    <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[0.9375rem] text-ink-muted md:mt-14 md:flex-row md:items-center md:justify-between">
       <p>© {year} UXNOVA. All rights reserved.</p>
-      <ul class="flex flex-wrap gap-x-6 gap-y-1">
-        {footerLegal.map((item) => <li><a href={item.href} class="inline-flex min-h-8 items-center transition-colors hover:text-primary-700">{item.label}</a></li>)}
+      <ul class="flex flex-wrap items-center gap-y-1">
+        {footerLegal.map((item, i) => (
+          <li class:list={['flex items-center', i > 0 && 'ml-4 border-l border-line pl-4']}><a href={item.href} class="inline-flex min-h-8 items-center transition-colors hover:text-primary-700">{item.label}</a></li>
+        ))}
       </ul>
     </div>
   </Container>

@@ -4,12 +4,12 @@ import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import { whatsappUrl } from '../../lib/whatsapp';
 
-// Rendered width: full content width on mobile, about 55% of the hero on desktop.
-const heroSizes = '(min-width: 1024px) 55vw, calc(100vw - 2.5rem)';
+// Rendered width: full content width on mobile, about 58% of the hero on desktop.
+const heroSizes = '(min-width: 1024px) 58vw, calc(100vw - 1.5rem)';
 ---
 
 <section class="relative isolate overflow-hidden bg-gradient-to-b from-white to-surface" aria-labelledby="hero-title">
-  <Container size="wide" class="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:py-16 xl:py-20">
+  <Container size="wide" class="grid items-center gap-7 pb-8 pt-10 md:pt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:pb-12 lg:pt-14 xl:pb-14 xl:pt-16">
     <div class="max-w-[36rem]">
       <p class="text-sm font-bold uppercase tracking-[0.14em] text-primary-700">UXNOVA · Kerala, India</p>
       <h1 id="hero-title" class="mt-5 text-balance text-[2.375rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy sm:text-[3rem] xl:text-[3.5rem]">
@@ -27,7 +27,7 @@ const heroSizes = '(min-width: 1024px) 55vw, calc(100vw - 2.5rem)';
       </div>
     </div>
 
-    <div class="mx-auto w-full max-w-[40rem] lg:max-w-none">
+    <div class="-mx-2.5 sm:mx-auto sm:w-full sm:max-w-[40rem] lg:max-w-none xl:-ml-[7%] xl:w-[107%]">
       <picture>
         <source
           type="image/avif"
@@ -52,13 +52,32 @@ const heroSizes = '(min-width: 1024px) 55vw, calc(100vw - 2.5rem)';
 </section>
 
 <style>
-  /* Feathers the photo's outer edges so it melts into the lavender hero instead of ending at a hard box edge. */
+  /* Feathers the image's outer edges so it melts into the lavender hero instead of ending at a hard box edge.
+     The right edge stays solid (the monitor sits close to it); the bottom uses an eased, longer fade. */
   .hero-art {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 97%, transparent 100%),
-      linear-gradient(to bottom, transparent 0, #000 6%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, rgb(0 0 0 / 0.35) 3%, #000 9%),
+      linear-gradient(
+        to bottom,
+        transparent 0,
+        #000 8%,
+        #000 86%,
+        rgb(0 0 0 / 0.82) 90%,
+        rgb(0 0 0 / 0.5) 94%,
+        rgb(0 0 0 / 0.18) 97.5%,
+        transparent 100%
+      );
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 97%, transparent 100%),
-      linear-gradient(to bottom, transparent 0, #000 6%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, rgb(0 0 0 / 0.35) 3%, #000 9%),
+      linear-gradient(
+        to bottom,
+        transparent 0,
+        #000 8%,
+        #000 86%,
+        rgb(0 0 0 / 0.82) 90%,
+        rgb(0 0 0 / 0.5) 94%,
+        rgb(0 0 0 / 0.18) 97.5%,
+        transparent 100%
+      );
     mask-composite: intersect;
   }
 </style>

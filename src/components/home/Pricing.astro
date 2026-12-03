@@ -1,12 +1,7 @@
 ---
-import { Check, MessageCircle, Info, ArrowRight } from '@lucide/astro';
+import { Check, MessageCircle, ArrowRight, Star, Monitor, Layers, Crown, Headset, Clock3, ShieldCheck, Smartphone } from '@lucide/astro';
 import Section from '../ui/Section.astro';
-import SectionHeader from '../ui/SectionHeader.astro';
-import Card from '../ui/Card.astro';
-import Heading from '../ui/Heading.astro';
-import Text from '../ui/Text.astro';
-import Button from '../ui/Button.astro';
-import { packages, pricingNotes } from '../../config/pricing';
+import { packages } from '../../config/pricing';
 import { whatsappUrl } from '../../lib/whatsapp';
 
 interface Props {
@@ -14,112 +9,149 @@ interface Props {
   showHeader?: boolean;
 }
 const { showHeader = true } = Astro.props;
+
+const icons = { starter: Monitor, business: Layers, premium: Crown } as const;
+// Trust strip: only claims already stated elsewhere on the site (FAQ timeline, pricing notes, responsive builds).
+const strip = [
+  { icon: Clock3, title: 'Clear Timelines', text: 'Most standard websites take about 1–3 weeks' },
+  { icon: ShieldCheck, title: 'Transparent Pricing', text: 'Clear packages and starting prices' },
+  { icon: Smartphone, title: 'Built for Every Device', text: 'Responsive on phones, tablets and desktops' },
+] as const;
 ---
 
 <Section
   tone="surface"
   id="pricing"
+  class="overflow-hidden"
   aria-labelledby={showHeader ? 'pricing-title' : undefined}
   aria-label={showHeader ? undefined : 'Website packages'}
 >
-  {showHeader && (
-  <SectionHeader
-    id="pricing-title"
-    eyebrow="Pricing"
-    title="Professional Websites. Transparent Pricing."
-    description="Choose the right website package for your business."
-  />
-  )}
 
-  <p class:list={['max-w-2xl text-[0.9375rem] font-semibold text-ink-muted', showHeader ? 'mt-5' : '']}>
-    These are starting project prices. Domain, hosting and additional functionality are charged separately.
-  </p>
+  <div class="relative">
+    {showHeader && (
+      <header class="mx-auto max-w-4xl text-center">
+        <p class="inline-flex rounded-full bg-primary-50 px-5 py-2 text-eyebrow font-extrabold uppercase text-primary-700">Pricing</p>
+        <h2 id="pricing-title" class="mt-5 text-balance text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-navy md:text-[2.75rem] xl:text-[3.25rem]">
+          Website Packages for <span class="relative inline-block text-primary">Your Business<svg class="absolute -bottom-2 left-[8%] h-2.5 w-[84%] text-primary" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 100 0 198 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg></span>
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lead text-ink-muted">Simple, transparent and value-packed website packages. Choose what fits your need.</p>
+      </header>
+    )}
 
-  <div class="mx-auto mt-10 grid max-w-xl gap-6 md:mt-14 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-6 xl:gap-8">
-    {
-      packages.map((pkg) => {
-        const f = pkg.id === 'business';
-        return (
-          <article
-            aria-labelledby={`pkg-${pkg.id}`}
-            class:list={[
-              'relative flex flex-col rounded-3xl p-7 md:p-9',
-              f ? 'bg-navy text-white shadow-float ring-1 ring-primary-700/60 lg:-my-5 lg:py-14' : 'border border-line bg-white shadow-card',
-            ]}
-          >
-            <div class="flex items-center justify-between gap-3">
-              <Heading as={showHeader ? 'h3' : 'h2'} size="h3" id={`pkg-${pkg.id}`} tone={f ? 'light' : 'default'}>{pkg.name}</Heading>
-              {pkg.badge && <span class="rounded-full bg-primary px-3 py-1 text-[0.6875rem] font-extrabold tracking-[0.12em] text-white">{pkg.badge}</span>}
-            </div>
-            <p class:list={['mt-6 text-xs font-extrabold uppercase tracking-[0.14em]', f ? 'text-primary-200' : 'text-ink-subtle']}>Starting at</p>
-            <p class:list={['mt-1 text-[3.25rem] font-extrabold leading-none tracking-[-0.03em]', f ? 'text-white' : 'text-navy']}>{pkg.price}</p>
-            <p class:list={['mt-4 min-h-[4.25rem] text-[0.9375rem] leading-relaxed', f ? 'text-white/75' : 'text-ink-muted']}>{pkg.description}</p>
+    <div data-wa-avoid class:list={['mx-auto grid max-w-xl gap-8 lg:max-w-none lg:grid-cols-3 lg:items-stretch lg:gap-6 xl:gap-8', showHeader ? 'mt-14 md:mt-20' : 'mt-6']}>
+      {
+        packages.map((pkg) => {
+          const f = pkg.id === 'business';
+          const Icon = icons[pkg.id];
+          return (
+            <article
+              aria-labelledby={`pkg-${pkg.id}`}
+              class:list={[
+                'relative flex flex-col rounded-3xl p-7 md:p-8',
+                f
+                  ? 'bg-gradient-to-br from-primary-900 via-primary-800 to-primary text-white shadow-float lg:-my-4 lg:py-12'
+                  : 'border border-primary-100 bg-white shadow-card',
+              ]}
+            >
+              {f && <span class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true"><span class="absolute -bottom-24 -right-16 size-64 rounded-full bg-accent/25"></span></span>}
+              {pkg.badge && (
+                <span class="absolute left-1/2 top-0 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[0.75rem] font-extrabold uppercase tracking-[0.06em] text-primary-700 shadow-card ring-1 ring-primary-100">
+                  <Star class="size-3.5 fill-primary text-primary" aria-hidden="true" />{pkg.badge}
+                </span>
+              )}
 
-            <div class="mt-6 flex flex-col gap-2">
-              <Button href={`/contact/?package=${pkg.id}`} variant={f ? 'light' : 'secondary'} size="lg" full>{pkg.cta}</Button>
-              <a
-                href={whatsappUrl(pkg.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                class:list={[
-                  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md text-[0.9375rem] font-bold transition-colors',
-                  f ? 'text-[#7ee2a8] hover:bg-white/10' : 'text-success hover:bg-[#e8f6ee]',
-                ]}
-              >
-                <MessageCircle class="size-[1.125rem]" aria-hidden="true" />
-                Ask on WhatsApp<span class="sr-only"> about the {pkg.name} package (opens in a new tab)</span>
-              </a>
-            </div>
+              <div class="relative flex items-center gap-4">
+                <span class:list={['flex size-16 shrink-0 items-center justify-center rounded-2xl', f ? 'bg-white/15 text-white' : 'bg-primary-50 text-primary']} aria-hidden="true">
+                  <Icon class="size-8" stroke-width={1.5} />
+                </span>
+                <div>
+                  <h3 id={`pkg-${pkg.id}`} class:list={['text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em]', f ? 'text-white' : 'text-navy']}>{pkg.name}</h3>
+                  <p class:list={['mt-1 text-[0.9375rem] leading-snug', f ? 'text-white/80' : 'text-ink-muted']}>{pkg.description}</p>
+                </div>
+              </div>
 
-            <div class:list={['mt-7 border-t pt-6', f ? 'border-white/15' : 'border-line']}>
-              <p class:list={['text-xs font-extrabold uppercase tracking-[0.14em]', f ? 'text-primary-200' : 'text-ink-subtle']}>Included</p>
-              <ul class="mt-4 space-y-3">
+              <div class="relative mt-7">
+                <p class:list={['text-xs font-extrabold uppercase tracking-[0.14em]', f ? 'text-white/70' : 'text-ink-subtle']}>Starting at</p>
+                <p class:list={['mt-1 text-[3rem] font-extrabold leading-none tracking-[-0.03em]', f ? 'text-white' : 'text-navy']}>{pkg.price}</p>
+              </div>
+
+              <ul class:list={['relative mt-6 space-y-3 border-t pt-6', f ? 'border-white/20' : 'border-primary-100']}>
                 {
                   pkg.features.map((feat) => (
-                    <li class:list={['flex items-start gap-3 text-[0.9375rem] leading-snug', f ? 'text-white/90' : 'text-ink']}>
-                      <Check class:list={['mt-0.5 size-4 shrink-0', f ? 'text-primary-200' : 'text-primary-700']} stroke-width={2.5} aria-hidden="true" />
+                    <li class:list={['flex items-start gap-3 text-[1rem] leading-snug', f ? 'text-white/95' : 'text-ink']}>
+                      <Check class:list={['mt-0.5 size-5 shrink-0', f ? 'text-white' : 'text-primary']} stroke-width={2.5} aria-hidden="true" />
                       {feat}
                     </li>
                   ))
                 }
               </ul>
-            </div>
 
-            <div class="mt-auto pt-7">
-            <div class:list={['rounded-xl p-4 text-[0.8125rem] leading-snug', f ? 'bg-white/10 text-white/80' : 'bg-surface text-ink-muted']}>
-              <p class:list={['font-extrabold', f ? 'text-white' : 'text-ink']}>Quoted separately</p>
-              <p class="mt-1">Domain, hosting, paid third-party tools and extra features.</p>
-            </div>
-            </div>
-          </article>
-        );
-      })
-    }
-  </div>
+              <div class="relative mt-auto pt-8">
+                <a
+                  href={`/contact/?package=${pkg.id}`}
+                  class:list={[
+                    'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 text-[1rem] font-extrabold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                    f ? 'bg-white text-primary-700 hover:bg-primary-50' : 'border border-line-strong bg-white text-navy hover:border-primary hover:text-primary-700',
+                  ]}
+                >
+                  {pkg.cta}<ArrowRight class="size-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={whatsappUrl(pkg.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={[
+                    'mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-[0.9375rem] font-bold transition-colors',
+                    f ? 'text-white hover:bg-white/10' : 'text-success hover:bg-[#e8f6ee]',
+                  ]}
+                >
+                  <MessageCircle class="size-[1.125rem]" aria-hidden="true" />
+                  Ask on WhatsApp<span class="sr-only"> about the {pkg.name} package (opens in a new tab)</span>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
 
-  <!-- Custom project -->
-  <Card variant="soft" padding="lg" class="mt-10 bg-white">
-    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-      <div class="max-w-xl">
-        <Heading as={showHeader ? 'h3' : 'h2'} size="h3">Need something different?</Heading>
-        <Text class="mt-2">
-          Web applications, admission systems, automation or a larger website. Tell us what you need and we will
-          prepare a custom quotation.
-        </Text>
-      </div>
-      <div class="flex flex-col gap-3 sm:flex-row md:shrink-0">
-        <Button href="/contact/?package=custom" size="lg">Custom Project Enquiry <ArrowRight class="size-5" aria-hidden="true" /></Button>
-        <Button href={whatsappUrl('custom')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />WhatsApp</Button>
+    <p class="mx-auto mt-8 max-w-3xl text-center text-[0.9375rem] text-ink-muted">
+      Prices are starting project prices in Indian Rupees (₹). Domain, hosting, paid third-party tools and additional functionality are charged separately and quoted before work begins.
+    </p>
+
+    <!-- Custom project -->
+    <div data-wa-avoid class="mt-10 rounded-3xl bg-primary-50 p-6 md:p-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center gap-5">
+          <span class="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-primary-100 text-primary" aria-hidden="true"><Headset class="size-8" stroke-width={1.5} /></span>
+          <div class="lg:border-l lg:border-primary-200 lg:pl-5">
+            <h3 class="text-[1.5rem] font-extrabold leading-tight tracking-[-0.02em] text-navy">Need something custom?</h3>
+            <p class="mt-1 text-[1rem] text-ink-muted">Tell us your requirements and get a personalized quote.</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+          <a href="/contact/?package=custom" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-[1rem] font-extrabold text-white transition-colors hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            Get Custom Quote<ArrowRight class="size-4" aria-hidden="true" />
+          </a>
+          <a href={whatsappUrl('custom')} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-success bg-white px-6 text-[1rem] font-extrabold text-success transition-colors hover:bg-[#e8f6ee]">
+            <MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
       </div>
     </div>
-  </Card>
 
-  <!-- Pricing conditions -->
-  <div class="mt-6 rounded-lg border border-line bg-white/60 p-5 md:p-6">
-    <p class="flex items-center gap-2 text-sm font-extrabold text-ink"><Info class="size-4 text-primary-700" aria-hidden="true" />Good to know</p>
-    <ul class="mt-3 grid gap-x-8 gap-y-1.5 text-sm text-ink-muted sm:grid-cols-2">
-      {pricingNotes.map((n) => <li class="flex gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-primary-300" aria-hidden="true"></span>{n}</li>)}
-      <li class="flex gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-primary-300" aria-hidden="true"></span>Revision counts are listed per package. Extra revisions can be quoted separately.</li>
+    <ul data-wa-avoid class="mt-12 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-0">
+      {
+        strip.map((s, i) => (
+          <li class:list={['flex items-center gap-4 md:px-8', i > 0 && 'md:border-l md:border-primary-200']}>
+            <s.icon class="size-9 shrink-0 text-primary" stroke-width={1.5} aria-hidden="true" />
+            <div>
+              <p class="text-[1.0625rem] font-extrabold text-navy">{s.title}</p>
+              <p class="text-[0.9375rem] text-ink-muted">{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </Section>
