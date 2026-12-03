@@ -32,6 +32,7 @@ export const services = [
     title: 'Website Design & Development',
     text: 'Fast, good-looking websites that explain what you do and make it easy for customers to contact you.',
     points: ['Business websites', 'Landing pages', 'Educational institute websites', 'E-commerce websites'],
+    benefit: 'A site that builds trust and turns visitors into enquiries.',
   },
   {
     id: 'web-application-development',
@@ -40,6 +41,7 @@ export const services = [
     title: 'Web Application Development',
     text: 'Custom tools that replace spreadsheets and paperwork with one simple, secure system.',
     points: ['Business management systems', 'Admission management systems', 'Customer portals', 'Custom dashboards'],
+    benefit: 'Less paperwork, with every record in one secure place.',
   },
   {
     id: 'ai-business-automation',
@@ -48,6 +50,7 @@ export const services = [
     title: 'AI & Business Automation',
     text: 'Connect your enquiries, messages and workflows so routine work happens on its own.',
     points: ['Lead management', 'Enquiry automation', 'Workflow automation', 'AI-powered business solutions'],
+    benefit: 'Faster replies and fewer missed leads, without extra staff.',
   },
   {
     id: 'ui-ux-design',
@@ -56,6 +59,7 @@ export const services = [
     title: 'UI/UX Design',
     text: 'Thoughtful interface design that makes products easy and enjoyable to use.',
     points: ['Website UI/UX', 'Mobile application design', 'SaaS product design', 'User experience optimisation'],
+    benefit: 'Products people understand quickly and enjoy using.',
   },
 ] as const;
 
@@ -76,12 +80,42 @@ export const process = [
 ] as const;
 
 export const portfolio = [
-  { id: 'education-institute-website', kind: 'site-edu', title: 'Education Institute Website', category: 'Website · Education', text: 'Course pages, admission enquiry and a clear path for parents and students.' },
-  { id: 'corporate-business-website', kind: 'site-corp', title: 'Corporate Business Website', category: 'Website · Business', text: 'A confident, credible online presence for a service business.' },
-  { id: 'ecommerce-website', kind: 'shop', title: 'E-commerce Website', category: 'Website · E-commerce', text: 'A clean product catalogue designed for easy browsing on mobile.' },
-  { id: 'saas-dashboard', kind: 'saas', title: 'SaaS Dashboard', category: 'Web App · SaaS', text: 'A calm, data-focused dashboard for day-to-day business tracking.' },
-  { id: 'admissions-management-interface', kind: 'admissions', title: 'Admissions Management Interface', category: 'Web App · Education', text: 'Track every enquiry from first contact to admission in one place.' },
-  { id: 'business-automation-interface', kind: 'automation', title: 'Business Automation Interface', category: 'Automation', text: 'Visual workflows that route enquiries and trigger follow-ups.' },
+  { id: 'education-institute-website', kind: 'site-edu', title: 'Education Institute Website', category: 'Website · Education', text: 'Course pages, admission enquiry and a clear path for parents and students.',
+    year: '2026',
+    challenge: 'Parents and students need to find the right course and enquire without hunting through pages.',
+    outcome: 'Clear course pages and a short admission enquiry that works well on a phone.',
+    tags: ['Course pages', 'Enquiry form', 'WhatsApp'],
+  },
+  { id: 'corporate-business-website', kind: 'site-corp', title: 'Corporate Business Website', category: 'Website · Business', text: 'A confident, credible online presence for a service business.',
+    year: '2026',
+    challenge: 'A service business needs to look credible and explain what it does within seconds.',
+    outcome: 'A confident first screen, a clear services overview and an easy way to get in touch.',
+    tags: ['Services', 'Credibility', 'Contact'],
+  },
+  { id: 'ecommerce-website', kind: 'shop', title: 'E-commerce Website', category: 'Website · E-commerce', text: 'A clean product catalogue designed for easy browsing on mobile.',
+    year: '2026',
+    challenge: 'Shoppers browse on their phones, so catalogues must be quick to scan and simple to navigate.',
+    outcome: 'A clean product grid with search, categories and a clear cart or enquiry flow.',
+    tags: ['Catalogue', 'Search', 'Mobile-first'],
+  },
+  { id: 'saas-dashboard', kind: 'saas', title: 'SaaS Dashboard', category: 'Web App · SaaS', text: 'A calm, data-focused dashboard for day-to-day business tracking.',
+    year: '2026',
+    challenge: 'Business owners need to see how things are going without digging through spreadsheets.',
+    outcome: 'Overview cards, charts and navigation that make daily tracking easy to scan.',
+    tags: ['Dashboard', 'Charts', 'Design system'],
+  },
+  { id: 'admissions-management-interface', kind: 'admissions', title: 'Admissions Management Interface', category: 'Web App · Education', text: 'Track every enquiry from first contact to admission in one place.',
+    year: '2026',
+    challenge: 'Enquiries get lost between calls, messages and notebooks, so follow-ups are missed.',
+    outcome: 'A pipeline board that shows every enquiry from first contact to admission.',
+    tags: ['Pipeline', 'Follow-ups', 'Status'],
+  },
+  { id: 'business-automation-interface', kind: 'automation', title: 'Business Automation Interface', category: 'Automation', text: 'Visual workflows that route enquiries and trigger follow-ups.',
+    year: '2026',
+    challenge: 'Routine replies and hand-offs take time away from the work that matters.',
+    outcome: 'Visual workflows that route enquiries, send replies and notify the right person.',
+    tags: ['Workflows', 'Replies', 'Notifications'],
+  },
 ] as const;
 
 export const whyReasons = [

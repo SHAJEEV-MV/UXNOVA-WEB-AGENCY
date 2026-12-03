@@ -1,57 +1,103 @@
 ---
-import { Info } from '@lucide/astro';
+import { Info, ArrowUpRight } from '@lucide/astro';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
-import Grid from '../ui/Grid.astro';
-import Card from '../ui/Card.astro';
-import Badge from '../ui/Badge.astro';
-import Heading from '../ui/Heading.astro';
-import Text from '../ui/Text.astro';
-import TextLink from '../ui/TextLink.astro';
 import Button from '../ui/Button.astro';
 import ConceptPreview from '../mockups/ConceptPreview.astro';
-import { portfolio } from '../../config/content';
+import { portfolio, eduGrowthFeatures } from '../../config/content';
 ---
 
 <Section id="portfolio" aria-labelledby="portfolio-title">
   <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
     <SectionHeader
       id="portfolio-title"
-      eyebrow="Portfolio"
+      eyebrow="Selected work"
       title="Selected Work & Digital Experiences."
       description="Concept projects that show how we think about design, structure and usability."
     />
     <Button href="/portfolio/" variant="secondary" class="shrink-0 self-start whitespace-nowrap md:self-auto">View all work</Button>
   </div>
 
-  <Grid cols={3} as="ul" gap="lg" class="mt-12 md:mt-14 xl:mt-16">
+  <!-- Featured: EduGrowth (text-only; the dashboard visual lives in the EduGrowth section above) -->
+  <article class="group/card relative mt-12 overflow-hidden rounded-3xl bg-navy text-white md:mt-14 xl:mt-16">
+    <div class="grid gap-10 p-7 md:p-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 xl:p-14">
+      <div class="flex flex-col">
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold uppercase tracking-[0.14em] text-primary-200">
+          <span class="rounded-full border border-white/25 px-3 py-1 text-white">Concept Project</span>
+          <span>Featured</span><span aria-hidden="true">·</span><span>Product · Education</span><span aria-hidden="true">·</span><span>2026</span>
+        </p>
+        <h3 class="mt-6 text-[2.25rem] font-extrabold leading-none tracking-[-0.03em] md:text-[3.25rem]">EduGrowth</h3>
+        <p class="mt-5 max-w-[30rem] text-lead text-white/75">An admissions platform concept for education institutes, from first enquiry to confirmed admission.</p>
+        <div class="mt-auto pt-8">
+          <a href="/solutions/" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-[0.9375rem] font-bold text-navy transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white after:absolute after:inset-0 after:content-['']">
+            Explore EduGrowth<span class="sr-only"> concept project</span>
+            <ArrowUpRight class="size-4 transition-transform duration-200 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+        <dl class="space-y-6 leading-relaxed">
+          <div>
+            <dt class="text-xs font-extrabold uppercase tracking-[0.14em] text-primary-200">Challenge</dt>
+            <dd class="mt-2 text-[1.0625rem] text-white/80">Institutes lose track of enquiries between calls, messages and spreadsheets.</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-extrabold uppercase tracking-[0.14em] text-primary-200">Concept outcome</dt>
+            <dd class="mt-2 text-[1.0625rem] text-white/80">One system for the website, enquiries, follow-ups and admissions, shown with sample data.</dd>
+          </div>
+        </dl>
+        <ul class="mt-7 flex flex-wrap gap-2">
+          {eduGrowthFeatures.slice(0, 4).map((f) => <li class="rounded-full border border-white/20 px-3 py-1 text-[0.8125rem] font-semibold text-white/85">{f.label}</li>)}
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-8">
     {
       portfolio.map((p) => (
         <li class="flex">
-          <Card as="article" padding="none" interactive class="group/card flex w-full flex-col overflow-hidden">
-            <div class="relative aspect-[4/3] overflow-hidden border-b border-line">
-              <div class="transition-transform duration-500 ease-out-soft group-hover/card:scale-[1.03]">
+          <article class="group/card relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[border-color,box-shadow] duration-300 hover:border-primary-200 hover:shadow-lift focus-within:border-primary-300 focus-within:shadow-lift">
+            <div class="relative aspect-[4/3] overflow-hidden border-b border-line bg-surface">
+              <div class="origin-top transition-transform duration-700 ease-out-soft motion-reduce:transition-none group-hover/card:scale-[1.03]">
                 <ConceptPreview kind={p.kind} />
               </div>
-              <Badge tone="neutral" class="absolute left-4 top-4 bg-white/90 backdrop-blur">Concept project</Badge>
+              <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-ink-muted ring-1 ring-line backdrop-blur">Concept Project</span>
             </div>
             <div class="flex flex-1 flex-col p-6">
-              <p class="text-xs font-bold uppercase tracking-wider text-primary-700">{p.category}</p>
-              <Heading as="h3" size="h4" class="mt-2 md:min-h-[3.2rem] transition-colors duration-200 group-hover/card:text-primary-700">{p.title}</Heading>
-              <Text size="small" class="mt-2">{p.text}</Text>
-              <div class="mt-auto pt-5">
-                <TextLink href={`/portfolio/#${p.id}`} arrow class="after:absolute after:inset-0 after:content-['']">View Project<span class="sr-only">: {p.title}</span></TextLink>
+              <p class="flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-primary-700">
+                <span>{p.category}</span><span class="text-ink-subtle">{p.year}</span>
+              </p>
+              <h3 class="mt-2 text-[1.3125rem] font-extrabold leading-snug tracking-[-0.01em] text-navy transition-colors duration-200 group-hover/card:text-primary-700">{p.title}</h3>
+              <dl class="mt-4 space-y-3 text-[0.9375rem] leading-snug">
+                <div>
+                  <dt class="text-[0.6875rem] font-extrabold uppercase tracking-[0.14em] text-ink-subtle">Challenge</dt>
+                  <dd class="mt-1 text-ink-muted">{p.challenge}</dd>
+                </div>
+                <div>
+                  <dt class="text-[0.6875rem] font-extrabold uppercase tracking-[0.14em] text-ink-subtle">Concept outcome</dt>
+                  <dd class="mt-1 text-ink">{p.outcome}</dd>
+                </div>
+              </dl>
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {p.tags.map((t) => <li class="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">{t}</li>)}
+              </ul>
+              <div class="mt-auto pt-6">
+                <a href={`/portfolio/#${p.id}`} class="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-bold text-primary-700 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                  View Concept<span class="sr-only">: {p.title}</span>
+                  <ArrowUpRight class="size-4 transition-transform duration-200 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
-          </Card>
+          </article>
         </li>
       ))
     }
-  </Grid>
+  </ul>
 
   <p class="mt-8 flex max-w-3xl gap-2.5 text-sm text-ink-muted">
     <Info class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" />
     These are UXNOVA concept projects created to demonstrate our design and development approach. They are not
-    client work. Real client projects will be added here as they launch.
+    client work, and all content and figures are sample data. Real client projects will be added here as they launch.
   </p>
 </Section>

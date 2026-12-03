@@ -31,4 +31,8 @@ export const faqs = [
     q: 'Can you develop custom web applications?',
     a: 'Yes. Beyond business websites, we design and build web applications such as admission management systems, customer portals, business management tools and custom dashboards. Share your idea and we will suggest a practical way to build it.',
   },
+  {
+    q: 'How many design revisions are included?',
+    a: 'Starter includes 2 design revisions, Business includes 3 and Premium includes 4. If you need more rounds, extra revisions can be quoted separately before any additional work begins.',
+  },
 ] as const;

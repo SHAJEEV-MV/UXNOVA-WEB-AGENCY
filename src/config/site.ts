@@ -29,10 +29,10 @@ export const nav = [
 export const headerCta = { label: 'Get a Free Demo', href: '/contact/' } as const;
 
 export const footerServices = [
-  { label: 'Website Design & Development', href: '/services/' },
-  { label: 'Web Application Development', href: '/services/' },
-  { label: 'AI & Business Automation', href: '/services/' },
-  { label: 'UI/UX Design', href: '/services/' },
+  { label: 'Website Design & Development', href: '/services/#website-design-development' },
+  { label: 'Web Application Development', href: '/services/#web-application-development' },
+  { label: 'AI & Business Automation', href: '/services/#ai-business-automation' },
+  { label: 'UI/UX Design', href: '/services/#ui-ux-design' },
 ] as const;
 
 export const footerLegal = [

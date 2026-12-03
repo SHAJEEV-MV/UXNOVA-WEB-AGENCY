@@ -1,0 +1,87 @@
+---
+import { Check, ArrowRight, MessageCircle } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+import { process, whyReasons } from '../../config/content';
+import { whatsappUrl } from '../../lib/whatsapp';
+
+const chapter = 'text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700';
+---
+
+<Section tone="surface" id="process" aria-labelledby="process-title">
+  <!-- Chapter 1: how we work -->
+  <SectionHeader
+    id="process-title"
+    eyebrow="01 · How we work"
+    title="From Idea to Launch. We Make It Simple."
+    description="A clear four-step process, so you always know what is happening and what comes next."
+  />
+
+  <ol class="mt-12 grid gap-10 md:mt-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 xl:mt-16">
+    {
+      process.map((s, i) => (
+        <li class="relative">
+          <div class="flex items-center gap-4" aria-hidden="true">
+            <span class="text-[2.75rem] font-extrabold leading-none tracking-[-0.04em] text-primary xl:text-[3.5rem]">{s.n}</span>
+            <span class:list={['h-px flex-1', i === process.length - 1 ? 'bg-transparent' : 'bg-gradient-to-r from-primary to-primary-200/40']}></span>
+          </div>
+          <h3 class="mt-5 text-[1.375rem] font-extrabold tracking-[-0.01em] text-navy">{s.title}</h3>
+          <p class="mt-2.5 max-w-[22rem] text-[0.9875rem] leading-relaxed text-ink-muted">{s.text}</p>
+          <p class="mt-5 flex items-start gap-2.5 border-t border-primary-100 pt-4 text-[0.9375rem] font-semibold leading-snug text-navy">
+            <Check class="mt-0.5 size-4 shrink-0 text-primary-700" stroke-width={2.5} aria-hidden="true" />
+            <span><span class="sr-only">You get: </span>{s.outcome}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- connecting thread -->
+  <div class="my-16 flex flex-col items-center md:my-20" aria-hidden="true">
+    <span class="h-14 w-px bg-gradient-to-b from-primary to-primary-200/30 md:h-20"></span>
+    <span class="size-2.5 rounded-full bg-primary ring-4 ring-primary-100"></span>
+  </div>
+
+  <!-- Chapter 2: what makes us different -->
+  <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16" aria-labelledby="why-title" role="group">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p class={chapter}>02 · What makes us different</p>
+      <h2 id="why-title" class="mt-4 max-w-[28rem] text-[2rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-navy md:text-[2.5rem]">
+        Why Businesses Choose UXNOVA.
+      </h2>
+      <p class="mt-5 max-w-[28rem] text-lead text-ink-muted">
+        We keep things simple: thoughtful design, clear pricing, solid technology and support you can reach when you need it.
+      </p>
+    </div>
+    <ul class="border-b border-primary-100">
+      {
+        whyReasons.map((r) => (
+          <li class="group/reason flex gap-5 border-t border-primary-100 py-7 transition-colors duration-300 md:gap-6 md:py-8">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white text-primary-700 ring-1 ring-primary-100 transition-colors duration-300 group-hover/reason:bg-primary group-hover/reason:text-white">
+              <r.icon class="size-5" stroke-width={1.75} aria-hidden="true" />
+            </span>
+            <div>
+              <h3 class="text-[1.25rem] font-extrabold tracking-[-0.01em] text-navy">{r.title}</h3>
+              <p class="mt-2 max-w-[32rem] text-[0.9875rem] leading-relaxed text-ink-muted">{r.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Chapter 3: the invitation -->
+  <div class="mt-16 rounded-3xl bg-white p-8 ring-1 ring-primary-100 md:mt-20 md:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
+    <div class="max-w-[36rem]">
+      <p class={chapter}>03 · Your next step</p>
+      <p class="mt-4 text-[1.625rem] font-extrabold leading-snug tracking-[-0.02em] text-navy md:text-[2rem]">
+        A clear process, clear pricing and a team you can reach. Let's talk about your project.
+      </p>
+    </div>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-0 lg:shrink-0">
+      <Button href="/contact/" size="lg">Get a Free Demo <ArrowRight class="size-5" aria-hidden="true" /></Button>
+      <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+    </div>
+  </div>
+</Section>

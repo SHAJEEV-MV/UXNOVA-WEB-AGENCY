@@ -4,10 +4,10 @@ import Hero from '../components/home/Hero.astro';
 import ValueProps from '../components/home/ValueProps.astro';
 import Services from '../components/home/Services.astro';
 import EduGrowth from '../components/home/EduGrowth.astro';
-import Process from '../components/home/Process.astro';
+import Story from '../components/home/Story.astro';
 import Portfolio from '../components/home/Portfolio.astro';
+import Proof from '../components/home/Proof.astro';
 import Pricing from '../components/home/Pricing.astro';
-import WhyUxnova from '../components/home/WhyUxnova.astro';
 import Faq from '../components/home/Faq.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import { faqs } from '../config/faq';
@@ -26,17 +26,17 @@ const faqSchema = {
 <BaseLayout
   wideHeader
   title="Website Design & Development in Kerala | UXNOVA"
-  description="UXNOVA is a digital agency in Kerala, India. Website design and development, web applications, UI/UX design and automation. Packages from ₹9,999."
+  description="UXNOVA designs and develops professional websites, web applications and AI-powered business automation to help businesses grow digitally."
   jsonLd={[faqSchema]}
 >
   <Hero />
   <ValueProps />
   <Services />
   <EduGrowth />
-  <Process />
+  <Story />
   <Portfolio />
+  <Proof />
   <Pricing />
-  <WhyUxnova />
   <Faq />
   <FinalCta />
 </BaseLayout>

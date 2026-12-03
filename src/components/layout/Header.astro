@@ -65,9 +65,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   <!-- Mobile menu panel -->
   <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-line bg-white shadow-[0_24px_40px_-24px_rgb(8_15_37/0.25)] lg:hidden">
-    <Container class="py-4">
+    <Container class="pb-6 pt-2">
       <nav aria-label="Mobile">
-        <ul class="flex flex-col">
+        <ul class="flex flex-col divide-y divide-line">
           {
             nav.map((item) => (
               <li>
@@ -75,19 +75,19 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   class:list={[
-                    'flex min-h-12 items-center justify-between rounded-md px-3 text-lg font-semibold',
-                    isActive(item.href) ? 'bg-primary-50 text-primary-700' : 'text-ink hover:bg-surface',
+                    'flex min-h-14 items-center justify-between px-2 text-[1.0625rem] font-semibold',
+                    isActive(item.href) ? 'text-primary-700' : 'text-ink hover:text-primary-700',
                   ]}
                 >
                   {item.label}
-                  <ArrowRight class="size-4 opacity-40" aria-hidden="true" />
+                  <ArrowRight class:list={['size-4', isActive(item.href) ? 'text-primary' : 'opacity-40']} aria-hidden="true" />
                 </a>
               </li>
             ))
           }
         </ul>
       </nav>
-      <Button href={headerCta.href} size="lg" full class="mt-4">
+      <Button href={headerCta.href} size="lg" full class="mt-5">
         {headerCta.label}
       </Button>
     </Container>
