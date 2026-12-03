@@ -25,10 +25,10 @@ const {
 } = Astro.props;
 ---
 
-<div class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center', className]}>
+<div class:list={['max-w-[42rem]', align === 'center' && 'mx-auto text-center', className]}>
   {eyebrow && <Eyebrow tone={tone === 'onDark' ? 'onDark' : 'primary'} class="mb-4">{eyebrow}</Eyebrow>}
   <Heading as={as} size={as === 'h1' ? 'h1' : 'h2'} tone={tone === 'onDark' ? 'light' : 'default'} id={id}>
     {title}
   </Heading>
-  {description && <Text size="lead" tone={tone === 'onDark' ? 'onDark' : 'muted'} class="mt-4">{description}</Text>}
+  {description && <Text size="lead" tone={tone === 'onDark' ? 'onDark' : 'muted'} class="mt-5">{description}</Text>}
 </div>

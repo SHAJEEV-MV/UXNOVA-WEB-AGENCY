@@ -1,6 +1,8 @@
 ---
+import { Check } from '@lucide/astro';
 import Section from '../ui/Section.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
+import Card from '../ui/Card.astro';
 import Heading from '../ui/Heading.astro';
 import Text from '../ui/Text.astro';
 import { process } from '../../config/content';
@@ -12,28 +14,53 @@ import { process } from '../../config/content';
     eyebrow="Our process"
     title="From Idea to Launch. We Make It Simple."
     description="A clear four-step process, so you always know what is happening and what comes next."
-    align="center"
   />
 
-  <ol class="relative mx-auto mt-14 grid max-w-xl gap-10 md:mt-16 lg:max-w-none lg:grid-cols-4 lg:gap-8">
-    <!-- connector line (desktop) -->
-    <div class="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-gradient-to-r from-primary-200 via-primary-300 to-primary-200 lg:block" aria-hidden="true"></div>
-    <!-- connector line (mobile) -->
-    <div class="pointer-events-none absolute bottom-8 left-8 top-8 w-px bg-gradient-to-b from-primary-200 via-primary-300 to-primary-200 lg:hidden" aria-hidden="true"></div>
-
+  <ol class="mt-12 grid gap-6 md:mt-14 lg:grid-cols-4 xl:mt-16">
     {
-      process.map((s) => (
-        <li class="relative flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
-          <div class="relative z-10 flex size-16 shrink-0 items-center justify-center rounded-full border border-primary-200 bg-white text-primary-700 shadow-card">
-            <s.icon class="size-7" aria-hidden="true" />
-            <span class="absolute -right-1 -top-1 flex size-7 items-center justify-center rounded-full bg-primary text-[0.6875rem] font-extrabold text-white ring-4 ring-surface">{s.n}</span>
-          </div>
-          <div class="pb-2 lg:mt-6">
-            <Heading as="h3" size="h3">{s.title}</Heading>
-            <Text size="small" class="mt-2 max-w-xs lg:mx-auto">{s.text}</Text>
-          </div>
-        </li>
-      ))
+      process.map((s, i) => {
+        const last = i === process.length - 1;
+        return (
+          <li class="relative pl-16 lg:pl-0 lg:pt-16">
+            {/* progress node */}
+            <span
+              class:list={[
+                'absolute left-0 top-6 z-10 flex size-11 items-center justify-center rounded-full text-sm font-extrabold ring-4 ring-surface lg:left-6 lg:top-0',
+                last ? 'bg-primary text-white shadow-[0_6px_16px_-4px_rgb(121_62_219/0.55)]' : 'border-2 border-primary bg-white text-primary-700',
+              ]}
+              aria-hidden="true"
+            >
+              {s.n}
+            </span>
+            {/* connector to the next step */}
+            {
+              !last && (
+                <>
+                  <span class="absolute left-[1.375rem] top-[4.25rem] h-[calc(100%-1.25rem)] w-0.5 bg-gradient-to-b from-primary to-primary-200 lg:hidden" aria-hidden="true" />
+                  <span class="absolute left-[4.25rem] top-[1.3125rem] hidden h-0.5 w-[calc(100%-1.25rem)] bg-gradient-to-r from-primary to-primary-200 lg:block" aria-hidden="true" />
+                </>
+              )
+            }
+            <Card as="div" class="flex h-full flex-col" padding="lg">
+              <div class="flex items-center justify-between">
+                <span class="flex size-12 items-center justify-center rounded-[0.85rem] bg-primary-50 text-primary-700"><s.icon class="size-6" aria-hidden="true" /></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-ink-subtle">Step {i + 1} of {process.length}</span>
+              </div>
+              <Heading as="h3" size="h3" class="mt-6">{s.title}</Heading>
+              <Text size="small" class="mt-2.5">{s.text}</Text>
+              <div class="mt-auto pt-6">
+                <div class="border-t border-line pt-4">
+                  <p class="text-xs font-bold uppercase tracking-wider text-primary-700">You get</p>
+                  <p class="mt-2 flex items-start gap-2.5 text-[0.9375rem] font-semibold leading-snug text-ink">
+                    <span class="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700"><Check class="size-3" stroke-width={3} aria-hidden="true" /></span>
+                    {s.outcome}
+                  </p>
+                </div>
+              </div>
+            </Card>
+          </li>
+        );
+      })
     }
   </ol>
 </Section>

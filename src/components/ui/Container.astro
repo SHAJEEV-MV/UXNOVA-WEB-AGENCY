@@ -9,7 +9,7 @@ const { size = 'default', as: Tag = 'div', class: className, ...rest } = Astro.p
 const widths = {
   narrow: 'max-w-3xl', // 768  – long-form reading
   default: 'max-w-[75rem]', // 1200 – standard sections
-  wide: 'max-w-[84rem]', // 1344 – hero / wide layouts
+  wide: 'max-w-[84rem] xl:px-10', // 1344 – homepage: header, hero and every section
 } as const;
 ---
 

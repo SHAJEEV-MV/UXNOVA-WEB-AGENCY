@@ -4,6 +4,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import FloatingWhatsApp from '../components/layout/FloatingWhatsApp.astro';
 import { site } from '../config/site';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -50,6 +51,7 @@ const fullTitle = title.includes('UXNOVA') ? title : `${title} | UXNOVA`;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#793edb" />
 

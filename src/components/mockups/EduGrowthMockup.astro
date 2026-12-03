@@ -1,73 +1,142 @@
 ---
-/** Admissions CRM dashboard for the EduGrowth section. Illustrative only: no real names or figures. */
-import { LayoutDashboard, Users, GraduationCap, ChartColumn, Settings, Search, Bell, Phone, CalendarCheck, Plus } from '@lucide/astro';
-import Sk from './Sk.astro';
-const cols = [
-  { t: 'New enquiry', n: 3, c: 'bg-primary' },
-  { t: 'Contacted', n: 2, c: 'bg-accent' },
-  { t: 'Counselling', n: 2, c: 'bg-[#f5a623]' },
-  { t: 'Admitted', n: 1, c: 'bg-success' },
+/**
+ * EduGrowth admissions dashboard (product concept). Pure HTML/CSS, decorative (aria-hidden).
+ * All names and figures are fictional SAMPLE data, labelled as such inside the window.
+ */
+import { LayoutDashboard, Users, GraduationCap, BookOpen, ChartColumn, Settings, Search, Bell, Plus, TrendingUp } from '@lucide/astro';
+
+const nav = [
+  { icon: LayoutDashboard, label: 'Dashboard' },
+  { icon: Users, label: 'Students' },
+  { icon: GraduationCap, label: 'Admissions', active: true },
+  { icon: BookOpen, label: 'Courses' },
+  { icon: ChartColumn, label: 'Reports' },
+  { icon: Settings, label: 'Settings' },
 ];
-const bars = [40, 62, 48, 78, 58, 90, 70, 84];
+const kpis = [
+  { label: 'Enquiries', value: '248', delta: '+12%' },
+  { label: 'Counselling', value: '86', delta: '+8%' },
+  { label: 'Admitted', value: '120', delta: '+15%' },
+  { label: 'Conversion', value: '48%', delta: '+4%' },
+];
+const status = {
+  New: 'bg-primary-50 text-primary-700',
+  Contacted: 'bg-[#f6e9ff] text-[#8a2fc4]',
+  Counselling: 'bg-[#fff3dc] text-[#8a5a00]',
+  Admitted: 'bg-[#e4f5ea] text-[#0f6b39]',
+} as const;
+const rows: { name: string; course: string; status: keyof typeof status; when: string }[] = [
+  { name: 'Anjali Menon', course: 'B.Com Finance', status: 'Counselling', when: 'Today' },
+  { name: 'Rahul Sharma', course: 'MBA', status: 'New', when: 'Today' },
+  { name: 'Fathima Nasrin', course: 'B.Sc Nursing', status: 'Admitted', when: 'Yesterday' },
+  { name: 'Arjun Krishnan', course: 'Plus Two Science', status: 'Contacted', when: 'Yesterday' },
+  { name: 'Meera Pillai', course: 'BCA', status: 'Admitted', when: '2 days ago' },
+  { name: 'Kiran Joseph', course: 'MCA', status: 'Contacted', when: '2 days ago' },
+  { name: 'Sana Rahman', course: 'B.Com Finance', status: 'New', when: '3 days ago' },
+];
+const funnel = [
+  { label: 'Enquiries', n: 248, w: 100 },
+  { label: 'Contacted', n: 190, w: 82 },
+  { label: 'Counselling', n: 150, w: 66 },
+  { label: 'Admitted', n: 120, w: 52 },
+];
+const initials = (n: string) => n.split(' ').map((p) => p[0]).join('');
 ---
 
-<div class="mk-stage aspect-[60/42] w-full" aria-hidden="true">
-  <div class="mk-root" style="--u:60">
-    <!-- App window -->
-    <div class="absolute inset-0 overflow-hidden rounded-[1.4em] border border-white/10 bg-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)]">
-      <div class="grid h-full grid-cols-[6.5em_1fr]">
+<div class="mk-stage aspect-[56/40] w-full" aria-hidden="true">
+  <div class="mk-root" style="--u:56">
+    <div class="absolute inset-0 overflow-hidden rounded-[1.2em] bg-white shadow-[0_2.4em_5em_-1.6em_rgb(0_0_0/0.75)] ring-1 ring-white/15">
+      <div class="grid h-full grid-cols-[10.5em_1fr]">
         <!-- sidebar -->
-        <div class="flex flex-col items-center gap-[1.1em] border-r border-line bg-surface py-[1.6em]">
-          <span class="flex size-[2.8em] items-center justify-center rounded-[0.8em] bg-primary text-white"><GraduationCap class="size-[1.6em]" /></span>
-          {
-            [LayoutDashboard, Users, CalendarCheck, ChartColumn, Settings].map((I, i) => (
-              <span class:list={['flex size-[2.6em] items-center justify-center rounded-[0.7em]', i === 1 ? 'bg-primary-100 text-primary-700' : 'text-ink-subtle']}><I class="size-[1.4em]" /></span>
-            ))
-          }
+        <div class="flex flex-col border-r border-line bg-surface px-[1em] py-[1.3em]">
+          <div class="flex items-center gap-[0.6em] px-[0.4em]">
+            <span class="flex size-[2.2em] items-center justify-center rounded-[0.6em] bg-primary text-white"><GraduationCap class="size-[1.3em]" /></span>
+            <span class="text-[1em] font-extrabold text-navy">EduGrowth</span>
+          </div>
+          <div class="mt-[1.6em] space-y-[0.3em]">
+            {
+              nav.map((n) => (
+                <div class:list={['flex items-center gap-[0.7em] rounded-[0.6em] px-[0.8em] py-[0.65em] text-[0.82em] font-semibold', n.active ? 'bg-white text-primary-700 shadow-card' : 'text-ink-muted']}>
+                  <n.icon class="size-[1.25em]" />{n.label}
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-auto rounded-[0.8em] bg-white p-[0.9em] ring-1 ring-line">
+            <p class="text-[0.72em] font-bold text-navy">Intake 2027</p>
+            <div class="mt-[0.5em] h-[0.45em] rounded-full bg-primary-100"><div class="h-full w-[68%] rounded-full bg-primary"></div></div>
+            <p class="mt-[0.5em] text-[0.68em] text-ink-muted">120 of 180 seats filled</p>
+          </div>
         </div>
 
         <!-- main -->
-        <div class="min-w-0 p-[1.8em]">
+        <div class="flex min-w-0 flex-col p-[1.5em]">
           <div class="flex items-center justify-between gap-[1em]">
             <div>
-              <p class="text-[1.4em] font-extrabold tracking-[-0.02em]">Admissions</p>
-              <p class="text-[0.8em] text-ink-muted">Enquiries to admissions, in one place</p>
+              <p class="text-[1.35em] font-extrabold tracking-[-0.02em] text-navy">Admissions</p>
+              <p class="text-[0.78em] text-ink-muted">Sample data · Enquiries to admissions in one place</p>
             </div>
-            <div class="flex items-center gap-[0.8em]">
-              <span class="flex h-[2.4em] w-[12em] items-center gap-[0.5em] rounded-full bg-surface px-[1em] text-ink-subtle ring-1 ring-line"><Search class="size-[1.1em]" /><Sk w={5} h={0.5} /></span>
-              <span class="flex size-[2.4em] items-center justify-center rounded-full bg-surface text-ink-muted ring-1 ring-line"><Bell class="size-[1.2em]" /></span>
-              <span class="flex items-center gap-[0.4em] rounded-full bg-primary px-[1.2em] py-[0.6em] text-[0.8em] font-bold text-white"><Plus class="size-[1.1em]" />New</span>
+            <div class="flex items-center gap-[0.7em]">
+              <span class="flex h-[2.3em] w-[11em] items-center gap-[0.5em] rounded-full bg-surface px-[0.9em] text-[0.78em] text-ink-subtle ring-1 ring-line"><Search class="size-[1.2em]" />Search students</span>
+              <span class="flex size-[2.3em] items-center justify-center rounded-full bg-surface text-ink-muted ring-1 ring-line"><Bell class="size-[1.1em]" /></span>
+              <span class="flex items-center gap-[0.35em] rounded-full bg-primary px-[1.1em] py-[0.6em] text-[0.78em] font-bold text-white"><Plus class="size-[1.1em]" />New enquiry</span>
             </div>
           </div>
 
-          <!-- pipeline -->
-          <div class="mt-[1.4em] grid grid-cols-4 gap-[1em]">
+          <!-- KPIs -->
+          <div class="mt-[1.2em] grid grid-cols-4 gap-[0.8em]">
             {
-              cols.map((col) => (
-                <div class="rounded-[0.9em] bg-surface p-[0.9em]">
-                  <div class="mb-[0.9em] flex items-center gap-[0.5em]"><span class:list={['size-[0.8em] rounded-full', col.c]}></span><span class="text-[0.78em] font-extrabold">{col.t}</span></div>
-                  <div class="space-y-[0.7em]">
-                    {Array.from({ length: col.n }, (_, i) => (
-                      <div class="rounded-[0.7em] border border-line bg-white p-[0.8em]">
-                        <Sk w={6.5} h={0.6} tone="dark" />
-                        <Sk w={4.5} h={0.45} class="mt-[0.45em]" />
-                        <div class="mt-[0.7em] flex items-center justify-between">
-                          <span class="size-[1.5em] rounded-full bg-primary-100"></span>
-                          {i === 0 && col.n > 1 ? <Phone class="size-[1.1em] text-primary-700" /> : <Sk w={2.4} h={0.4} />}
-                        </div>
-                      </div>
-                    ))}
+              kpis.map((k) => (
+                <div class="rounded-[0.8em] border border-line p-[0.8em]">
+                  <p class="text-[0.7em] font-semibold text-ink-muted">{k.label}</p>
+                  <div class="mt-[0.3em] flex items-baseline justify-between">
+                    <p class="text-[1.5em] font-extrabold leading-none text-navy">{k.value}</p>
+                    <span class="flex items-center gap-[0.2em] text-[0.68em] font-bold text-success"><TrendingUp class="size-[1.1em]" />{k.delta}</span>
                   </div>
                 </div>
               ))
             }
           </div>
 
-          <!-- analytics strip -->
-          <div class="mt-[1.2em] flex items-end gap-[1.6em] rounded-[0.9em] border border-line p-[1.1em]">
-            <div class="shrink-0 pb-[0.2em]"><p class="text-[0.85em] font-extrabold">Admissions analytics</p><Sk w={9} h={0.5} class="mt-[0.5em]" /></div>
-            <div class="flex h-[5em] flex-1 items-end gap-[0.7em]">
-              {bars.map((h, i) => <span class:list={['flex-1 rounded-t-[0.3em]', i === 5 ? 'bg-primary' : 'bg-primary-200']} style={`height:${h}%`}></span>)}
+          <!-- table + funnel -->
+          <div class="mt-[1em] grid min-h-0 flex-1 grid-cols-[1.55fr_1fr] gap-[0.9em]">
+            <div class="min-w-0 rounded-[0.8em] border border-line">
+              <div class="flex items-center justify-between border-b border-line px-[1em] py-[0.7em]">
+                <p class="text-[0.82em] font-extrabold text-navy">Recent enquiries</p>
+                <p class="text-[0.7em] font-semibold text-primary-700">View all</p>
+              </div>
+              <ul>
+                {
+                  rows.map((r) => (
+                    <li class="flex items-center gap-[0.7em] border-b border-line px-[1em] py-[0.5em] last:border-b-0">
+                      <span class="flex size-[2em] shrink-0 items-center justify-center rounded-full bg-primary-100 text-[0.7em] font-extrabold text-primary-800">{initials(r.name)}</span>
+                      <div class="min-w-0 flex-1">
+                        <p class="truncate text-[0.78em] font-bold leading-tight text-navy">{r.name}</p>
+                        <p class="text-[0.66em] text-ink-muted">{r.when}</p>
+                      </div>
+                      <span class="shrink-0 rounded-[0.4em] border border-line px-[0.6em] py-[0.2em] text-[0.64em] font-semibold text-ink-muted">{r.course}</span>
+                      <span class:list={['shrink-0 rounded-full px-[0.8em] py-[0.25em] text-[0.64em] font-bold', status[r.status]]}>{r.status}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div class="rounded-[0.8em] border border-line p-[1em]">
+              <p class="text-[0.82em] font-extrabold text-navy">Admissions funnel</p>
+              <div class="mt-[0.9em] space-y-[0.75em]">
+                {
+                  funnel.map((f, i) => (
+                    <div>
+                      <div class="flex justify-between text-[0.68em] font-semibold"><span class="text-ink-muted">{f.label}</span><span class="text-navy">{f.n}</span></div>
+                      <div class="mt-[0.3em] h-[1.35em] rounded-[0.35em] bg-primary-50">
+                        <div class:list={['h-full rounded-[0.35em]', ['bg-primary-200', 'bg-primary-300', 'bg-primary-500', 'bg-primary'][i]]} style={`width:${f.w}%`}></div>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+              <p class="mt-[0.8em] text-[0.64em] text-ink-muted">Enquiry to admission: <span class="font-bold text-navy">48%</span></p>
             </div>
           </div>
         </div>

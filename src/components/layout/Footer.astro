@@ -12,7 +12,7 @@ const linkClass =
 
 <footer class="border-t border-line bg-surface" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">UXNOVA site footer</h2>
-  <Container class="py-14 md:py-20">
+  <Container size={Astro.url.pathname === '/' ? 'wide' : 'default'} class="py-14 md:py-20">
     <div class="grid gap-12 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1.2fr_1.2fr] xl:gap-10">
       <!-- Brand -->
       <div class="max-w-sm md:col-span-2 xl:col-span-1">

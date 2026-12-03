@@ -69,19 +69,19 @@ export const eduGrowthFeatures = [
 ] as const;
 
 export const process = [
-  { n: '01', icon: Search, title: 'Discover', text: 'We understand your business, your customers and what the website needs to achieve.' },
-  { n: '02', icon: PenTool, title: 'Design', text: 'We create the visual experience and user journey, and refine it with your feedback.' },
-  { n: '03', icon: Code, title: 'Develop', text: 'We build, test and optimise the solution so it works well on every device.' },
-  { n: '04', icon: Rocket, title: 'Launch & Grow', text: 'We deploy your website and provide ongoing support as your business grows.' },
+  { n: '01', icon: Search, title: 'Discover', text: 'We understand your business, your customers and what the website needs to achieve.', outcome: 'A clear brief and an agreed scope.' },
+  { n: '02', icon: PenTool, title: 'Design', text: 'We create the visual experience and user journey, and refine it with your feedback.', outcome: 'Page designs you review and approve.' },
+  { n: '03', icon: Code, title: 'Develop', text: 'We build, test and optimise the solution so it works well on every device.', outcome: 'A tested build that works on every device.' },
+  { n: '04', icon: Rocket, title: 'Launch & Grow', text: 'We deploy your website and provide ongoing support as your business grows.', outcome: 'Your website live, with support after launch.' },
 ] as const;
 
 export const portfolio = [
-  { kind: 'site-edu', title: 'Education Institute Website', category: 'Website · Education', text: 'Course pages, admission enquiry and a clear path for parents and students.' },
-  { kind: 'site-corp', title: 'Corporate Business Website', category: 'Website · Business', text: 'A confident, credible online presence for a service business.' },
-  { kind: 'shop', title: 'E-commerce Website', category: 'Website · E-commerce', text: 'A clean product catalogue designed for easy browsing on mobile.' },
-  { kind: 'saas', title: 'SaaS Dashboard', category: 'Web App · SaaS', text: 'A calm, data-focused dashboard for day-to-day business tracking.' },
-  { kind: 'admissions', title: 'Admissions Management Interface', category: 'Web App · Education', text: 'Track every enquiry from first contact to admission in one place.' },
-  { kind: 'automation', title: 'Business Automation Interface', category: 'Automation', text: 'Visual workflows that route enquiries and trigger follow-ups.' },
+  { id: 'education-institute-website', kind: 'site-edu', title: 'Education Institute Website', category: 'Website · Education', text: 'Course pages, admission enquiry and a clear path for parents and students.' },
+  { id: 'corporate-business-website', kind: 'site-corp', title: 'Corporate Business Website', category: 'Website · Business', text: 'A confident, credible online presence for a service business.' },
+  { id: 'ecommerce-website', kind: 'shop', title: 'E-commerce Website', category: 'Website · E-commerce', text: 'A clean product catalogue designed for easy browsing on mobile.' },
+  { id: 'saas-dashboard', kind: 'saas', title: 'SaaS Dashboard', category: 'Web App · SaaS', text: 'A calm, data-focused dashboard for day-to-day business tracking.' },
+  { id: 'admissions-management-interface', kind: 'admissions', title: 'Admissions Management Interface', category: 'Web App · Education', text: 'Track every enquiry from first contact to admission in one place.' },
+  { id: 'business-automation-interface', kind: 'automation', title: 'Business Automation Interface', category: 'Automation', text: 'Visual workflows that route enquiries and trigger follow-ups.' },
 ] as const;
 
 export const whyReasons = [

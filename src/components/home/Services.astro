@@ -22,33 +22,39 @@ const wa = ['serviceWebsite', 'serviceWebApp', 'serviceAutomation', 'serviceUiux
     title="Digital Solutions Designed Around Your Business."
     description="From your first website to custom applications, we help you build a stronger digital presence, step by step."
   />
-  <Grid cols={2} as="ul" gap="lg" class="mt-12 md:mt-14">
+  <Grid cols={2} as="ul" gap="lg" class="mt-12 md:mt-14 xl:mt-16">
     {
       services.map((s, i) => (
         <li class="flex">
-          <Card as="article" padding="none" interactive class="flex w-full flex-col overflow-hidden">
-            <div class="aspect-[16/10] overflow-hidden border-b border-line">
-              <ConceptPreview kind={s.visual} />
+          <Card as="article" padding="none" interactive class="group/card flex w-full flex-col overflow-hidden">
+            <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-surface">
+              <div class="transition-transform duration-500 ease-out-soft group-hover/card:scale-[1.025]">
+                <ConceptPreview kind={s.visual} />
+              </div>
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface to-transparent" aria-hidden="true"></div>
             </div>
             <div class="flex flex-1 flex-col p-6 md:p-8">
               <div class="flex items-center gap-4">
                 <IconBox><s.icon class="size-6" /></IconBox>
-                <Heading as="h3" size="h3">{s.title}</Heading>
+                <Heading as="h3" size="h3" class="transition-colors duration-200 group-hover/card:text-primary-700">{s.title}</Heading>
               </div>
-              <Text class="mt-4">{s.text}</Text>
-              <ul class="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+              <Text class="mt-4 max-w-[34rem]">{s.text}</Text>
+              <ul class="mt-6 grid gap-x-8 gap-y-3 xl:grid-cols-2">
                 {
                   s.points.map((p) => (
-                    <li class="flex items-start gap-2.5 text-[0.9375rem] font-medium text-ink">
-                      <Check class="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <li class="flex items-start gap-3 text-[0.9375rem] leading-snug text-ink">
+                      <span class="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
+                        <Check class="size-3" stroke-width={3} aria-hidden="true" />
+                      </span>
                       {p}
                     </li>
                   ))
                 }
               </ul>
-              <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+              <div class="h-8 shrink-0" aria-hidden="true"></div>
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-5">
                 <TextLink href={`/services/#${s.id}`} arrow>Learn More<span class="sr-only"> about {s.title}</span></TextLink>
-                <TextLink href={whatsappUrl(wa[i])} class="text-ink-muted">Ask on WhatsApp<span class="sr-only"> about {s.title}</span></TextLink>
+                <TextLink href={whatsappUrl(wa[i])} class="text-sm text-ink-muted">Ask on WhatsApp<span class="sr-only"> about {s.title}</span></TextLink>
               </div>
             </div>
           </Card>

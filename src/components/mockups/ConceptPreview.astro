@@ -1,13 +1,12 @@
 ---
 /**
- * Small UI illustrations for service cards and portfolio concepts. Pure HTML/CSS, decorative.
- * Generic placeholder content only: these are CONCEPTS, never client work.
+ * UI illustrations for service cards and portfolio concepts. Pure HTML/CSS, decorative (aria-hidden).
+ * Sample wording only: these are CONCEPTS, never client work.
  */
 import {
   GraduationCap, BookOpen, Users, ShoppingCart, Search, Zap, Mail, MessageCircle, UserRoundPlus, Check,
-  LayoutDashboard, ChartColumn, Settings, Briefcase, ShieldCheck, Bell, MousePointer2,
+  LayoutDashboard, ChartColumn, Settings, Briefcase, ShieldCheck, Bell, MousePointer2, Headset, Star, TrendingUp,
 } from '@lucide/astro';
-import Sk from './Sk.astro';
 
 interface Props {
   kind: 'site-edu' | 'site-corp' | 'shop' | 'saas' | 'admissions' | 'automation' | 'uiux';
@@ -15,22 +14,23 @@ interface Props {
 }
 const { kind, class: className } = Astro.props;
 const chart = '0,34 12,28 24,31 36,20 48,24 60,12 72,16 84,6 96,9';
+const win = 'absolute inset-x-[4em] top-[4.5em] h-[40em] overflow-hidden rounded-t-[1.2em] border border-line bg-white shadow-float';
 ---
 
 <div class:list={['mk-stage aspect-[4/3] w-full overflow-hidden rounded-[inherit] bg-gradient-to-br from-primary-50 via-white to-primary-100/60', className]} aria-hidden="true">
   <div class="mk-root" style="--u:48">
     {/* ---------- Education website ---------- */}
     {kind === 'site-edu' && (
-      <div class="absolute inset-x-[4em] top-[4.5em] h-[40em] overflow-hidden rounded-t-[1.2em] border border-line bg-white shadow-float">
+      <div class={win}>
         <div class="flex items-center justify-between px-[2em] py-[1.2em]">
-          <span class="flex size-[2.2em] items-center justify-center rounded-[0.6em] bg-primary text-white"><GraduationCap class="size-[1.3em]" /></span>
-          <div class="flex items-center gap-[1.2em]"><Sk w={3} h={0.6} /><Sk w={3} h={0.6} /><Sk w={3} h={0.6} /></div>
+          <span class="flex items-center gap-[0.5em] text-[0.95em] font-extrabold text-navy"><span class="flex size-[1.9em] items-center justify-center rounded-[0.5em] bg-primary text-white"><GraduationCap class="size-[1.1em]" /></span>Greenfield College</span>
+          <div class="flex items-center gap-[1.2em] text-[0.72em] font-semibold text-ink-muted"><span>Courses</span><span>Admissions</span><span>Contact</span></div>
         </div>
         <div class="grid grid-cols-[1.2fr_1fr] gap-[1.5em] px-[2em]">
           <div>
-            <p class="text-[2.3em] font-extrabold leading-[1.08] tracking-[-0.03em]">Shape your future.</p>
-            <div class="mt-[0.8em] space-y-[0.4em]"><Sk w={16} h={0.6} /><Sk w={12} h={0.6} /></div>
-            <span class="mt-[1.2em] inline-block rounded-[0.6em] bg-primary px-[1.5em] py-[0.7em] text-[0.9em] font-bold text-white">Apply now</span>
+            <p class="text-[2.2em] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy">Shape your future.</p>
+            <p class="mt-[0.7em] max-w-[22em] text-[0.74em] leading-snug text-ink-muted">Degree and diploma programmes with admissions open for the new academic year.</p>
+            <span class="mt-[1.1em] inline-block rounded-[0.6em] bg-primary px-[1.5em] py-[0.7em] text-[0.82em] font-bold text-white">Apply now</span>
           </div>
           <div class="relative h-[11em] overflow-hidden rounded-[1em] bg-gradient-to-br from-primary to-accent">
             <span class="absolute -right-[1.5em] -top-[1.5em] size-[7em] rounded-full bg-white/15"></span>
@@ -38,42 +38,44 @@ const chart = '0,34 12,28 24,31 36,20 48,24 60,12 72,16 84,6 96,9';
           </div>
         </div>
         <div class="mt-[1.4em] grid grid-cols-3 gap-[0.9em] px-[2em]">
-          {[0, 1, 2].map(() => <div class="rounded-[0.8em] border border-line p-[0.9em]"><span class="mb-[0.6em] block size-[1.8em] rounded-[0.5em] bg-primary-50"></span><Sk w={5} h={0.55} tone="dark" /><Sk w={3.5} h={0.45} class="mt-[0.4em]" /></div>)}
+          {[['B.Com', '3 years'], ['BCA', '3 years'], ['MBA', '2 years']].map(([t, d]) => (
+            <div class="rounded-[0.8em] border border-line p-[0.9em]"><span class="mb-[0.6em] flex size-[1.9em] items-center justify-center rounded-[0.5em] bg-primary-50 text-primary-700"><BookOpen class="size-[1.1em]" /></span><p class="text-[0.85em] font-extrabold text-navy">{t}</p><p class="text-[0.68em] text-ink-muted">{d}</p></div>
+          ))}
         </div>
       </div>
     )}
 
     {/* ---------- Corporate website ---------- */}
     {kind === 'site-corp' && (
-      <div class="absolute inset-x-[4em] top-[4.5em] h-[40em] overflow-hidden rounded-t-[1.2em] border border-line bg-white shadow-float">
+      <div class={win}>
         <div class="flex items-center justify-between px-[2em] py-[1.2em]">
-          <span class="flex items-center gap-[0.5em]"><span class="size-[1.9em] rounded-[0.5em] bg-navy"></span><Sk w={5} h={0.7} tone="dark" /></span>
-          <div class="flex items-center gap-[1.2em]"><Sk w={3} h={0.6} /><Sk w={3} h={0.6} /><span class="rounded-full bg-primary px-[1.1em] py-[0.4em] text-[0.75em] font-bold text-white">Contact</span></div>
+          <span class="flex items-center gap-[0.5em] text-[0.95em] font-extrabold text-navy"><span class="size-[1.9em] rounded-[0.5em] bg-navy"></span>Northwind</span>
+          <div class="flex items-center gap-[1.2em] text-[0.72em] font-semibold text-ink-muted"><span>Services</span><span>About</span><span class="rounded-full bg-primary px-[1.1em] py-[0.4em] font-bold text-white">Contact</span></div>
         </div>
-        <div class="bg-navy px-[2em] py-[2.4em] text-white">
-          <p class="max-w-[22em] text-[2.1em] font-extrabold leading-[1.1] tracking-[-0.03em]">Solutions that move your business.</p>
+        <div class="bg-navy px-[2em] py-[2.2em] text-white">
+          <p class="max-w-[22em] text-[2.05em] font-extrabold leading-[1.1] tracking-[-0.03em]">Solutions that move your business.</p>
           <div class="mt-[1em] flex gap-[0.7em]"><span class="rounded-[0.6em] bg-primary px-[1.3em] py-[0.6em] text-[0.8em] font-bold">Get a quote</span><span class="rounded-[0.6em] border border-white/30 px-[1.3em] py-[0.6em] text-[0.8em] font-bold">Our services</span></div>
         </div>
         <div class="grid grid-cols-3 gap-[0.9em] p-[1.6em]">
-          {[Briefcase, ShieldCheck, Users].map((I) => <div class="rounded-[0.8em] border border-line p-[0.9em]"><span class="mb-[0.6em] flex size-[2em] items-center justify-center rounded-[0.5em] bg-primary-50 text-primary-700"><I class="size-[1.2em]" /></span><Sk w={5} h={0.55} tone="dark" /></div>)}
+          {[[Briefcase, 'Consulting'], [ShieldCheck, 'Compliance'], [Headset, 'Support']].map(([I, t]) => <div class="rounded-[0.8em] border border-line p-[0.9em]"><span class="mb-[0.6em] flex size-[2em] items-center justify-center rounded-[0.5em] bg-primary-50 text-primary-700"><I class="size-[1.2em]" /></span><p class="text-[0.82em] font-extrabold text-navy">{t}</p></div>)}
         </div>
       </div>
     )}
 
     {/* ---------- E-commerce ---------- */}
     {kind === 'shop' && (
-      <div class="absolute inset-x-[4em] top-[4.5em] h-[40em] overflow-hidden rounded-t-[1.2em] border border-line bg-white shadow-float">
+      <div class={win}>
         <div class="flex items-center gap-[1.2em] px-[1.8em] py-[1.2em]">
-          <Sk w={5} h={0.8} tone="dark" />
-          <span class="flex h-[2em] flex-1 items-center gap-[0.5em] rounded-full bg-surface px-[1em] text-ink-subtle ring-1 ring-line"><Search class="size-[1em]" /><Sk w={6} h={0.5} /></span>
+          <span class="text-[0.95em] font-extrabold text-navy">Loom &amp; Co.</span>
+          <span class="flex h-[2em] flex-1 items-center gap-[0.5em] rounded-full bg-surface px-[1em] text-[0.7em] text-ink-subtle ring-1 ring-line"><Search class="size-[1.3em]" />Search products</span>
           <span class="relative flex size-[2em] items-center justify-center text-ink"><ShoppingCart class="size-[1.4em]" /><span class="absolute -right-[0.1em] -top-[0.1em] size-[0.9em] rounded-full bg-primary"></span></span>
         </div>
         <div class="grid grid-cols-3 gap-[1em] px-[1.8em]">
-          {['from-primary-100 to-primary-200', 'from-accent/20 to-primary-100', 'from-primary-200 to-accent/30', 'from-primary-100 to-white', 'from-accent/25 to-primary-200', 'from-primary-50 to-primary-200'].map((g) => (
+          {[['Cotton kurta', '₹1,299', 'from-primary-100 to-primary-200'], ['Linen shirt', '₹1,599', 'from-accent/20 to-primary-100'], ['Silk scarf', '₹899', 'from-primary-200 to-accent/30'], ['Tote bag', '₹749', 'from-primary-100 to-white'], ['Wool shawl', '₹2,199', 'from-accent/25 to-primary-200'], ['Handloom set', '₹1,899', 'from-primary-50 to-primary-200']].map(([n, pr, g]) => (
             <div>
-              <div class:list={['h-[7em] rounded-[0.8em] bg-gradient-to-br', g]}></div>
-              <Sk w={6} h={0.55} tone="dark" class="mt-[0.7em]" />
-              <div class="mt-[0.5em] flex items-center justify-between"><Sk w={3} h={0.55} tone="primary" /><span class="flex size-[1.5em] items-center justify-center rounded-full bg-primary-50 text-primary-700"><Check class="size-[0.9em]" /></span></div>
+              <div class:list={['h-[6.4em] rounded-[0.8em] bg-gradient-to-br', g as string]}></div>
+              <p class="mt-[0.6em] text-[0.72em] font-bold text-navy">{n}</p>
+              <div class="mt-[0.3em] flex items-center justify-between"><span class="text-[0.72em] font-extrabold text-primary-700">{pr}</span><span class="flex size-[1.5em] items-center justify-center rounded-full bg-primary-50 text-primary-700"><ShoppingCart class="size-[0.85em]" /></span></div>
             </div>
           ))}
         </div>
@@ -89,13 +91,13 @@ const chart = '0,34 12,28 24,31 36,20 48,24 60,12 72,16 84,6 96,9';
             {[LayoutDashboard, ChartColumn, Users, Settings].map((I, i) => <span class:list={['flex size-[2.2em] items-center justify-center rounded-[0.6em]', i === 0 ? 'bg-white/15 text-white' : 'text-white/55']}><I class="size-[1.2em]" /></span>)}
           </div>
           <div class="p-[1.6em]">
-            <div class="flex items-center justify-between"><Sk w={8} h={0.9} tone="dark" /><span class="flex size-[2em] items-center justify-center rounded-full bg-primary-50 text-primary-700"><Bell class="size-[1.1em]" /></span></div>
-            <div class="mt-[1.2em] grid grid-cols-3 gap-[0.8em]">
-              {[0, 1, 2].map((i) => <div class="rounded-[0.7em] border border-line p-[0.8em]"><Sk w={3.5} h={0.45} /><Sk w={5} h={1.1} tone={i === 0 ? 'primary' : 'dark'} class="mt-[0.6em]" round={false} /></div>)}
+            <div class="flex items-center justify-between"><p class="text-[1.05em] font-extrabold text-navy">Overview</p><span class="flex size-[2em] items-center justify-center rounded-full bg-primary-50 text-primary-700"><Bell class="size-[1.1em]" /></span></div>
+            <div class="mt-[1.1em] grid grid-cols-3 gap-[0.8em]">
+              {[['Revenue', '₹4.2L'], ['Orders', '318'], ['Customers', '1,204']].map(([l, v], i) => <div class="rounded-[0.7em] border border-line p-[0.8em]"><p class="text-[0.66em] font-semibold text-ink-muted">{l}</p><p class:list={['mt-[0.3em] text-[1.35em] font-extrabold leading-none', i === 0 ? 'text-primary-700' : 'text-navy']}>{v}</p></div>)}
             </div>
             <div class="mt-[1em] rounded-[0.8em] border border-line p-[1em]">
-              <Sk w={6} h={0.6} tone="dark" />
-              <svg viewBox="0 0 96 40" class="mt-[0.8em] h-[9em] w-full" preserveAspectRatio="none">
+              <div class="flex items-center justify-between"><p class="text-[0.78em] font-extrabold text-navy">Revenue, last 8 weeks</p><span class="flex items-center gap-[0.25em] text-[0.66em] font-bold text-success"><TrendingUp class="size-[1.1em]" />+18%</span></div>
+              <svg viewBox="0 0 96 40" class="mt-[0.6em] h-[8em] w-full" preserveAspectRatio="none">
                 <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#793edb" stop-opacity=".28" /><stop offset="1" stop-color="#793edb" stop-opacity="0" /></linearGradient></defs>
                 <polygon points={`0,40 ${chart} 96,40`} fill="url(#g)" />
                 <polyline points={chart} fill="none" stroke="#793edb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
@@ -109,13 +111,17 @@ const chart = '0,34 12,28 24,31 36,20 48,24 60,12 72,16 84,6 96,9';
     {/* ---------- Admissions kanban ---------- */}
     {kind === 'admissions' && (
       <div class="absolute inset-x-[3em] top-[4.5em] h-[40em] overflow-hidden rounded-t-[1.2em] border border-line bg-white p-[1.6em] shadow-float">
-        <div class="flex items-center justify-between"><p class="text-[1.2em] font-extrabold">Admissions pipeline</p><span class="flex items-center gap-[0.4em] rounded-full bg-primary px-[1em] py-[0.4em] text-[0.75em] font-bold text-white"><UserRoundPlus class="size-[1.1em]" />Add</span></div>
-        <div class="mt-[1.2em] grid grid-cols-3 gap-[0.9em]">
-          {[['New', 3, 'bg-primary'], ['Counselling', 2, 'bg-accent'], ['Admitted', 1, 'bg-success']].map(([t, n, c]) => (
+        <div class="flex items-center justify-between"><p class="text-[1.1em] font-extrabold text-navy">Admissions pipeline</p><span class="flex items-center gap-[0.4em] rounded-full bg-primary px-[1em] py-[0.4em] text-[0.72em] font-bold text-white"><UserRoundPlus class="size-[1.1em]" />Add</span></div>
+        <div class="mt-[1.1em] grid grid-cols-3 gap-[0.9em]">
+          {[
+            ['New', 'bg-primary', [['Rahul S.', 'MBA'], ['Divya R.', 'BCA']]],
+            ['Counselling', 'bg-accent', [['Anjali M.', 'B.Com'], ['Nikhil P.', 'MCA']]],
+            ['Admitted', 'bg-success', [['Fathima N.', 'Nursing']]],
+          ].map(([t, c, cards]) => (
             <div class="rounded-[0.8em] bg-surface p-[0.8em]">
-              <div class="mb-[0.8em] flex items-center gap-[0.5em]"><span class:list={['size-[0.7em] rounded-full', c as string]}></span><span class="text-[0.8em] font-bold">{t}</span></div>
+              <div class="mb-[0.8em] flex items-center gap-[0.5em]"><span class:list={['size-[0.7em] rounded-full', c as string]}></span><span class="text-[0.78em] font-bold text-navy">{t}</span></div>
               <div class="space-y-[0.7em]">
-                {Array.from({ length: n as number }, () => <div class="rounded-[0.6em] border border-line bg-white p-[0.7em]"><Sk w={5.5} h={0.55} tone="dark" /><Sk w={3.8} h={0.45} class="mt-[0.45em]" /><div class="mt-[0.6em] flex items-center gap-[0.4em]"><span class="size-[1.3em] rounded-full bg-primary-100"></span><Sk w={2.4} h={0.4} /></div></div>)}
+                {(cards as string[][]).map(([n, course]) => <div class="rounded-[0.6em] border border-line bg-white p-[0.7em]"><p class="text-[0.76em] font-bold leading-tight text-navy">{n}</p><div class="mt-[0.5em] flex items-center gap-[0.4em]"><span class="size-[1.4em] rounded-full bg-primary-100"></span><span class="rounded-[0.35em] border border-line px-[0.5em] py-[0.1em] text-[0.62em] font-semibold text-ink-muted">{course}</span></div></div>)}
               </div>
             </div>
           ))}
@@ -130,29 +136,29 @@ const chart = '0,34 12,28 24,31 36,20 48,24 60,12 72,16 84,6 96,9';
           <path d="M14 10 C 24 10, 24 18, 34 18" fill="none" stroke="#bf9bee" stroke-width="0.35" stroke-dasharray="1 0.8" />
           <path d="M14 26 C 24 26, 24 18, 34 18" fill="none" stroke="#bf9bee" stroke-width="0.35" stroke-dasharray="1 0.8" />
         </svg>
-        <div class="absolute left-[3em] top-[5.5em] flex w-[15em] items-center gap-[0.8em] rounded-[1em] border border-line bg-white p-[1em] shadow-card"><span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-primary text-white"><Zap class="size-[1.5em]" /></span><div><p class="text-[0.7em] font-bold uppercase tracking-wider text-ink-subtle">Trigger</p><p class="text-[0.95em] font-extrabold">New enquiry</p></div></div>
-        <div class="absolute left-[3em] top-[21em] flex w-[15em] items-center gap-[0.8em] rounded-[1em] border border-line bg-white p-[1em] shadow-card"><span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-primary-50 text-primary-700"><Mail class="size-[1.5em]" /></span><div><p class="text-[0.7em] font-bold uppercase tracking-wider text-ink-subtle">Action</p><p class="text-[0.95em] font-extrabold">Send reply</p></div></div>
-        <div class="absolute right-[3em] top-[13em] flex w-[16em] items-center gap-[0.8em] rounded-[1em] border-2 border-primary bg-white p-[1em] shadow-lift"><span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-success text-white"><MessageCircle class="size-[1.5em]" /></span><div><p class="text-[0.7em] font-bold uppercase tracking-wider text-ink-subtle">Action</p><p class="text-[0.95em] font-extrabold">Notify team</p></div></div>
+        <div class="absolute left-[3em] top-[5.5em] flex w-[15em] items-center gap-[0.8em] rounded-[1em] border border-line bg-white p-[1em] shadow-card"><span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-primary text-white"><Zap class="size-[1.5em]" /></span><div><p class="text-[0.7em] font-bold uppercase tracking-wider text-ink-subtle">Trigger</p><p class="text-[0.95em] font-extrabold text-navy">New enquiry</p></div></div>
+        <div class="absolute left-[3em] top-[21em] flex w-[15em] items-center gap-[0.8em] rounded-[1em] border border-line bg-white p-[1em] shadow-card"><span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-primary-50 text-primary-700"><Mail class="size-[1.5em]" /></span><div><p class="text-[0.7em] font-bold uppercase tracking-wider text-ink-subtle">Action</p><p class="text-[0.95em] font-extrabold text-navy">Send reply</p></div></div>
+        <div class="absolute right-[3em] top-[13em] flex w-[16em] items-center gap-[0.8em] rounded-[1em] border-2 border-primary bg-white p-[1em] shadow-lift"><span class="flex size-[2.8em] items-center justify-center rounded-[0.7em] bg-success text-white"><MessageCircle class="size-[1.5em]" /></span><div><p class="text-[0.7em] font-bold uppercase tracking-wider text-ink-subtle">Action</p><p class="text-[0.95em] font-extrabold text-navy">Notify team</p></div></div>
       </div>
     )}
 
     {/* ---------- UI/UX design ---------- */}
     {kind === 'uiux' && (
       <div class="absolute inset-x-[4em] top-[4.5em] h-[40em] overflow-hidden rounded-t-[1.2em] border border-line bg-white p-[1.8em] shadow-float">
-        <div class="flex items-center justify-between"><Sk w={7} h={0.8} tone="dark" /><span class="flex items-center gap-[0.4em] text-[0.75em] font-bold text-primary-700"><MousePointer2 class="size-[1.1em]" />Design</span></div>
-        <div class="mt-[1.2em] grid grid-cols-[1fr_1.2fr] gap-[1.2em]">
+        <div class="flex items-center justify-between"><p class="text-[0.95em] font-extrabold text-navy">Design system</p><span class="flex items-center gap-[0.4em] text-[0.72em] font-bold text-primary-700"><MousePointer2 class="size-[1.1em]" />Components</span></div>
+        <div class="mt-[1.1em] grid grid-cols-[1fr_1.2fr] gap-[1.2em]">
           <div class="rounded-[0.8em] bg-surface p-[1em]">
-            <p class="text-[2.6em] font-extrabold leading-none text-ink">Aa</p>
-            <Sk w={6} h={0.5} class="mt-[0.8em]" />
-            <div class="mt-[1em] flex gap-[0.5em]">{['#793edb', '#b84aff', '#080f25', '#f7f3ff'].map((c) => <span class="size-[2.2em] rounded-full ring-1 ring-line" style={`background:${c}`}></span>)}</div>
+            <p class="text-[2.4em] font-extrabold leading-none text-ink">Aa</p>
+            <p class="mt-[0.6em] text-[0.68em] font-semibold text-ink-muted">Manrope · Bold</p>
+            <div class="mt-[0.9em] flex gap-[0.5em]">{['#793edb', '#b84aff', '#080f25', '#f7f3ff'].map((c) => <span class="size-[2em] rounded-full ring-1 ring-line" style={`background:${c}`}></span>)}</div>
           </div>
           <div class="space-y-[0.8em]">
-            <div class="flex gap-[0.6em]"><span class="rounded-[0.6em] bg-primary px-[1.3em] py-[0.6em] text-[0.8em] font-bold text-white">Button</span><span class="rounded-[0.6em] border border-line-strong px-[1.3em] py-[0.6em] text-[0.8em] font-bold">Outline</span></div>
-            <div class="rounded-[0.6em] border border-line px-[1em] py-[0.8em]"><Sk w={4} h={0.45} /><Sk w={9} h={0.6} tone="dark" class="mt-[0.5em]" /></div>
-            <div class="flex items-center gap-[0.6em]"><span class="h-[1.4em] w-[2.6em] rounded-full bg-primary p-[0.2em]"><span class="ml-auto block size-[1em] rounded-full bg-white"></span></span><Sk w={5} h={0.5} /></div>
+            <div class="flex gap-[0.6em]"><span class="rounded-[0.6em] bg-primary px-[1.3em] py-[0.6em] text-[0.78em] font-bold text-white">Button</span><span class="rounded-[0.6em] border border-line-strong px-[1.3em] py-[0.6em] text-[0.78em] font-bold text-navy">Outline</span></div>
+            <div class="rounded-[0.6em] border border-line px-[1em] py-[0.7em]"><p class="text-[0.62em] font-semibold text-ink-muted">Email</p><p class="mt-[0.2em] text-[0.8em] font-bold text-navy">you@example.com</p></div>
+            <div class="flex items-center gap-[0.6em]"><span class="h-[1.4em] w-[2.6em] rounded-full bg-primary p-[0.2em]"><span class="ml-auto block size-[1em] rounded-full bg-white"></span></span><span class="text-[0.72em] font-semibold text-ink-muted">Notifications</span></div>
           </div>
         </div>
-        <div class="mt-[1.2em] grid grid-cols-3 gap-[0.8em]">{[0, 1, 2].map(() => <div class="h-[5em] rounded-[0.8em] bg-gradient-to-br from-primary-50 to-primary-100"></div>)}</div>
+        <div class="mt-[1.1em] grid grid-cols-3 gap-[0.8em]">{[['Card', Star], ['Badge', Check], ['Input', Search]].map(([t, I]) => <div class="flex h-[5em] flex-col justify-end rounded-[0.8em] bg-gradient-to-br from-primary-50 to-primary-100 p-[0.8em]"><I class="mb-[0.4em] size-[1.3em] text-primary-700" /><p class="text-[0.68em] font-bold text-navy">{t}</p></div>)}</div>
       </div>
     )}
   </div>

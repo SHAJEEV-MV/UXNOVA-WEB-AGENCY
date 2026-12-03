@@ -3,8 +3,10 @@ import { ArrowRight, MessageCircle, Monitor, Zap, Globe, MapPin, Play, Sparkles 
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
-import HeroMockup from '../mockups/HeroMockup.astro';
 import { whatsappUrl } from '../../lib/whatsapp';
+
+// Rendered width: full width on mobile/tablet, roughly the right 55% of the hero on desktop.
+const heroSizes = '(min-width: 1024px) 56vw, calc(100vw - 2.5rem)';
 
 const highlights = [
   { icon: Monitor, label: 'Modern & Responsive Design' },
@@ -28,14 +30,14 @@ const highlights = [
     <path d="M1551 150C1420 160 1330 250 1350 380c20 130 120 190 201 200Z" fill="#c7a4ff" fill-opacity=".22" />
     <path d="M1551 230C1330 170 1080 250 980 470c-60 130-30 250 40 340" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" />
     <path d="M1551 300C1370 260 1170 330 1100 500" fill="none" stroke="#a97bf5" stroke-opacity=".25" stroke-width="1.5" />
-    <path d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150V1014Z" fill="url(#hero-wave)" />
-    <path d="M880 1014C1100 990 1330 950 1551 840V1014Z" fill="url(#hero-wave2)" />
-    <path d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" />
+    <path class="max-lg:hidden" d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150V1014Z" fill="url(#hero-wave)" />
+    <path class="max-lg:hidden" d="M880 1014C1100 990 1330 950 1551 840V1014Z" fill="url(#hero-wave2)" />
+    <path class="max-lg:hidden" d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" />
   </svg>
 
-  <Container size="wide" class="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,35rem)_1fr] lg:gap-0 lg:py-16 xl:px-10 xl:py-20">
-    <div class="relative z-10 max-w-[36rem]">
-      <p class="inline-flex items-center gap-2.5 rounded-full border border-primary-200/80 bg-white/85 py-2.5 pl-3.5 pr-5 text-[0.9375rem] font-bold text-primary-800 shadow-[0_6px_18px_-8px_rgb(76_44_140/0.35)] backdrop-blur">
+  <Container size="wide" class="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,35rem)_1fr] lg:gap-0 lg:gap-y-0 lg:py-16 xl:py-20">
+    <div class="relative z-10 max-w-[36rem] lg:col-start-1 lg:row-start-1">
+      <p class="inline-flex items-center gap-2.5 rounded-full border border-primary-200/80 bg-white/85 py-2.5 pl-3.5 pr-5 text-[0.9375rem] font-bold text-primary-800 max-[380px]:gap-2 max-[380px]:pr-4 max-[380px]:text-[0.8125rem] shadow-[0_6px_18px_-8px_rgb(76_44_140/0.35)] backdrop-blur">
         <Sparkles class="size-5 text-primary" aria-hidden="true" />
         Digital Design &amp; Technology Agency
       </p>
@@ -70,8 +72,30 @@ const highlights = [
           <span class="sr-only">(opens in a new tab)</span>
         </a>
       </p>
+    </div>
 
-      <ul class="mt-9 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 lg:w-[calc(100%+4.5rem)]">
+    <div class="relative mx-auto -my-4 w-full max-w-[44rem] md:-my-6 lg:my-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-auto lg:max-w-none lg:-mr-6 xl:-mr-[calc(max(0px,(100vw-84rem)/2)+2rem)]">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/hero/edugrowth-hero-640.avif 640w, /assets/hero/edugrowth-hero-960.avif 960w, /assets/hero/edugrowth-hero-1280.avif 1280w, /assets/hero/edugrowth-hero-1672.avif 1672w"
+          sizes={heroSizes}
+        />
+        <img
+          src="/assets/hero/edugrowth-hero-1280.webp"
+          srcset="/assets/hero/edugrowth-hero-640.webp 640w, /assets/hero/edugrowth-hero-960.webp 960w, /assets/hero/edugrowth-hero-1280.webp 1280w, /assets/hero/edugrowth-hero-1672.webp 1672w"
+          sizes={heroSizes}
+          width="1672"
+          height="941"
+          alt="EduGrowth admissions dashboard on a laptop and phone, with labels for Websites, Web Applications and Automation."
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="h-auto w-full object-contain"
+        />
+      </picture>
+    </div>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 lg:col-start-1 lg:row-start-2 lg:mt-9 lg:w-[calc(100%+4.5rem)]">
         {
           highlights.map((h) => (
             <li class="flex flex-col gap-2.5 text-[0.9375rem] font-medium leading-snug text-ink-muted sm:border-l sm:border-line-strong sm:px-4 sm:first:border-l-0 sm:first:pl-0">
@@ -81,10 +105,5 @@ const highlights = [
           ))
         }
       </ul>
-    </div>
-
-    <div class="relative mx-auto w-full max-w-[40rem] lg:-ml-16 lg:-mr-6 lg:max-w-none xl:-ml-24 xl:-mr-10 2xl:-mr-28">
-      <HeroMockup />
-    </div>
   </Container>
 </section>

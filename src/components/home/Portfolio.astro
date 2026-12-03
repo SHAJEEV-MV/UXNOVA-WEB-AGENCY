@@ -24,12 +24,12 @@ import { portfolio } from '../../config/content';
     <Button href="/portfolio/" variant="secondary" class="shrink-0 self-start whitespace-nowrap md:self-auto">View all work</Button>
   </div>
 
-  <Grid cols={3} as="ul" class="mt-12 md:mt-14">
+  <Grid cols={3} as="ul" gap="lg" class="mt-12 md:mt-14 xl:mt-16">
     {
       portfolio.map((p) => (
         <li class="flex">
           <Card as="article" padding="none" interactive class="group/card flex w-full flex-col overflow-hidden">
-            <div class="relative overflow-hidden border-b border-line">
+            <div class="relative aspect-[4/3] overflow-hidden border-b border-line">
               <div class="transition-transform duration-500 ease-out-soft group-hover/card:scale-[1.03]">
                 <ConceptPreview kind={p.kind} />
               </div>
@@ -37,10 +37,10 @@ import { portfolio } from '../../config/content';
             </div>
             <div class="flex flex-1 flex-col p-6">
               <p class="text-xs font-bold uppercase tracking-wider text-primary-700">{p.category}</p>
-              <Heading as="h3" size="h4" class="mt-2">{p.title}</Heading>
+              <Heading as="h3" size="h4" class="mt-2 md:min-h-[3.2rem] transition-colors duration-200 group-hover/card:text-primary-700">{p.title}</Heading>
               <Text size="small" class="mt-2">{p.text}</Text>
               <div class="mt-auto pt-5">
-                <TextLink href="/portfolio/" arrow>View Project<span class="sr-only">: {p.title}</span></TextLink>
+                <TextLink href={`/portfolio/#${p.id}`} arrow class="after:absolute after:inset-0 after:content-['']">View Project<span class="sr-only">: {p.title}</span></TextLink>
               </div>
             </div>
           </Card>

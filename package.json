@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "assets:logo": "node scripts/build-logo.mjs"
+    "assets:logo": "node scripts/build-logo.mjs",
+    "assets:hero": "node scripts/build-hero.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

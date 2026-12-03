@@ -3,7 +3,7 @@ import Container from './Container.astro';
 /** A full-width page band with consistent vertical rhythm. */
 interface Props {
   tone?: 'white' | 'surface' | 'navy';
-  size?: 'default' | 'narrow' | 'wide';
+  size?: 'auto' | 'default' | 'narrow' | 'wide';
   pad?: 'default' | 'tight' | 'none';
   id?: string;
   class?: string;
@@ -11,12 +11,15 @@ interface Props {
 }
 const {
   tone = 'white',
-  size = 'default',
+  size = 'auto',
   pad = 'default',
   id,
   class: className,
   ...rest
 } = Astro.props;
+
+// 'auto': the homepage uses the wide 1344px layout (same as header + hero); other pages keep the standard width.
+const resolved = size === 'auto' ? (Astro.url.pathname === '/' ? 'wide' : 'default') : size;
 
 const tones = {
   white: 'bg-white text-ink',
@@ -24,14 +27,14 @@ const tones = {
   navy: 'bg-navy text-white',
 } as const;
 const pads = {
-  default: 'py-16 md:py-20 xl:py-24',
+  default: 'py-16 md:py-24 xl:py-28',
   tight: 'py-10 md:py-14',
   none: '',
 } as const;
 ---
 
 <section id={id} class:list={[tones[tone], pads[pad], 'relative', className]} {...rest}>
-  <Container size={size}>
+  <Container size={resolved}>
     <slot />
   </Container>
 </section>
