@@ -7,6 +7,7 @@ const number = raw.replace(/\D/g, ''); // digits only, with country code
 
 export const whatsappMessages = {
   general: 'Hello UXNOVA, I would like to know more about your digital services.',
+  quote: 'Hello UXNOVA, I would like a free quote for my project.',
   starter: 'Hello UXNOVA, I am interested in the Starter website package priced at ₹9,999.',
   business: 'Hello UXNOVA, I am interested in the Business website package priced at ₹14,999.',
   premium: 'Hello UXNOVA, I am interested in the Premium website package priced at ₹24,999.',

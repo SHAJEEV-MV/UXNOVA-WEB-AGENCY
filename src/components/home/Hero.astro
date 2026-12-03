@@ -1,108 +1,64 @@
 ---
-import { ArrowRight, MessageCircle, Monitor, Zap, Globe, MapPin, Play, Sparkles } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import Container from '../ui/Container.astro';
-import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
 import { whatsappUrl } from '../../lib/whatsapp';
 
-// Rendered width: full width on mobile/tablet, roughly the right 55% of the hero on desktop.
-const heroSizes = '(min-width: 1024px) 56vw, calc(100vw - 2.5rem)';
-
-const highlights = [
-  { icon: Monitor, label: 'Modern & Responsive Design' },
-  { icon: Zap, label: 'Fast & Reliable' },
-  { icon: Globe, label: 'Malayalam & English Websites' },
-  { icon: MapPin, label: 'Based in Kerala, India' },
-];
+// Rendered width: full content width on mobile, about 55% of the hero on desktop.
+const heroSizes = '(min-width: 1024px) 55vw, calc(100vw - 2.5rem)';
 ---
 
-<section class="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#faf7ff] to-[#f1e9ff]" aria-labelledby="hero-title">
-  <!-- decorative background: soft swooshes, glow, bottom-right wave -->
-  <svg class="pointer-events-none absolute inset-0 -z-10 size-full" viewBox="0 0 1551 1014" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="hero-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b7bf0" stop-opacity=".30" /><stop offset="1" stop-color="#d9c2ff" stop-opacity=".10" /></linearGradient>
-      <linearGradient id="hero-wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3fdc" /><stop offset=".6" stop-color="#8f4cf0" /><stop offset="1" stop-color="#b562ff" /></linearGradient>
-      <linearGradient id="hero-wave2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b84aff" stop-opacity=".0" /><stop offset="1" stop-color="#c58bff" stop-opacity=".55" /></linearGradient>
-      <radialGradient id="hero-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9a6ff" stop-opacity=".55" /><stop offset="1" stop-color="#c9a6ff" stop-opacity="0" /></radialGradient>
-    </defs>
-    <ellipse cx="1090" cy="520" rx="620" ry="430" fill="url(#hero-glow)" />
-    <path d="M1010 70C930 170 820 230 790 330c-30 100 40 170 20 270l-60 80c150-30 300-110 360-260 50-130-10-230 110-330 30-30 90-60 160-60V0H1070Z" fill="url(#hero-band)" />
-    <path d="M1551 150C1420 160 1330 250 1350 380c20 130 120 190 201 200Z" fill="#c7a4ff" fill-opacity=".22" />
-    <path d="M1551 230C1330 170 1080 250 980 470c-60 130-30 250 40 340" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" />
-    <path d="M1551 300C1370 260 1170 330 1100 500" fill="none" stroke="#a97bf5" stroke-opacity=".25" stroke-width="1.5" />
-    <path class="max-lg:hidden" d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150V1014Z" fill="url(#hero-wave)" />
-    <path class="max-lg:hidden" d="M880 1014C1100 990 1330 950 1551 840V1014Z" fill="url(#hero-wave2)" />
-    <path class="max-lg:hidden" d="M700 1014C900 960 1100 960 1250 920c130-34 200-80 301-150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" />
-  </svg>
-
-  <Container size="wide" class="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,37rem)_1fr] lg:gap-0 lg:gap-y-0 lg:py-16 xl:py-20">
-    <div class="relative z-10 max-w-[36rem] lg:col-start-1 lg:row-start-1">
-      <p class="inline-flex items-center gap-2.5 rounded-full border border-primary-200/80 bg-white/85 py-2.5 pl-3.5 pr-5 text-[0.9375rem] font-bold text-primary-800 max-[380px]:gap-2 max-[380px]:pr-4 max-[380px]:text-[0.8125rem] shadow-[0_6px_18px_-8px_rgb(76_44_140/0.35)] backdrop-blur">
-        <Sparkles class="size-5 text-primary" aria-hidden="true" />
-        Digital Design &amp; Technology Agency
-      </p>
-
-      <h1 id="hero-title" class="mt-7 text-balance text-[2.125rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy sm:text-[2.75rem] lg:text-[2.875rem] xl:text-[3.25rem]">
-        We Design, Build &amp; Automate Digital Experiences That{' '}
-        <span class="bg-gradient-to-r from-primary-700 via-primary to-accent bg-clip-text text-transparent">Grow Businesses.</span>
+<section class="relative isolate overflow-hidden bg-gradient-to-b from-white to-surface" aria-labelledby="hero-title">
+  <Container size="wide" class="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:py-16 xl:py-20">
+    <div class="max-w-[36rem]">
+      <p class="text-sm font-bold uppercase tracking-[0.14em] text-primary-700">UXNOVA · Kerala, India</p>
+      <h1 id="hero-title" class="mt-5 text-balance text-[2.375rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-navy sm:text-[3rem] xl:text-[3.5rem]">
+        Digital experiences that <span class="text-primary">move your business forward.</span>
       </h1>
-
-      <p class="mt-6 max-w-[33rem] text-lead text-ink-muted">
-        From professional websites and web applications to intelligent business automation, we help businesses
-        work smarter and grow digitally.
+      <p class="mt-6 max-w-[32rem] text-lead text-ink-muted">
+        We design and build websites, web applications and AI automation for businesses, institutes and startups.
       </p>
-
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <Button href="/contact/" size="lg" class="sm:min-w-[16rem]">Get a Free Demo <ArrowRight class="size-5" aria-hidden="true" /></Button>
-        <Button href="#process" variant="secondary" size="lg" class="sm:min-w-[16rem]">
-          <span class="flex size-7 items-center justify-center rounded-full border-[1.5px] border-primary-700 text-primary-700"><Play class="size-3 fill-current" aria-hidden="true" /></span>
-          Watch How We Work
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <Button href={whatsappUrl('quote')} target="_blank" rel="noopener noreferrer" size="lg" class="sm:min-w-[14rem]">
+          Get a Free Quote <ArrowRight class="size-5" aria-hidden="true" />
+          <span class="sr-only">(opens WhatsApp in a new tab)</span>
         </Button>
+        <Button href="#portfolio" variant="secondary" size="lg" class="sm:min-w-[14rem]">View Our Work</Button>
       </div>
-      <p class="mt-5">
-        <a
-          href={whatsappUrl('general')}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group inline-flex min-h-11 items-center gap-2.5 text-[1rem] font-bold text-success underline decoration-success/30 underline-offset-[6px] transition-colors hover:decoration-success"
-        >
-          <MessageCircle class="size-6" aria-hidden="true" />
-          Prefer WhatsApp? Chat with us
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </p>
     </div>
 
-    <div class="relative lg:-top-12 lg:origin-[96%_50%] lg:scale-[1.05] xl:scale-[1.07] mx-auto -my-4 w-full max-w-[44rem] md:-my-6 lg:my-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-auto lg:max-w-none lg:-mr-6 xl:-mr-[calc(max(0px,(100vw-84rem)/2)+2rem)]">
+    <div class="mx-auto w-full max-w-[40rem] lg:max-w-none">
       <picture>
         <source
           type="image/avif"
-          srcset="/assets/hero/edugrowth-hero-640.avif 640w, /assets/hero/edugrowth-hero-960.avif 960w, /assets/hero/edugrowth-hero-1280.avif 1280w, /assets/hero/edugrowth-hero-1672.avif 1672w"
+          srcset="/assets/hero/uxnova-hero-devices-640.avif 640w, /assets/hero/uxnova-hero-devices-960.avif 960w, /assets/hero/uxnova-hero-devices-1280.avif 1280w, /assets/hero/uxnova-hero-devices-1448.avif 1448w"
           sizes={heroSizes}
         />
         <img
-          src="/assets/hero/edugrowth-hero-1280.webp"
-          srcset="/assets/hero/edugrowth-hero-640.webp 640w, /assets/hero/edugrowth-hero-960.webp 960w, /assets/hero/edugrowth-hero-1280.webp 1280w, /assets/hero/edugrowth-hero-1672.webp 1672w"
+          src="/assets/hero/uxnova-hero-devices-960.webp"
+          srcset="/assets/hero/uxnova-hero-devices-640.webp 640w, /assets/hero/uxnova-hero-devices-960.webp 960w, /assets/hero/uxnova-hero-devices-1280.webp 1280w, /assets/hero/uxnova-hero-devices-1448.webp 1448w"
           sizes={heroSizes}
-          width="1672"
-          height="941"
-          alt="EduGrowth admissions dashboard on a laptop and phone, with labels for Websites, Web Applications and Automation."
+          width="1448"
+          height="1086"
+          alt="A smiling professional beside a desktop monitor and a phone, both showing the same responsive UXNOVA website."
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="h-auto w-full object-contain"
+          class="hero-art h-auto w-full mix-blend-multiply"
         />
       </picture>
     </div>
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 lg:col-start-1 lg:row-start-2 lg:mt-9 lg:w-[calc(100%+4.5rem)]">
-        {
-          highlights.map((h) => (
-            <li class="flex flex-col gap-2.5 text-[0.9375rem] font-medium leading-snug text-ink-muted sm:border-l sm:border-line-strong sm:px-4 sm:first:border-l-0 sm:first:pl-0">
-              <h.icon class="size-8 text-primary" stroke-width={1.4} aria-hidden="true" />
-              <span>{h.label}</span>
-            </li>
-          ))
-        }
-      </ul>
   </Container>
 </section>
+
+<style>
+  /* Feathers the photo's outer edges so it melts into the lavender hero instead of ending at a hard box edge. */
+  .hero-art {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 97%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 6%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 97%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 6%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+</style>

@@ -26,7 +26,17 @@ export const nav = [
   { label: 'About', href: '/about/' },
 ] as const;
 
-export const headerCta = { label: 'Get a Free Demo', href: '/contact/' } as const;
+// Header navigation (homepage sections + Contact). Solutions and About stay reachable
+// from the footer, which still uses `nav` above.
+export const headerNav = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Work', href: '/#portfolio' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Contact', href: '/contact/' },
+] as const;
+
+export const headerCta = { label: 'Get a Free Quote', href: '/contact/' } as const;
 
 export const footerServices = [
   { label: 'Website Design & Development', href: '/services/#website-design-development' },

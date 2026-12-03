@@ -3,12 +3,13 @@ import { Menu, X, ArrowRight } from '@lucide/astro';
 import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
-import { nav, headerCta } from '../../config/site';
+import { headerNav as nav, headerCta } from '../../config/site';
 
 interface Props { wide?: boolean }
 const { wide = false } = Astro.props;
 const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+// In-page anchors (/#services …) are never "current page"; Contact is.
+const isActive = (href: string) => (href.includes('#') ? false : href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <header
