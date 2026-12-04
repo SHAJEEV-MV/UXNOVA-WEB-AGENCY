@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
+
+// No project images exist in the repo yet. `image` stays null until the owner supplies the originals.
+const projects = [
+  { title: 'Mobile Banking – Transaction Status', category: 'Fintech', details: ['UX Research', 'User Flows', 'UI Design'], image: null },
+  { title: 'Sabarimala Darshan Booking App', category: 'Consumer App', details: ['Research', 'User Flow', 'Wireframes', 'UI Design'], image: null },
+  { title: 'Home Tuition Management', category: 'SaaS', details: ['Google Sheets', 'WhatsApp', 'Glide App'], image: null },
+] as const;
+---
+
+<Section tone="white" pad="tight" aria-labelledby="projects-title" class="!pt-0">
+  <div class="border-t border-line pt-12 md:pt-16">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-12">
+      <div>
+        <p class="flex items-center gap-3 text-eyebrow font-bold uppercase text-primary-700">Portfolio <span class="h-px w-10 bg-primary-700/60" aria-hidden="true"></span></p>
+        <h2 id="projects-title" class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy md:text-[2.5rem]">Selected Projects</h2>
+        <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">A few of my recent end-to-end UX/UI projects.</p>
+        <Button href="/portfolio/" variant="secondary" class="mt-6 !border-primary !text-primary-700">View All Projects <ArrowUpRight class="size-4" aria-hidden="true" /></Button>
+      </div>
+      <ul class="grid gap-6 md:grid-cols-3">
+        {projects.map((p) => (
+          <li class="flex">
+            <article class="flex w-full flex-col">
+              <div class="grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-primary-50 px-4 text-center text-[0.8125rem] font-semibold text-ink-subtle">
+                {p.image ?? 'Project image to be added'}
+              </div>
+              <p class="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-primary-700">{p.category}</p>
+              <h3 class="mt-1 text-[1.125rem] font-extrabold leading-snug text-navy">{p.title}</h3>
+              <p class="mt-2 text-[0.9375rem] text-ink-muted">{p.details.join(' · ')}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>

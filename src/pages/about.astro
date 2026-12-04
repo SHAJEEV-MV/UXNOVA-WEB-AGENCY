@@ -12,6 +12,9 @@ import IconBox from '../components/ui/IconBox.astro';
 import Button from '../components/ui/Button.astro';
 import TextLink from '../components/ui/TextLink.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
+import Profile from '../components/about/Profile.astro';
+import Certifications from '../components/about/Certifications.astro';
+import SelectedProjects from '../components/about/SelectedProjects.astro';
 import Process from '../components/home/Process.astro';
 import FinalCta from '../components/home/FinalCta.astro';
 import { site } from '../config/site';
@@ -42,6 +45,10 @@ const audiences = ['Small and medium businesses', 'Educational institutions', 'C
     <Button href="/contact/" size="lg">Talk to us <ArrowRight class="size-5" aria-hidden="true" /></Button>
     <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
   </PageHero>
+
+  <Profile />
+  <Certifications />
+  <SelectedProjects />
 
   <Section aria-labelledby="story-title">
     <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">

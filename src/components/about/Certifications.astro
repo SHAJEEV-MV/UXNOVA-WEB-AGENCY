@@ -1,0 +1,95 @@
+---
+import { Calendar, ZoomIn } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+
+// `image` is only set when the original certificate file exists. Never recreate certificate artwork.
+const certs = [
+  {
+    id: 'mycaptain',
+    title: 'UI/UX & Creative Design Pro Course',
+    institution: 'MyCaptain',
+    duration: 'August 2024 – March 2025',
+    issued: 'Issued April 2025',
+    skills: 'Fundamentals of Design, Mobile Application Design, Designing for B2B Product.',
+    image: { base: '/assets/about/cert-mycaptain', w: [480, 960, 1800], large: 1800, ratio: [1600, 1187] },
+    alt: 'MyCaptain Certificate of Proficiency awarded to Shajeev M Venugopal for the UI/UX & Creative Design Pro Course',
+  },
+  {
+    id: 'msquare',
+    title: 'AI Automation Course',
+    institution: 'M Square Automation Solutions',
+    duration: 'August 14 – September 13, 2026',
+    issued: '',
+    skills: 'AI tools, AI automation, workflow design and real-world automation applications.',
+    image: { base: '/assets/about/cert-msquare', w: [480, 798], large: 798, ratio: [798, 562] },
+    alt: 'M Square Automation Certificate of Completion awarded to Shajeev MV for the AI Automation course',
+  },
+] as const;
+---
+
+<Section tone="white" pad="tight" aria-labelledby="certs-title" class="!pt-0">
+  <div class="border-t border-line pt-12 md:pt-16">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-12">
+      <div>
+        <p class="flex items-center gap-3 text-eyebrow font-bold uppercase text-primary-700">Certifications <span class="h-px w-10 bg-primary-700/60" aria-hidden="true"></span></p>
+        <h2 id="certs-title" class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy md:text-[2.5rem]">Professional Certifications</h2>
+        <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">Continuous learning to build better design and digital experiences.</p>
+      </div>
+      <ul class="grid gap-5 md:grid-cols-2" data-wa-avoid>
+        {certs.map((c) => (
+          <li class="flex">
+            <article class="flex w-full flex-col gap-5 rounded-2xl border border-line bg-surface/60 p-5 sm:flex-row sm:items-start md:flex-col xl:p-6">
+              <div class="w-full shrink-0 sm:w-48 md:w-full">
+                {c.image ? (
+                  <button type="button" data-cert-open={c.id} class="group block w-full overflow-hidden rounded-lg border border-line bg-white shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label={`View certificate: ${c.title}`}>
+                    <picture>
+                      <source type="image/avif" srcset={c.image.w.map((w) => `${c.image!.base}-${w}.avif ${w}w`).join(', ')} sizes="(min-width: 768px) 360px, 192px" />
+                      <source type="image/webp" srcset={c.image.w.map((w) => `${c.image!.base}-${w}.webp ${w}w`).join(', ')} sizes="(min-width: 768px) 360px, 192px" />
+                      <img src={`${c.image.base}-480.webp`} alt={c.alt} width={c.image.ratio[0]} height={c.image.ratio[1]} loading="lazy" decoding="async" class="block h-auto w-full" />
+                    </picture>
+                  </button>
+                ) : (
+                  <div class="grid aspect-[4/3] w-full place-items-center rounded-lg border border-dashed border-primary-300 bg-white px-3 text-center text-[0.8125rem] font-semibold text-ink-subtle">Certificate image to be added</div>
+                )}
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[1.25rem] font-extrabold leading-tight tracking-[-0.01em] text-navy">{c.title}</h3>
+                <p class="mt-1 text-[1rem] text-ink-muted">{c.institution}</p>
+                <p class="mt-3 flex items-start gap-2 text-[0.9375rem] font-medium text-navy"><Calendar class="mt-0.5 size-4 shrink-0 text-primary-700" aria-hidden="true" /><span>{c.duration}{c.issued && <span class="block text-ink-muted">{c.issued}</span>}</span></p>
+                <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted"><span class="font-semibold text-navy">Skills:</span> {c.skills}</p>
+                {c.image && (
+                  <button type="button" data-cert-open={c.id} class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md text-[0.9375rem] font-bold text-primary-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <ZoomIn class="size-4" aria-hidden="true" />View Certificate<span class="sr-only">: {c.title}</span>
+                  </button>
+                )}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  {certs.filter((c) => c.image).map((c) => (
+    <dialog id={`cert-${c.id}`} aria-label={c.title} class="m-auto w-[min(96vw,64rem)] max-w-none rounded-xl border-0 bg-white p-0 shadow-2xl backdrop:bg-navy/70">
+      <form method="dialog" class="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+        <p class="text-[1rem] font-bold text-navy">{c.title}</p>
+        <button class="min-h-11 rounded-md px-4 text-[0.9375rem] font-bold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary">Close</button>
+      </form>
+      <div class="max-h-[80vh] overflow-auto p-3">
+        <img src={`${c.image!.base}-${c.image!.large}.webp`} alt={c.alt} width={c.image!.ratio[0]} height={c.image!.ratio[1]} loading="lazy" class="block h-auto w-full" />
+      </div>
+    </dialog>
+  ))}
+</Section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cert-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelector<HTMLDialogElement>(`#cert-${btn.dataset.certOpen}`)?.showModal();
+    });
+  });
+  document.querySelectorAll<HTMLDialogElement>('dialog[id^="cert-"]').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+</script>

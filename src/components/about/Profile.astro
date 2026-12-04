@@ -1,0 +1,65 @@
+---
+import { Monitor, Layers, Code, Cpu } from '@lucide/astro';
+import Section from '../ui/Section.astro';
+
+const expertise = [
+  { icon: Monitor, label: 'UI/UX & Product Design' },
+  { icon: Layers, label: 'Branding & Creative Design' },
+  { icon: Code, label: 'Responsive Web Design' },
+  { icon: Cpu, label: 'AI Tools & Workflow Automation' },
+];
+const stats = [
+  { value: '15+', label: 'Years in Visual Design' },
+  { value: '3+', label: 'Years in UI/UX & Product Design' },
+];
+---
+
+<Section aria-labelledby="profile-title">
+  <div class="grid items-center gap-10 md:grid-cols-[minmax(0,15rem)_1fr] md:gap-12 lg:grid-cols-[minmax(0,19rem)_1fr_minmax(0,19rem)] lg:gap-14">
+    <div class="mx-auto w-full max-w-[16rem] md:max-w-none lg:max-w-[19rem]">
+      <picture>
+        <source type="image/avif" srcset="/assets/about/shajeev-profile-320.avif 320w, /assets/about/shajeev-profile-640.avif 640w, /assets/about/shajeev-profile-1000.avif 1000w" sizes="(min-width: 1024px) 19rem, 16rem" />
+        <source type="image/webp" srcset="/assets/about/shajeev-profile-320.webp 320w, /assets/about/shajeev-profile-640.webp 640w, /assets/about/shajeev-profile-1000.webp 1000w" sizes="(min-width: 1024px) 19rem, 16rem" />
+        <img
+          src="/assets/about/shajeev-profile-640.webp"
+          alt="Portrait of Shajeev M V, UI/UX and product designer, wearing a black polo shirt"
+          width="640"
+          height="640"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-square w-full rounded-full bg-[#F0E8FF] object-cover"
+        />
+      </picture>
+    </div>
+
+    <div class="md:col-start-2 lg:col-start-auto" data-wa-avoid>
+      <p class="flex items-center gap-3 text-eyebrow font-bold uppercase text-primary-700">About me <span class="h-px w-10 bg-primary-700/60" aria-hidden="true"></span></p>
+      <h2 id="profile-title" class="mt-4 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-navy md:text-[3.25rem]">Shajeev M V</h2>
+      <p class="mt-2 text-[1.5rem] font-bold leading-tight text-primary-700 md:text-[1.75rem]">UI/UX &amp; Product Designer</p>
+      <div class="mt-5 max-w-xl space-y-4 text-[1.0625rem] leading-relaxed text-ink-muted">
+        <p>I'm a design professional with 15+ years of experience in graphic and visual design, bringing a strong foundation in creativity, branding and visual communication to modern UI/UX and product design.</p>
+        <p>I combine design expertise, user-centered thinking and emerging AI technologies to create meaningful digital experiences.</p>
+      </div>
+      <dl class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+        {stats.map((s, i) => (
+          <div class:list={['flex items-center gap-3', i > 0 && 'sm:border-l sm:border-line sm:pl-8']}>
+            <dt class="text-[2.75rem] font-extrabold leading-none tracking-[-0.03em] text-primary-700">{s.value}</dt>
+            <dd class="max-w-[10rem] text-[1rem] leading-snug text-ink-muted">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="md:col-span-2 lg:col-span-1 lg:border-l lg:border-line lg:pl-10" data-wa-avoid>
+      <h3 class="text-[1.75rem] font-extrabold tracking-[-0.02em] text-navy">Expertise</h3>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        {expertise.map((e) => (
+          <li class="flex items-center gap-4">
+            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-700"><e.icon class="size-6" stroke-width={1.5} aria-hidden="true" /></span>
+            <span class="text-[1.0625rem] font-semibold text-navy">{e.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
