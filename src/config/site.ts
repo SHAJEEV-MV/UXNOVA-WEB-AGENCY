@@ -32,7 +32,7 @@ export const headerNav = [
   { label: 'Services', href: '/#services' },
   { label: 'Work', href: '/#portfolio' },
   { label: 'Pricing', href: '/#pricing' },
-  { label: 'Process', href: '/#process' },
+  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ] as const;
 
