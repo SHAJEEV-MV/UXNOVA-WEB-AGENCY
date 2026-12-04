@@ -18,7 +18,7 @@ const isActive = (href: string) => (href.includes('#') ? false : href === '/' ? 
 <header id="site-header" class="sticky top-0 z-50">
   <div id="header-pill" class="relative border-b border-primary-100/70 bg-white/90 shadow-[0_12px_32px_-22px_rgb(121_62_219/0.4)] backdrop-blur-xl transition-shadow duration-300 data-[scrolled=true]:shadow-[0_16px_36px_-18px_rgb(121_62_219/0.5)] supports-[backdrop-filter]:bg-white/80">
     <div class="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary-700 via-primary to-accent" aria-hidden="true"></div>
-    <div class="mx-auto flex h-16 w-full max-w-[88rem] items-center justify-between gap-4 px-5 md:h-[4.5rem] md:px-8 xl:h-20 xl:px-12">
+    <div class:list={['mx-auto flex h-16 w-full items-center justify-between gap-4 px-5 md:h-[4.5rem] md:px-8 xl:h-20', ['/', '/about/', '/about', '/contact/', '/contact'].includes(Astro.url.pathname) ? 'max-w-[84rem] xl:px-10' : 'max-w-[75rem]']}>
       <Logo variant="header" />
 
       <div class="flex items-center gap-4 xl:gap-8">

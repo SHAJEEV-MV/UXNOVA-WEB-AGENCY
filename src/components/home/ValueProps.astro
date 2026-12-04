@@ -1,43 +1,57 @@
 ---
-import { Palette, Code, Workflow, IndianRupee } from '@lucide/astro';
+import { Brush, Code, Settings, Layers, ArrowRight } from '@lucide/astro';
 import Section from '../ui/Section.astro';
-import Eyebrow from '../ui/Eyebrow.astro';
+import Button from '../ui/Button.astro';
 
 // Homepage wording for this section (kept local so other pages that use `valueProps` are unaffected).
 const items = [
-  { icon: Palette, title: 'Professional Design', text: 'Clear, modern interfaces that create a strong first impression and build trust with your customers.' },
-  { icon: Code, title: 'Modern Development', text: 'Fast, responsive websites and applications built for usability and maintainability.' },
-  { icon: Workflow, title: 'Smart Automation', text: 'Reduce repetitive work with enquiry handling, follow-ups and intelligent business workflows.' },
-  { icon: IndianRupee, title: 'Affordable Digital Solutions', text: 'Practical digital solutions with clear project scopes and pricing designed for growing businesses.' },
+  { icon: Brush, title: 'Professional Design', text: 'Clean, modern interfaces that create a strong first impression.' },
+  { icon: Code, title: 'Modern Development', text: 'Fast, responsive websites and web apps built for real business needs.' },
+  { icon: Settings, title: 'Smart Automation', text: 'Reduce repetitive work with simple and effective workflows.' },
+  { icon: Layers, title: 'Affordable Digital Solutions', text: 'Practical, business-focused solutions with clear scope and pricing.' },
 ] as const;
 ---
 
-<Section tone="navy" aria-labelledby="why-title">
-  <div class="grid gap-12 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-20">
-    <div data-wa-avoid class="lg:col-span-5 lg:self-start">
-      <Eyebrow tone="onDark">Why UXNOVA</Eyebrow>
-      <h2 id="why-title" class="mt-5 text-balance text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.75rem] xl:w-[calc(100%+3rem)] xl:text-[3rem]">
-        <span class="xl:whitespace-nowrap">One creative partner.</span> <span class="text-primary">Everything digital.</span>
-      </h2>
-      <p class="mt-6 max-w-[28rem] text-lead text-white/75">
-        One team for design, development and automation, helping your business build a stronger digital presence.
+<Section tone="navy" aria-labelledby="why-title" class="relative isolate overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute -right-32 -top-32 size-[30rem] rounded-full bg-white/10 blur-[110px]"></div>
+    <div class="absolute -bottom-40 -left-24 size-[28rem] rounded-full bg-accent/25 blur-[120px]"></div>
+  </div>
+
+  <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-x-12 xl:gap-x-16">
+    <div data-wa-avoid class="lg:col-span-6">
+      <p class="flex items-center gap-4 text-[0.9375rem] font-bold uppercase tracking-[0.12em] text-white">
+        <span class="h-0.5 w-12 bg-white" aria-hidden="true"></span>
+        Why UXNOVA
       </p>
+      <h2 id="why-title" class="mt-7 text-balance text-[2.25rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-[2.75rem] xl:text-[3.5rem]">
+        <span class="block xl:whitespace-nowrap">One Creative Partner.</span>
+        <span class="block text-white/70">Everything Digital.</span>
+      </h2>
+      <p class="mt-7 max-w-[30rem] text-lead text-white/90">
+        A single team for design, development and automation, helping your business build a stronger digital presence.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <Button href="/contact/" variant="light" size="lg" class="rounded-full! text-primary-700">
+          Work With UXNOVA
+          <ArrowRight class="size-5 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true" />
+        </Button>
+        <Button href="/#portfolio" variant="outlineLight" size="lg" class="rounded-full! border-2 border-white text-white">
+          View Our Work
+        </Button>
+      </div>
     </div>
 
-    <ul class="grid items-start gap-4 sm:grid-cols-2 sm:gap-5 lg:col-span-7">
+    <ul class="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:col-span-6">
       {
-        items.map((v, i) => (
-          <li class:list={[i % 2 === 1 && 'sm:mt-12']}>
-            <article data-wa-avoid class="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition-[background-color,border-color,transform] duration-300 ease-out-soft hover:-translate-y-1 hover:border-primary/70 hover:bg-white/[0.06] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 xl:p-8">
-              <span class="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent via-primary to-transparent transition-transform duration-500 ease-out-soft group-hover:scale-x-100 motion-reduce:transition-none" aria-hidden="true" />
-              <span class="pointer-events-none absolute right-5 top-3 select-none text-[4.5rem] font-extrabold leading-none tracking-[-0.05em] text-white/[0.07] transition-colors duration-300 group-hover:text-accent/25 xl:text-[5.25rem]" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
+        items.map((v) => (
+          <li>
+            <article data-wa-avoid class="group h-full rounded-[1.75rem] bg-white p-6 shadow-[0_20px_40px_-20px_rgba(8,15,37,0.55)] transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-[0_28px_48px_-20px_rgba(8,15,37,0.65)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7">
+              <span class="flex size-14 items-center justify-center rounded-2xl bg-primary-50 text-primary">
+                <v.icon class="size-7" stroke-width={1.75} aria-hidden="true" />
               </span>
-              <span class="relative flex size-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-accent transition-colors duration-300 group-hover:border-accent/60 group-hover:bg-accent/10">
-                <v.icon class="size-6" stroke-width={1.5} aria-hidden="true" />
-              </span>
-              <h3 class="relative mt-7 text-[1.25rem] font-bold leading-snug tracking-[-0.015em] text-white xl:text-[1.375rem]">{v.title}</h3>
-              <p class="relative mt-3 text-[1rem] leading-relaxed text-white/70">{v.text}</p>
+              <h3 class="mt-6 text-[1.25rem] font-extrabold leading-snug tracking-[-0.015em] text-navy">{v.title}</h3>
+              <p class="mt-2 text-[1rem] leading-relaxed text-ink-muted">{v.text}</p>
             </article>
           </li>
         ))

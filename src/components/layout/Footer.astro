@@ -14,7 +14,7 @@ const tagline = site.tagline.replace(/\.\s*/g, ' · ').replace(/ · $/, '');
 
 <footer class="bg-gradient-to-b from-surface to-white" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">UXNOVA site footer</h2>
-  <Container size={Astro.url.pathname === '/' ? 'wide' : 'default'} class="py-14 md:py-16">
+  <Container size={['/', '/about/', '/about', '/contact/', '/contact'].includes(Astro.url.pathname) ? 'wide' : 'default'} class="py-14 md:py-16">
     <div data-wa-avoid class="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-y-12 xl:grid-cols-[1.35fr_0.8fr_1.1fr_1.1fr] xl:gap-0">
       <!-- Brand -->
       <div class="col-span-2 max-w-sm xl:col-span-1 xl:border-r xl:border-line xl:pr-10">
