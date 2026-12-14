@@ -1,0 +1,92 @@
+---
+import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../ui/PageHero.astro';
+import Section from '../ui/Section.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Heading from '../ui/Heading.astro';
+import Text from '../ui/Text.astro';
+import Card from '../ui/Card.astro';
+import Button from '../ui/Button.astro';
+import Pricing from '../home/Pricing.astro';
+import FinalCta from '../home/FinalCta.astro';
+import { whatsappUrl } from '../../lib/whatsapp';
+import { breadcrumbSchema } from '../../lib/seo';
+import { site } from '../../config/site';
+import { cities } from '../../config/cities';
+
+const { slug } = Astro.props as { slug: string };
+const city = cities.find((c) => c.slug === slug)!;
+const path = `/website-design-${city.slug}/`;
+const crumbs = [{ label: `Website Design in ${city.name}`, href: path }];
+const others = cities.filter((c) => c.slug !== city.slug);
+
+const included = [
+  'Custom design that looks good on phones, tablets and computers',
+  'WhatsApp button so customers can contact you in one tap',
+  'Google Maps and location details for local customers',
+  `Basic SEO setup so people searching in ${city.name} can find you`,
+  'Fast loading pages and a clear enquiry form',
+];
+const faqs = [
+  { q: 'Can we talk in Malayalam?', a: 'Yes. We work in Malayalam and English, on WhatsApp, phone or in person.' },
+  city.faqExtra,
+  { q: 'How much does a website cost?', a: 'Packages start from ₹9,999. Domain and hosting are charged separately. We send a clear quotation before any work begins.' },
+  { q: 'How do I start?', a: 'Message us on WhatsApp with a few lines about your business. We reply with ideas and a free demo.' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${site.name} Website Design in ${city.name}`,
+  url: new URL(path, site.url).toString(),
+  description: `Website design and development for businesses in ${city.name}, Malappuram district, Kerala.`,
+  areaServed: [{ '@type': 'City', name: city.name }, { '@type': 'AdministrativeArea', name: 'Malappuram district' }],
+  provider: { '@type': 'Organization', name: site.name, url: site.url },
+};
+---
+
+<BaseLayout title={`Website Design in ${city.name}, Malappuram | UXNOVA`} description={city.desc} jsonLd={[breadcrumbSchema(crumbs), schema]}>
+  <PageHero eyebrow={city.eyebrow} title={`Website Design in ${city.name}`} description={city.intro} crumbs={crumbs}>
+    <Button href={whatsappUrl('general')} variant="whatsapp" size="lg"><MessageCircle class="size-5" aria-hidden="true" />Chat on WhatsApp</Button>
+    <Button href="/pricing/" size="lg" variant="secondary">See packages <ArrowRight class="size-5" aria-hidden="true" /></Button>
+  </PageHero>
+
+  <Section aria-labelledby="who-title">
+    <SectionHeader id="who-title" eyebrow="Who we help" title="Websites for local businesses." description={city.who} />
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {city.businesses.map((b) => (
+        <li><Card padding="md"><p class="flex items-start gap-3 font-semibold text-ink"><span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700"><Check class="size-3.5" aria-hidden="true" /></span>{b}</p></Card></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="surface" aria-labelledby="included-title">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div>
+        <Heading as="h2" size="h2" id="included-title">What your website includes</Heading>
+        <Text class="mt-4">Every package is built around what a local business needs. See the exact list for each package on the pricing page.</Text>
+      </div>
+      <ul class="space-y-3">
+        {included.map((t) => (
+          <li class="flex items-start gap-3 text-[0.9375rem] text-ink"><span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700"><Check class="size-3.5" aria-hidden="true" /></span>{t}</li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Pricing />
+
+  <Section aria-labelledby="faq-title">
+    <SectionHeader id="faq-title" eyebrow="Questions" title={`Common questions from ${city.name} businesses.`} />
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {faqs.map((f) => (
+        <Card padding="lg"><Heading as="h3" size="h4">{f.q}</Heading><Text class="mt-2">{f.a}</Text></Card>
+      ))}
+    </div>
+    <p class="mt-8 text-sm text-ink-muted">
+      Also serving: {others.map((o, i) => (<><a href={`/website-design-${o.slug}/`} class="font-semibold text-primary-700 hover:underline">{o.name}</a>{i < others.length - 1 ? ', ' : ''}</>))}
+    </p>
+  </Section>
+
+  <FinalCta />
+</BaseLayout>
