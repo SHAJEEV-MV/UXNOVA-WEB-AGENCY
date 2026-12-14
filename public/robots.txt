@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /design-system/
+Disallow: /api/
+
+Sitemap: https://uxnova.in/sitemap-index.xml

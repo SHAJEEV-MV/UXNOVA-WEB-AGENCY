@@ -1,0 +1,4 @@
+# Send www.uxnova.in to https://uxnova.in (one canonical host, permanent redirect)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.uxnova\.in$ [NC]
+RewriteRule ^(.*)$ https://uxnova.in/$1 [R=301,L]
