@@ -14,7 +14,10 @@ export const site = {
   // Add real values here when confirmed. Empty = not shown on the site.
   // Placeholder confirmed by owner. Mailbox/delivery NOT yet verified: do not wire up email sending until confirmed.
   email: 'hello@uxnova.in',
-  social: [] as { label: string; href: string }[],
+  social: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shajeevmv/' },
+    { label: 'Behance', href: 'https://www.behance.net/shajimecheri' },
+  ] as { label: string; href: string }[],
 } as const;
 
 export const nav = [

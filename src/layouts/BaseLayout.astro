@@ -31,6 +31,7 @@ const organization = {
   slogan: site.positioning,
   areaServed: { '@type': 'AdministrativeArea', name: 'Kerala, India' },
   address: { '@type': 'PostalAddress', addressRegion: 'Kerala', addressCountry: 'IN' },
+  ...(site.social.length > 0 && { sameAs: site.social.map((s) => s.href) }),
 };
 const website = {
   '@context': 'https://schema.org',
