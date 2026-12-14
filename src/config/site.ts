@@ -46,6 +46,7 @@ export const footerServices = [
   { label: 'Web Application Development', href: '/services/#web-application-development' },
   { label: 'AI & Business Automation', href: '/services/#ai-business-automation' },
   { label: 'UI/UX Design', href: '/services/#ui-ux-design' },
+  { label: 'Website Design in Perinthalmanna', href: '/website-design-perinthalmanna/' },
 ] as const;
 
 export const footerLegal = [
