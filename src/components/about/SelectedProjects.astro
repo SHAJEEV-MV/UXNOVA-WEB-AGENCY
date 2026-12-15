@@ -3,11 +3,12 @@ import { ArrowUpRight } from '@lucide/astro';
 import Section from '../ui/Section.astro';
 import Button from '../ui/Button.astro';
 
-// No project images exist in the repo yet. `image` stays null until the owner supplies the originals.
+// Self-initiated concept projects (not client work). Images are built by scripts/build-projects.mjs.
 const projects = [
-  { title: 'Mobile Banking – Transaction Status', category: 'Fintech', details: ['UX Research', 'User Flows', 'UI Design'], image: null },
-  { title: 'Sabarimala Darshan Booking App', category: 'Consumer App', details: ['Research', 'User Flow', 'Wireframes', 'UI Design'], image: null },
-  { title: 'Home Tuition Management', category: 'SaaS', details: ['Google Sheets', 'WhatsApp', 'Glide App'], image: null },
+  { title: 'TradeScope: Trading Analytics Dashboard', category: 'Fintech', img: 'tradescope', alt: 'TradeScope trading analytics dashboard on desktop and mobile, dark theme', details: ['Desk Research', 'Wireframes', 'Design System', 'Prototype'] },
+  { title: 'Mobile Checkout UX Audit: Snitch', category: 'E-commerce', img: 'snitch-audit', alt: 'Annotated UX audit of a mobile checkout with three redesigned screens', details: ['UX Audit', 'Heuristic Review', 'Redesigned Screens'] },
+  { title: 'Fernly: Onboarding & Subscription Flow', category: 'Fintech', img: 'fernly', alt: 'Three mobile screens: onboarding, personal savings plan and subscription paywall', details: ['Onboarding', 'Paywall', 'Flow Diagram'] },
+  { title: 'Mobile Banking: Transaction Status', category: 'Fintech', img: 'mobile-banking', alt: 'Mobile banking concept showing a successful transaction status screen', details: ['UX Research', 'User Flows', 'UI Design'] },
 ] as const;
 ---
 
@@ -17,17 +18,19 @@ const projects = [
       <div>
         <p class="flex items-center gap-3 text-eyebrow font-bold uppercase text-primary-700">Portfolio <span class="h-px w-10 bg-primary-700/60" aria-hidden="true"></span></p>
         <h2 id="projects-title" class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy md:text-[2.5rem]">Selected Projects</h2>
-        <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">A few of my recent end-to-end UX/UI projects.</p>
+        <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">A few of my recent UX/UI concept projects.</p>
         <Button href="/portfolio/" variant="secondary" class="mt-6 !border-primary !text-primary-700">View All Projects <ArrowUpRight class="size-4" aria-hidden="true" /></Button>
       </div>
-      <ul class="grid gap-6 md:grid-cols-3">
+      <ul class="grid gap-6 sm:grid-cols-2">
         {projects.map((p) => (
           <li class="flex">
             <article class="flex w-full flex-col">
-              <div class="grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-primary-50 px-4 text-center text-[0.8125rem] font-semibold text-ink-subtle">
-                {p.image ?? 'Project image to be added'}
-              </div>
-              <p class="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-primary-700">{p.category}</p>
+              <picture class="block overflow-hidden rounded-xl bg-primary-50">
+                <source type="image/avif" srcset={`/assets/work/project-${p.img}-320.avif 320w, /assets/work/project-${p.img}-640.avif 640w`} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 92vw" />
+                <source type="image/webp" srcset={`/assets/work/project-${p.img}-320.webp 320w, /assets/work/project-${p.img}-640.webp 640w`} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 92vw" />
+                <img src={`/assets/work/project-${p.img}-640.webp`} alt={p.alt} width="640" height="480" loading="lazy" decoding="async" class="block h-auto w-full" />
+              </picture>
+              <p class="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-primary-700">{p.category} · Concept project</p>
               <h3 class="mt-1 text-[1.125rem] font-extrabold leading-snug text-navy">{p.title}</h3>
               <p class="mt-2 text-[0.9375rem] text-ink-muted">{p.details.join(' · ')}</p>
             </article>
