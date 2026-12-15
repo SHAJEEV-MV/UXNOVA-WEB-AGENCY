@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: 'Who owns my domain and hosting account?',
-    a: 'You do. Your domain and hosting are registered in your name and email, so you stay in full control of your website. We ask for staff or collaborator access instead of your main login, and we recommend turning on two-factor authentication. Once the project is delivered, our access can be removed.',
+    a: 'You do. Your domain and hosting are registered in your name and email, so you stay in full control of your website. We ask for staff or collaborator access instead of your main login, and we recommend turning on two-factor authentication. Once the project is delivered, our access can be removed. If you would rather not manage hosting yourself, we can look after it as an optional paid service, and the domain still stays in your name.',
   },
   {
     q: 'Can you create Malayalam and English websites?',
