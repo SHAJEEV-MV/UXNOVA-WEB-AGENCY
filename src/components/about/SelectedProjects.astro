@@ -1,15 +1,79 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, X, Link as LinkIcon } from '@lucide/astro';
 import Section from '../ui/Section.astro';
 import Button from '../ui/Button.astro';
 
 // Self-initiated concept projects (not client work). Images are built by scripts/build-projects.mjs.
+// `description` is a list of paragraphs shown in the details popup.
 const projects = [
-  { title: 'TradeScope: Trading Analytics Dashboard', category: 'Fintech', img: 'tradescope', alt: 'TradeScope trading analytics dashboard on desktop and mobile, dark theme', details: ['Desk Research', 'Wireframes', 'Design System', 'Prototype'] },
-  { title: 'Mobile Checkout UX Audit: Snitch', category: 'E-commerce', img: 'snitch-audit', alt: 'Annotated UX audit of a mobile checkout with three redesigned screens', details: ['UX Audit', 'Heuristic Review', 'Redesigned Screens'] },
-  { title: 'Fernly: Onboarding & Subscription Flow', category: 'Fintech', img: 'fernly', alt: 'Three mobile screens: onboarding, personal savings plan and subscription paywall', details: ['Onboarding', 'Paywall', 'Flow Diagram'] },
-  { title: 'Mobile Banking: Transaction Status', category: 'Fintech', img: 'mobile-banking', alt: 'Mobile banking concept showing a successful transaction status screen', details: ['UX Research', 'User Flows', 'UI Design'] },
-] as const;
+  {
+    id: 'tradescope',
+    title: 'TradeScope: Trading Analytics Dashboard',
+    fullTitle: 'TradeScope – Fintech Trading Analytics Dashboard (UI/UX Concept)',
+    category: 'Fintech',
+    img: 'tradescope',
+    alt: 'TradeScope trading analytics dashboard on desktop and mobile, dark theme',
+    role: 'Solo Product Designer | Self-initiated concept',
+    details: ['Desk Research', 'Wireframes', 'Design System', 'Prototype'],
+    description: [
+      'TradeScope is a self-initiated concept for a trading analytics dashboard, designed for desktop and mobile. It helps people who hold several stocks and crypto assets see what their portfolio is worth, whether it is up or down today, and what needs attention next.',
+      'I delivered desk research, information architecture, user flows, 30 wireframes, a Figma design system, 45 high-fidelity screens (24 desktop, 21 mobile) and a clickable prototype. Empty, loading, error, offline and unknown-order states are designed.',
+      'Concept project: illustrative sample data only, no real trades, no user testing.',
+    ],
+    skills: ['Figma', 'User Interface Design', 'Dashboard', 'User Experience Design', 'Mobile App Design'],
+  },
+  {
+    id: 'snitch-checkout-audit',
+    title: 'Mobile Checkout UX Audit: Snitch',
+    fullTitle: 'Mobile Checkout UX Audit – Snitch (Independent Concept)',
+    category: 'E-commerce',
+    img: 'snitch-audit',
+    alt: 'Annotated UX audit of a mobile checkout with three redesigned screens',
+    role: 'UX Auditor & UI Designer | Self-initiated concept',
+    details: ['UX Audit', 'Heuristic Review', 'Redesigned Screens'],
+    description: [
+      "Independent UX audit of Snitch's mobile web checkout, product page to payment login. Not commissioned by or affiliated with Snitch.",
+      "I reviewed the journey on iPhone Safari against Nielsen's heuristics and ranked five friction points, including a login wall with no guest option and an offer that reads as active but isn't.",
+      'Includes annotated screenshots, three redesigned screens (product page, bag, checkout) and prioritised recommendations.',
+      'Expert walkthrough only: no analytics or user testing, so findings are hypotheses to validate.',
+    ],
+    skills: ['User Experience Design', 'User Interface Design', 'User Flow', 'Responsive Design', 'Web Design'],
+  },
+  {
+    id: 'fernly-onboarding',
+    title: 'Fernly: Onboarding & Subscription Flow',
+    fullTitle: 'Fernly – Mobile Onboarding & Subscription Flow (UX Concept)',
+    category: 'Fintech',
+    img: 'fernly',
+    alt: 'Three mobile screens: onboarding, personal savings plan and subscription paywall',
+    role: 'Mobile UI/UX Designer | Self-initiated concept',
+    details: ['Onboarding', 'Paywall', 'Flow Diagram'],
+    description: [
+      'A budgeting app concept that reverses the usual order: value first, paywall later.',
+      'I designed 7 mobile screens: three onboarding steps that end in a personal savings plan, a notification request that explains why, an honest paywall (yearly plan highlighted, trial terms in plain words, a free option) and a first-run home that turns into a checklist.',
+      'Includes a flow diagram with three likely drop-off points and the design response to each.',
+      'Fictional app with illustrative data. Drop-offs are hypotheses; no user testing.',
+    ],
+    skills: ['Mobile App Design', 'User Experience Design', 'User Interface Design', 'User Flow', 'FinTech'],
+  },
+  {
+    id: 'mobile-banking-transaction-status',
+    title: 'Mobile Banking: Transaction Status',
+    fullTitle: 'Mobile Banking – Transaction Assurance UX',
+    category: 'Fintech',
+    img: 'mobile-banking',
+    alt: 'Mobile banking concept showing a successful transaction status screen',
+    role: 'UI/UX Designer | Independent Concept',
+    details: ['UX Research', 'User Flows', 'UI Design'],
+    description: [
+      'An independent mobile banking UX concept exploring how people can quickly understand whether a transaction is successful, pending or needs attention. The visual direction focuses on clear status feedback, readable transaction details and a simple confirmation experience.',
+      'The cover image is an AI-assisted concept mockup, not a client-delivered design or evidence of a shipped banking product.',
+    ],
+    skills: ['UX & UI Design', 'Mobile App Design', 'User Experience Design', 'Interaction Design', 'Visual Design'],
+  },
+];
+const sizes = '(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 92vw';
+const dialogSizes = '(min-width: 1024px) 560px, 90vw';
 ---
 
 <Section tone="white" aria-labelledby="projects-title">
@@ -18,25 +82,130 @@ const projects = [
       <div>
         <p class="flex items-center gap-3 text-eyebrow font-bold uppercase text-primary-700">Portfolio <span class="h-px w-10 bg-primary-700/60" aria-hidden="true"></span></p>
         <h2 id="projects-title" class="mt-4 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy md:text-[2.5rem]">Selected Projects</h2>
-        <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">A few of my recent UX/UI concept projects.</p>
+        <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">A few of my recent UX/UI concept projects. Select one to see the details.</p>
         <Button href="/portfolio/" variant="secondary" class="mt-6 !border-primary !text-primary-700">View All Projects <ArrowUpRight class="size-4" aria-hidden="true" /></Button>
       </div>
       <ul class="grid gap-6 sm:grid-cols-2">
         {projects.map((p) => (
           <li class="flex">
-            <article class="flex w-full flex-col">
+            <button
+              type="button"
+              data-project-open={p.id}
+              aria-haspopup="dialog"
+              aria-label={`${p.title}. View project details`}
+              class="group flex w-full cursor-pointer flex-col rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
               <picture class="block overflow-hidden rounded-xl bg-primary-50">
-                <source type="image/avif" srcset={`/assets/work/project-${p.img}-320.avif 320w, /assets/work/project-${p.img}-640.avif 640w`} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 92vw" />
-                <source type="image/webp" srcset={`/assets/work/project-${p.img}-320.webp 320w, /assets/work/project-${p.img}-640.webp 640w`} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 44vw, 92vw" />
-                <img src={`/assets/work/project-${p.img}-640.webp`} alt={p.alt} width="640" height="480" loading="lazy" decoding="async" class="block h-auto w-full" />
+                <source type="image/avif" srcset={`/assets/work/project-${p.img}-320.avif 320w, /assets/work/project-${p.img}-640.avif 640w`} sizes={sizes} />
+                <source type="image/webp" srcset={`/assets/work/project-${p.img}-320.webp 320w, /assets/work/project-${p.img}-640.webp 640w`} sizes={sizes} />
+                <img src={`/assets/work/project-${p.img}-640.webp`} alt={p.alt} width="640" height="480" loading="lazy" decoding="async" class="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
               </picture>
-              <p class="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-primary-700">{p.category} · Concept project</p>
-              <h3 class="mt-1 text-[1.125rem] font-extrabold leading-snug text-navy">{p.title}</h3>
-              <p class="mt-2 text-[0.9375rem] text-ink-muted">{p.details.join(' · ')}</p>
-            </article>
+              <span class="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-primary-700">{p.category} · Concept project</span>
+              <span class="mt-1 text-[1.125rem] font-extrabold leading-snug text-navy">{p.title}</span>
+              <span class="mt-2 text-[0.9375rem] text-ink-muted">{p.details.join(' · ')}</span>
+              <span class="mt-3 inline-flex items-center gap-1.5 text-[0.875rem] font-bold text-primary-700">View details <ArrowUpRight class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></span>
+            </button>
           </li>
         ))}
       </ul>
     </div>
   </div>
+
+  <dialog
+    id="project-dialog"
+    aria-labelledby="project-dialog-title"
+    class="m-auto max-h-[92vh] w-[min(68rem,94vw)] overflow-hidden rounded-2xl border border-primary-100 bg-white p-0 text-navy shadow-lift backdrop:bg-navy/75 backdrop:backdrop-blur-sm"
+  >
+    {projects.map((p) => (
+      <article data-project-panel={p.id} hidden class="flex max-h-[92vh] flex-col">
+        <header class="flex items-start justify-between gap-4 border-b border-primary-100 px-5 py-4 md:px-8 md:py-5">
+          <h3 data-dialog-title class="text-[1.25rem] font-extrabold leading-snug tracking-[-0.02em] md:text-[1.625rem]">{p.fullTitle}</h3>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" data-copy-link={p.id} class="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-[0.875rem] font-bold text-primary-700 hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-primary sm:inline-flex">
+              <LinkIcon class="size-4" aria-hidden="true" /><span data-copy-label>Copy link</span>
+            </button>
+            <button type="button" data-project-close aria-label="Close project details" class="grid size-10 place-items-center rounded-full bg-primary-50 text-navy hover:bg-primary-100 focus-visible:outline-2 focus-visible:outline-primary">
+              <X class="size-5" aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+        <div class="grid min-h-0 flex-1 gap-6 overflow-y-auto px-5 py-6 md:px-8 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-10">
+          <div>
+            <p class="text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-primary-700">My role</p>
+            <p class="mt-1 text-[1rem] font-semibold">{p.role}</p>
+            <p class="mt-6 text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-primary-700">Project description</p>
+            <div class="mt-2 space-y-4 text-[0.9375rem] leading-relaxed text-ink-muted">
+              {p.description.map((para) => <p>{para}</p>)}
+            </div>
+            <p class="mt-6 text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-primary-700">Skills and deliverables</p>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {p.skills.map((s) => <li class="rounded-md bg-primary-50 px-3 py-1.5 text-[0.8125rem] font-semibold text-primary-700">{s}</li>)}
+            </ul>
+            <Button href="/contact/" class="mt-8">Want something like this? <ArrowUpRight class="size-4" aria-hidden="true" /></Button>
+          </div>
+          <picture class="block self-start overflow-hidden rounded-xl bg-primary-50">
+            <source type="image/avif" srcset={`/assets/work/project-${p.img}-640.avif 640w`} sizes={dialogSizes} />
+            <source type="image/webp" srcset={`/assets/work/project-${p.img}-640.webp 640w`} sizes={dialogSizes} />
+            <img src={`/assets/work/project-${p.img}-640.webp`} alt={p.alt} width="640" height="480" loading="lazy" decoding="async" class="block h-auto w-full" />
+          </picture>
+        </div>
+      </article>
+    ))}
+  </dialog>
 </Section>
+
+<script>
+  const dialog = document.getElementById('project-dialog') as HTMLDialogElement | null;
+  if (dialog) {
+    const panels = Array.from(dialog.querySelectorAll<HTMLElement>('[data-project-panel]'));
+    let opener: HTMLElement | null = null;
+
+    const show = (id: string, from?: HTMLElement | null) => {
+      const panel = panels.find((p) => p.dataset.projectPanel === id);
+      if (!panel) return;
+      panels.forEach((p) => (p.hidden = p !== panel));
+      panels.forEach((p) => p.querySelector<HTMLElement>('[data-dialog-title]')?.removeAttribute('id'));
+      panel.querySelector<HTMLElement>('[data-dialog-title]')?.setAttribute('id', 'project-dialog-title');
+      opener = from ?? opener;
+      if (!dialog.open) dialog.showModal();
+      document.documentElement.classList.add('overflow-hidden');
+      panel.querySelector<HTMLElement>('[data-project-close]')?.focus();
+      if (location.hash !== `#project-${id}`) history.replaceState(null, '', `#project-${id}`);
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-project-open]').forEach((btn) => {
+      btn.addEventListener('click', () => show(btn.dataset.projectOpen!, btn));
+    });
+
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      // Click on the dark backdrop (the dialog element itself) or any close button.
+      if (t === dialog || t.closest('[data-project-close]')) dialog.close();
+      const copy = t.closest<HTMLElement>('[data-copy-link]');
+      if (copy) {
+        const url = `${location.origin}${location.pathname}#project-${copy.dataset.copyLink}`;
+        navigator.clipboard?.writeText(url).then(() => {
+          const label = copy.querySelector('[data-copy-label]');
+          if (label) {
+            label.textContent = 'Link copied';
+            setTimeout(() => (label.textContent = 'Copy link'), 1800);
+          }
+        });
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('overflow-hidden');
+      if (location.hash.startsWith('#project-')) history.replaceState(null, '', location.pathname + location.search);
+      opener?.focus();
+    });
+
+    // Deep link: /about/#project-tradescope opens that project.
+    const fromHash = () => {
+      const m = location.hash.match(/^#project-(.+)$/);
+      if (m) show(m[1]);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+</script>
