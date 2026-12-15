@@ -16,6 +16,10 @@ export const faqs = [
     a: 'No. Domain registration and hosting are separate costs paid to the provider you choose. We can guide you on what to buy and set everything up so your website goes live correctly.',
   },
   {
+    q: 'Who owns my domain and hosting account?',
+    a: 'You do. Your domain and hosting are registered in your name and email, so you stay in full control of your website. We ask for staff or collaborator access instead of your main login, and we recommend turning on two-factor authentication. Once the project is delivered, our access can be removed.',
+  },
+  {
     q: 'Can you create Malayalam and English websites?',
     a: 'Yes. We can build websites in English, Malayalam or both, with fonts and layouts designed to read well in each language.',
   },
